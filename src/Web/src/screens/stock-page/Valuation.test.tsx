@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { formatAsOfDate, formatNumber } from '@/lib/format'
+import { formatA11yViolations, runA11y } from '@/test/a11y'
 import { catalogValue } from '@/test/i18n'
 import { renderWithProviders } from '@/test/render'
 import { server } from '@/test/msw/server'
@@ -453,6 +454,58 @@ describe('SLICE-034 — historical price chart time-range presets', () => {
     expect(btn1M).toHaveAttribute('aria-pressed', 'false')
     expect(caption()).toHaveTextContent(
       fill(TR('stockPage.valuation.history.captionAdjusted'), { count: 2 }),
+    )
+  })
+})
+
+describe('SLICE-044 — Valuation section concept help tooltips', () => {
+  it('renders HelpTooltip triggers for current multiples and vs-sector strip and opens TR/EN explanations', async () => {
+    const user = userEvent.setup()
+    const { container } = renderWithProviders(<ValuationSection symbol="ALFA" />)
+
+    await screen.findByText(TR('stockPage.valuation.strip.title'))
+
+    for (const code of ['pe', 'pb', 'ev_ebitda', 'ev_fcf', 'fcf_yield'] as const) {
+      const label = TR(`stockPage.valuation.metrics.${code}`)
+      const triggers = screen.getAllByRole('button', {
+        name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+      })
+      // Once in Current Multiples and once in Vs.-sector strip
+      expect(triggers).toHaveLength(2)
+    }
+
+    const peLabel = TR('stockPage.valuation.metrics.pe')
+    const peTrigger = screen.getAllByRole('button', {
+      name: fill(TR('stockPage.glossary.triggerLabel'), { term: peLabel }),
+    })[0]
+
+    const closedViolations = await runA11y(container)
+    expect(closedViolations, formatA11yViolations(closedViolations)).toEqual([])
+
+    await user.click(peTrigger)
+    expect(screen.getByRole('tooltip')).toHaveTextContent(TR('stockPage.glossary.pe'))
+
+    const openViolations = await runA11y(container)
+    expect(openViolations, formatA11yViolations(openViolations)).toEqual([])
+  })
+
+  it('opens English glossary explanations in EN locale', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<ValuationSection symbol="ALFA" />, { language: 'en' })
+
+    const EN = (key: string) => catalogValue('en', key)
+    await screen.findByText(EN('stockPage.valuation.strip.title'))
+
+    const evEbitdaLabel = EN('stockPage.valuation.metrics.ev_ebitda')
+    const trigger = within(
+      screen.getByRole('region', { name: EN('stockPage.sections.valuation') }),
+    ).getAllByRole('button', {
+      name: fill(EN('stockPage.glossary.triggerLabel'), { term: evEbitdaLabel }),
+    })[0]
+
+    await user.click(trigger)
+    expect(screen.getByRole('tooltip')).toHaveTextContent(
+      EN('stockPage.glossary.ev_ebitda'),
     )
   })
 })

@@ -5,6 +5,7 @@ import { delay, http, HttpResponse } from 'msw'
 
 import { formatAsOfDate } from '@/lib/format'
 import { useDraftStore, type StockPageSection } from '@/store/draftStore'
+import { formatA11yViolations, runA11y } from '@/test/a11y'
 import { catalogValue } from '@/test/i18n'
 import { problemHandler } from '@/test/msw/handlers'
 import { server } from '@/test/msw/server'
@@ -551,5 +552,180 @@ describe('SLICE-033 — part-by-part tabs and KAP jump buttons', () => {
     expect(
       await within(kapReports).findByText(TR('honestData.restatedNotice')),
     ).toBeInTheDocument()
+  })
+})
+
+describe('SLICE-044 — StockSections concept help tooltips and axe-core checks', () => {
+  it('places HelpTooltips in 03 Financials (ebitda/ebit/fcf only) and 04 Profitability and passes axe-core', async () => {
+    const user = userEvent.setup()
+    const { container } = renderStockPage(['/stocks/ALFA'], { section: 'financials' })
+
+    const financials = region(TR('stockPage.sections.financials'))
+    await within(financials).findByText(TR('stockPage.financials.columns.revenue'))
+
+    for (const col of ['ebitda', 'ebit', 'fcf'] as const) {
+      const label = TR(`stockPage.financials.columns.${col}`)
+      expect(
+        within(financials).getByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+    for (const unadorned of ['period', 'revenue', 'netIncome'] as const) {
+      const label = TR(`stockPage.financials.columns.${unadorned}`)
+      expect(
+        within(financials).queryByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).not.toBeInTheDocument()
+    }
+
+    await user.click(
+      within(financials).getByRole('button', {
+        name: fill(TR('stockPage.glossary.triggerLabel'), {
+          term: TR('stockPage.financials.columns.ebitda'),
+        }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(TR('stockPage.glossary.ebitda'))
+    await user.keyboard('{Escape}')
+
+    // 04 Profitability
+    await user.click(
+      screen.getByRole('button', { name: TR('stockPage.sections.profitability') }),
+    )
+    const profitability = region(TR('stockPage.sections.profitability'))
+    await within(profitability).findByText(TR('stockPage.profitability.metrics.roic'))
+
+    for (const metric of ['roic', 'roe', 'gross_margin', 'operating_margin'] as const) {
+      const label = TR(`stockPage.profitability.metrics.${metric}`)
+      expect(
+        within(profitability).getByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+
+    const closedViolations = await runA11y(container)
+    expect(closedViolations, formatA11yViolations(closedViolations)).toEqual([])
+
+    await user.click(
+      within(profitability).getByRole('button', {
+        name: fill(TR('stockPage.glossary.triggerLabel'), {
+          term: TR('stockPage.profitability.metrics.roic'),
+        }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(TR('stockPage.glossary.roic'))
+
+    const openViolations = await runA11y(container)
+    expect(openViolations, formatA11yViolations(openViolations)).toEqual([])
+  })
+
+  it('places HelpTooltips in 05 Growth, 06 Balance Sheet, and 07 Dividends with EN support and passes axe-core', async () => {
+    const user = userEvent.setup()
+    const EN = (key: string) => catalogValue('en', key)
+    const { container } = renderStockPage(['/stocks/ALFA'], {
+      language: 'en',
+      section: 'growth',
+    })
+
+    // 05 Growth
+    const growth = screen.getByRole('region', { name: EN('stockPage.sections.growth') })
+    await within(growth).findByText(EN('stockPage.growth.families.rev'))
+
+    expect(
+      within(growth).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), { term: 'CAGR' }),
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(growth).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), { term: 'TMS 29' }),
+      }),
+    ).toBeInTheDocument()
+    for (const family of ['eps', 'fcf'] as const) {
+      const label = EN(`stockPage.growth.families.${family}`)
+      expect(
+        within(growth).getByRole('button', {
+          name: fill(EN('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+    for (const unadorned of ['rev', 'div'] as const) {
+      const label = EN(`stockPage.growth.families.${unadorned}`)
+      expect(
+        within(growth).queryByRole('button', {
+          name: fill(EN('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).not.toBeInTheDocument()
+    }
+
+    await user.click(
+      within(growth).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), { term: 'TMS 29' }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(EN('stockPage.glossary.tms29'))
+    await user.keyboard('{Escape}')
+
+    // 06 Balance Sheet
+    await user.click(
+      screen.getByRole('button', { name: EN('stockPage.sections.balanceSheet') }),
+    )
+    const balanceSheet = screen.getByRole('region', {
+      name: EN('stockPage.sections.balanceSheet'),
+    })
+    await within(balanceSheet).findByText(EN('stockPage.balanceSheet.bookValue'))
+
+    for (const key of ['bookValue', 'bookValuePerShare'] as const) {
+      const label = EN(`stockPage.balanceSheet.${key}`)
+      expect(
+        within(balanceSheet).getByRole('button', {
+          name: fill(EN('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+    expect(
+      within(balanceSheet).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), {
+          term: EN('stockPage.balanceSheet.lines.sharesDiluted'),
+        }),
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(balanceSheet).queryByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), {
+          term: EN('stockPage.balanceSheet.lines.cash'),
+        }),
+      }),
+    ).not.toBeInTheDocument()
+
+    // 07 Dividends
+    await user.click(
+      screen.getByRole('button', { name: EN('stockPage.sections.dividends') }),
+    )
+    const dividends = screen.getByRole('region', {
+      name: EN('stockPage.sections.dividends'),
+    })
+    await within(dividends).findByText(EN('stockPage.dividends.columns.exDate'))
+
+    expect(
+      within(dividends).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), {
+          term: EN('stockPage.dividends.columns.exDate'),
+        }),
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(dividends).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), {
+          term: EN('stockPage.dividends.ttm'),
+        }),
+      }),
+    ).toBeInTheDocument()
+
+    const violations = await runA11y(container)
+    expect(violations, formatA11yViolations(violations)).toEqual([])
   })
 })

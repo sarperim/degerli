@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 
 import type { FinancialPeriod, StockFinancialsResponse } from '@/lib/api/contracts'
 import { formatAsOfDate, formatNumber, formatPercent } from '@/lib/format'
+import { formatA11yViolations, runA11y } from '@/test/a11y'
 import { catalogValue } from '@/test/i18n'
 import { server } from '@/test/msw/server'
 import {
@@ -583,5 +584,71 @@ describe('SLICE-033 — statement sub-tabs filter IS, BS, and CF tables', () => 
     expect(region.querySelector('[data-statement="IS"]')).not.toBeNull()
     expect(region.querySelector('[data-statement="BS"]')).not.toBeNull()
     expect(region.querySelector('[data-statement="CF"]')).not.toBeNull()
+  })
+})
+
+describe('SLICE-044 — EnterpriseValueHeader concept help tooltips and axe-core', () => {
+  it('renders HelpTooltip triggers for marketCap, grossDebt, minorityInterest, and enterpriseValue and passes axe-core', async () => {
+    const user = userEvent.setup()
+    server.use(stockFinancialsHandler(STATEMENTS_FINANCIALS_FIXTURE))
+    const { container } = renderStockPage(['/stocks/ALFA'], { section: 'kapReports' })
+
+    const header = await screen.findByTestId('ev-header')
+
+    for (const key of [
+      'marketCap',
+      'grossDebt',
+      'minorityInterest',
+      'enterpriseValue',
+    ] as const) {
+      const label = TR(`stockPage.financials.ev.${key}`)
+      expect(
+        within(header).getByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+
+    for (const unadorned of ['sharePrice', 'splitAdjShares', 'cash'] as const) {
+      expect(
+        within(header.querySelector(`[data-ev="${unadorned}"]`) as HTMLElement).queryByRole(
+          'button',
+        ),
+      ).not.toBeInTheDocument()
+    }
+
+    const closedViolations = await runA11y(container)
+    expect(closedViolations, formatA11yViolations(closedViolations)).toEqual([])
+
+    await user.click(
+      within(header).getByRole('button', {
+        name: fill(TR('stockPage.glossary.triggerLabel'), {
+          term: TR('stockPage.financials.ev.enterpriseValue'),
+        }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(
+      TR('stockPage.glossary.enterpriseValue'),
+    )
+
+    const openViolations = await runA11y(container)
+    expect(openViolations, formatA11yViolations(openViolations)).toEqual([])
+  })
+
+  it('opens EN EnterpriseValueHeader explanation in English locale', async () => {
+    const user = userEvent.setup()
+    server.use(stockFinancialsHandler(STATEMENTS_FINANCIALS_FIXTURE))
+    renderStockPage(['/stocks/ALFA'], { language: 'en', section: 'kapReports' })
+
+    const header = await screen.findByTestId('ev-header')
+    const marketCapLabel = EN('stockPage.financials.ev.marketCap')
+    await user.click(
+      within(header).getByRole('button', {
+        name: fill(EN('stockPage.glossary.triggerLabel'), { term: marketCapLabel }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(
+      EN('stockPage.glossary.marketCap'),
+    )
   })
 })

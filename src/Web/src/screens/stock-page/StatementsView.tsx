@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { RestatedMarker } from '@/components/honest-data'
 import { Badge } from '@/components/ui/badge'
+import { HelpTooltip } from '@/components/ui/help-tooltip'
 import {
   Table,
   TableBody,
@@ -22,6 +23,10 @@ import type {
 } from '@/lib/api/contracts'
 import { formatAsOfDate, formatNumber, formatPercent } from '@/lib/format'
 import { useStatementBasis } from '@/screens/stock-page/statementsPeriod'
+import {
+  CONCEPT_GLOSSARY_KEYS,
+  conceptIdForEvHeaderRow,
+} from '@/screens/stock-page/conceptGlossary'
 import {
   STATEMENT_SECTIONS,
   evHeaderRows,
@@ -166,18 +171,34 @@ function EnterpriseValueHeader({
         {t('stockPage.financials.ev.title')}
       </h3>
       <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {rows.map((row) => (
-          <div
-            key={row.key}
-            data-ev={row.key}
-            className="flex flex-col gap-0.5 rounded-md border p-2"
-          >
-            <dt className="text-xs text-muted-foreground">{t(row.labelKey)}</dt>
-            <dd className="text-sm font-medium text-foreground">
-              <EvValue fact={row.fact} locale={locale} />
-            </dd>
-          </div>
-        ))}
+        {rows.map((row) => {
+          const rowLabel = t(row.labelKey)
+          const conceptId = conceptIdForEvHeaderRow(row.key)
+          return (
+            <div
+              key={row.key}
+              data-ev={row.key}
+              className="flex flex-col gap-0.5 rounded-md border p-2"
+            >
+              <dt className="text-xs text-muted-foreground">
+                {conceptId ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{rowLabel}</span>
+                    <HelpTooltip
+                      term={rowLabel}
+                      description={t(CONCEPT_GLOSSARY_KEYS[conceptId])}
+                    />
+                  </span>
+                ) : (
+                  rowLabel
+                )}
+              </dt>
+              <dd className="text-sm font-medium text-foreground">
+                <EvValue fact={row.fact} locale={locale} />
+              </dd>
+            </div>
+          )
+        })}
         {/*
           The total is a server fact (`enterpriseValue` is not served by
           TKT-foundation-094), so the row renders the honest dash rather than a
@@ -188,7 +209,13 @@ function EnterpriseValueHeader({
           className="flex flex-col gap-0.5 rounded-md border p-2"
         >
           <dt className="text-xs text-muted-foreground">
-            {t('stockPage.financials.ev.enterpriseValue')}
+            <span className="inline-flex items-center gap-1.5">
+              <span>{t('stockPage.financials.ev.enterpriseValue')}</span>
+              <HelpTooltip
+                term={t('stockPage.financials.ev.enterpriseValue')}
+                description={t(CONCEPT_GLOSSARY_KEYS.enterpriseValue)}
+              />
+            </span>
           </dt>
           <dd className="text-sm font-medium text-foreground">
             <span data-slot="no-value" title={t('honestData.noDataTitle')}>
