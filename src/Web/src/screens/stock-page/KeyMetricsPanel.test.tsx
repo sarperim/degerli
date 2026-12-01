@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import type { KeyMetricEntry, StockKeyMetricsResponse } from '@/lib/api/contracts'
 import { formatDecimal, formatNumber, formatPercent } from '@/lib/format'
+import { formatA11yViolations, runA11y } from '@/test/a11y'
 import { CATALOGS, catalogValue } from '@/test/i18n'
 import { server } from '@/test/msw/server'
 import {
@@ -469,5 +471,85 @@ describe('TC-RES-041 (k) — EN labels the same row set', () => {
         ).toBeTruthy()
       }
     }
+  })
+})
+
+describe('SLICE-044 — KeyMetricsPanel & CapitalTracker concept help tooltips', () => {
+  it('renders HelpTooltip triggers for all 31 panel rows and capital tracker items and passes axe-core', async () => {
+    const user = userEvent.setup()
+    server.use(stockKeyMetricsHandler(KEY_METRICS_FIXTURE))
+    const { container } = renderStockPage(['/stocks/ALFA'], { section: 'kapReports' })
+
+    await screen.findByTestId('key-metrics-panel')
+
+    for (const code of EXPECTED_PANEL_CODES) {
+      const row = metricRow(code)
+      const label = TR(`stockPage.keyMetrics.rows.${code}`)
+      expect(
+        within(row).getByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+
+    const track = tracker()
+    for (const rowKey of [
+      'paidInCapital',
+      'shareCountChangeYoy',
+      'payoutRatio',
+      'bedelliBedelsizHistory',
+    ] as const) {
+      const label = TR(`stockPage.capitalTracker.rows.${rowKey}`)
+      expect(
+        within(track).getByRole('button', {
+          name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
+        }),
+      ).toBeInTheDocument()
+    }
+    expect(
+      within(track.querySelector('[data-row="sharesOutstanding"]') as HTMLElement).queryByRole(
+        'button',
+      ),
+    ).not.toBeInTheDocument()
+
+    const closedViolations = await runA11y(container)
+    expect(closedViolations, formatA11yViolations(closedViolations)).toEqual([])
+
+    const roicTrigger = within(metricRow('roic')).getByRole('button')
+    await user.click(roicTrigger)
+    expect(screen.getByRole('tooltip')).toHaveTextContent(TR('stockPage.glossary.roic'))
+
+    const openViolations = await runA11y(container)
+    expect(openViolations, formatA11yViolations(openViolations)).toEqual([])
+
+    await user.keyboard('{Escape}')
+    await user.click(
+      within(track).getByRole('button', {
+        name: fill(TR('stockPage.glossary.triggerLabel'), {
+          term: TR('stockPage.capitalTracker.rows.bedelliBedelsizHistory'),
+        }),
+      }),
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent(
+      TR('stockPage.glossary.bedelliBedelsiz'),
+    )
+  })
+
+  it('opens EN glossary explanation on KeyMetricsPanel in English locale', async () => {
+    const user = userEvent.setup()
+    server.use(stockKeyMetricsHandler(KEY_METRICS_FIXTURE))
+    renderStockPage(['/stocks/ALFA'], { language: 'en', section: 'kapReports' })
+
+    await screen.findByTestId('key-metrics-panel')
+
+    const cfoEbitLabel = EN('stockPage.keyMetrics.rows.cfo_ebit')
+    const trigger = within(metricRow('cfo_ebit')).getByRole('button', {
+      name: fill(EN('stockPage.glossary.triggerLabel'), { term: cfoEbitLabel }),
+    })
+
+    await user.click(trigger)
+    expect(screen.getByRole('tooltip')).toHaveTextContent(
+      EN('stockPage.glossary.cfo_ebit'),
+    )
   })
 })
