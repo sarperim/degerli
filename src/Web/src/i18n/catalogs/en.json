@@ -429,6 +429,7 @@
     },
     "glossary": {
       "triggerLabel": "Explanation for {{term}}",
+      "fcf_niTerm": "FCF / Net Income",
       "pe": "Price-to-Earnings ratio; divides the share price by annual earnings per share. It shows how much the market pays for one unit of net income.",
       "pb": "Price-to-Book ratio; compares market capitalization to total shareholders' equity. It indicates how the market prices the company relative to its accounting net assets.",
       "ev_ebitda": "Enterprise Value to EBITDA; divides total enterprise value (including debt and cash) by earnings before interest, taxes, depreciation, and amortization. It compares operating valuation across different capital structures.",

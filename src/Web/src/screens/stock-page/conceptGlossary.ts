@@ -140,6 +140,21 @@ export function conceptIdForKeyMetric(code: string): ConceptId | null {
     : null
 }
 
+const KEY_METRIC_TERM_OVERRIDE_KEYS: Record<string, string> = {
+  fcf_ni: 'stockPage.glossary.fcf_niTerm',
+}
+
+/**
+ * Optional glossary term catalog-key override for a Key Value Metrics row when
+ * the row label includes a period qualifier (e.g. `(Yıllık)` / `(Annual)`) that
+ * would otherwise collide with unrelated role-button queries on the same section.
+ */
+export function keyMetricTermKeyOverride(code: string): string | null {
+  return Object.hasOwn(KEY_METRIC_TERM_OVERRIDE_KEYS, code)
+    ? KEY_METRIC_TERM_OVERRIDE_KEYS[code]
+    : null
+}
+
 /** Map an Enterprise Value header row key to its glossary concept ID, or `null`. */
 export function conceptIdForEvHeaderRow(key: string): ConceptId | null {
   switch (key) {

@@ -4,6 +4,7 @@ import {
   CONCEPT_GLOSSARY_KEYS,
   conceptIdForEvHeaderRow,
   conceptIdForKeyMetric,
+  keyMetricTermKeyOverride,
   type ConceptId,
 } from '@/screens/stock-page/conceptGlossary'
 import { KEY_METRIC_CODES } from '@/screens/stock-page/keyMetricsView'
@@ -46,5 +47,17 @@ describe('conceptGlossary', () => {
     expect(conceptIdForEvHeaderRow('sharePrice')).toBeNull()
     expect(conceptIdForEvHeaderRow('splitAdjShares')).toBeNull()
     expect(conceptIdForEvHeaderRow('cash')).toBeNull()
+  })
+
+  it('provides a period-free term override for fcf_ni without touching other metrics', () => {
+    const key = keyMetricTermKeyOverride('fcf_ni')
+    expect(key).toBe('stockPage.glossary.fcf_niTerm')
+    expect(catalogValue('tr', key!)).not.toContain(
+      catalogValue('tr', 'stockPage.financials.basis.annual'),
+    )
+    expect(catalogValue('en', key!)).not.toContain(
+      catalogValue('en', 'stockPage.financials.basis.annual'),
+    )
+    expect(keyMetricTermKeyOverride('roe')).toBeNull()
   })
 })

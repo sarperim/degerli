@@ -484,13 +484,27 @@ describe('SLICE-044 — KeyMetricsPanel & CapitalTracker concept help tooltips',
 
     for (const code of EXPECTED_PANEL_CODES) {
       const row = metricRow(code)
-      const label = TR(`stockPage.keyMetrics.rows.${code}`)
+      const label =
+        code === 'fcf_ni'
+          ? TR('stockPage.glossary.fcf_niTerm')
+          : TR(`stockPage.keyMetrics.rows.${code}`)
       expect(
         within(row).getByRole('button', {
           name: fill(TR('stockPage.glossary.triggerLabel'), { term: label }),
         }),
       ).toBeInTheDocument()
     }
+
+    // HelpTooltip must not pollute table row-header textContent (e.g. ROE E2E assertion)
+    // or collide with the KAP Reports Yıllık / Çeyreklik basis buttons.
+    expect(metricRow('roe').querySelector('th')?.textContent).toBe(
+      TR('stockPage.keyMetrics.rows.roe'),
+    )
+    expect(
+      within(panel()).queryAllByRole('button', {
+        name: new RegExp(TR('stockPage.financials.basis.annual'), 'i'),
+      }),
+    ).toHaveLength(0)
 
     const track = tracker()
     for (const rowKey of [

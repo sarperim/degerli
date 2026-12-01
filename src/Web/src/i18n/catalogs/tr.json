@@ -429,6 +429,7 @@
     },
     "glossary": {
       "triggerLabel": "{{term}} hakkında açıklama",
+      "fcf_niTerm": "FCF / Net Kâr",
       "pe": "Fiyat/Kazanç oranı; hisse fiyatının hisse başına yıllık net kâra oranını gösterir. Piyasanın bir birim net kâr için ne kadar bedel ödediğini ifade eder.",
       "pb": "Piyasa Değeri/Defter Değeri oranı; şirketin piyasa değerinin ana ortaklığa ait özkaynaklarına oranıdır. Hissenin net varlık değerine göre konumunu gösterir.",
       "ev_ebitda": "Firma Değeri/FAVÖK oranı; borç ve nakit dahil toplam firma değerinin faiz, vergi ve amortisman öncesi kâra oranıdır. Sermaye yapısından bağımsız işletme değerlemesi için kullanılır.",

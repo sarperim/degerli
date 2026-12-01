@@ -194,7 +194,10 @@ export function HelpTooltip({ term, description, className }: HelpTooltipProps) 
           className,
         )}
       >
-        <span aria-hidden="true">?</span>
+        <span
+          aria-hidden="true"
+          className="inline-flex items-center justify-center leading-none before:content-['?']"
+        />
       </button>
       {open && typeof document !== 'undefined'
         ? createPortal(

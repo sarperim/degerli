@@ -31,6 +31,7 @@ import { fetchStockKeyMetrics, stockPageQueryKeys } from '@/screens/stock-page/a
 import {
   CONCEPT_GLOSSARY_KEYS,
   conceptIdForKeyMetric,
+  keyMetricTermKeyOverride,
 } from '@/screens/stock-page/conceptGlossary'
 import {
   corporateActionKindKey,
@@ -480,6 +481,8 @@ export function KeyMetricsPanel({ symbol }: { symbol: string }) {
                         const entry = metrics[metric.code]
                         const metricLabel = t(metric.labelKey)
                         const conceptId = conceptIdForKeyMetric(metric.code)
+                        const termKeyOverride = keyMetricTermKeyOverride(metric.code)
+                        const tooltipTerm = termKeyOverride ? t(termKeyOverride) : metricLabel
                         return (
                           <TableRow key={metric.code} data-metric={metric.code}>
                             <TableHead scope="row" className="font-normal text-foreground">
@@ -487,7 +490,7 @@ export function KeyMetricsPanel({ symbol }: { symbol: string }) {
                                 <span>{metricLabel}</span>
                                 {conceptId ? (
                                   <HelpTooltip
-                                    term={metricLabel}
+                                    term={tooltipTerm}
                                     description={t(CONCEPT_GLOSSARY_KEYS[conceptId])}
                                   />
                                 ) : null}

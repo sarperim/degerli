@@ -27,6 +27,7 @@ describe('HelpTooltip', () => {
     expect(trigger).toHaveAttribute('data-slot', 'help-tooltip-trigger')
     expect(trigger).toHaveAttribute('data-state', 'closed')
     expect(trigger).not.toHaveAttribute('aria-describedby')
+    expect(trigger.textContent).toBe('')
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
   })
 
