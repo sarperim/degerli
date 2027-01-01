@@ -188,6 +188,12 @@ export function RegisterScreen() {
           <p lang="en" className="text-xs text-muted-foreground">
             {t('register.privacyNoticeEn')}
           </p>
+          <Link
+            to="/privacy"
+            className="w-fit text-xs font-medium text-foreground underline underline-offset-4 hover:text-[var(--brand-accent)]"
+          >
+            {t('register.privacyNoticeReadFull')}
+          </Link>
         </section>
 
         <div className="flex flex-col gap-1.5">

@@ -13,7 +13,7 @@ public sealed class AuthOptions
     /// Privacy-notice versions currently served. Registration consent must reference
     /// one of these; an unknown version is rejected (I-ACC-3, `03` §6).
     /// </summary>
-    public IList<string> NoticeVersions { get; set; } = new List<string> { "2026-10" };
+    public IList<string> NoticeVersions { get; set; } = new List<string> { "2026-10", "2027-01" };
 
     /// <summary>
     /// Salt for the anonymized consent identifier (<c>user_ref_hash</c>, `02` §5.4).

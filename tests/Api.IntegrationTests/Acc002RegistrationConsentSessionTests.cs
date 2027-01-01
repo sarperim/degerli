@@ -254,6 +254,29 @@ public sealed class Acc002RegistrationConsentSessionTests : IClassFixture<Postgr
         }
     }
 
+    [Fact]
+    public async Task SLICE_046_accepts_2027_01_notice_version()
+    {
+        await using var factory = new DegerliAppFactory(_postgres.ConnectionString);
+        using var client = CreateClient(factory);
+        var email = UniqueEmail("slice046");
+
+        using var response = await RegisterAsync(client, new
+        {
+            email,
+            password = "ValidPass123!",
+            consent = new { noticeVersion = "2027-01" },
+        });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+
+        await using var db = _postgres.CreateContext();
+        var user = await db.Users.SingleAsync(u => u.NormalizedEmail == email.ToUpperInvariant());
+        var consent = await db.ConsentRecords.SingleAsync(c => c.UserId == user.Id);
+        Assert.Equal("2027-01", consent.NoticeVersion);
+        Assert.Equal("register", consent.Action);
+    }
+
     private static HttpClient CreateClient(DegerliAppFactory factory)
         => factory.CreateClient(new WebApplicationFactoryClientOptions
         {

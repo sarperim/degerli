@@ -11,9 +11,9 @@ import {
  * `?returnUrl` site-relative guard (SF3).
  */
 describe('registration validators', () => {
-  it('consents against the notice version the API accepts ("2026-10")', () => {
+  it('consents against the notice version the API accepts ("2027-01")', () => {
     // Server-issued catalog: AuthOptions.NoticeVersions / appsettings.json.
-    expect(PRIVACY_NOTICE_VERSION).toBe('2026-10')
+    expect(PRIVACY_NOTICE_VERSION).toBe('2027-01')
   })
 
   it('accepts only site-relative return targets', () => {

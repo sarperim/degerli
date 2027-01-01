@@ -3,6 +3,9 @@
     "name": "Değerli",
     "tagline": "BIST değer yatırımı araştırma platformu"
   },
+  "footer": {
+    "privacyNotice": "KVKK Aydınlatma Metni"
+  },
   "common": {
     "loading": "Yükleniyor…",
     "error": "Bir şeyler ters gitti",
@@ -895,6 +898,7 @@
     "privacyNoticeTitle": "Gizlilik bildirimi",
     "privacyNoticeTr": "Kişisel verileriniz, KVKK kapsamında hesap oluşturma ve araştırma çalışmanızı saklama amacıyla işlenir.",
     "privacyNoticeEn": "Your personal data is processed under the KVKK to create your account and store your research work.",
+    "privacyNoticeReadFull": "Tam KVKK Aydınlatma Metnini okuyun",
     "submit": "Hesap oluştur",
     "submitting": "Hesap oluşturuluyor…",
     "emailTaken": "Bu e-posta ile bir hesap zaten var.",
@@ -908,6 +912,38 @@
     "verificationSentBody": "{{email}} adresine bir doğrulama e-postası gönderdik. Taramaları ve DCF senaryolarını kaydetmek doğrulanmış bir e-posta gerektirir.",
     "returnToWork": "Çalışmanıza dönün",
     "noReturnUrl": "Piyasa genel görünümüne git"
+  },
+  "privacy": {
+    "title": "KVKK Aydınlatma Metni",
+    "subtitle": "6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Madde 10 kapsamında kişisel verilerin işlenmesine ilişkin bilgilendirme.",
+    "versionLabel": "Bildirim Sürümü",
+    "effectiveDateLabel": "Yürürlük Tarihi",
+    "controllerHeading": "1. Veri Sorumlusu ve İletişim",
+    "controllerBody": "Değerli (degerli.tech) platformu kapsamında işlenen kişisel veriler bakımından veri sorumlusu Değerli'dir. KVKK kapsamındaki tüm soru ve başvurularınız için privacy@degerli.tech adresi üzerinden iletişime geçebilirsiniz.",
+    "dataHeading": "2. İşlenen Kişisel Veriler, Amaçlar ve Çerezler",
+    "dataIntro": "Platformumuzda veri minimizasyonu ilkesi uygulanır ve yalnızca hizmetin sunulması için zorunlu veriler işlenir:",
+    "dataAnonymous": "Anonim araştırma kullanımı: Kayıt olmadan yapılan piyasa, hisse, tarama ve İNA incelemelerinde hiçbir kişisel veri toplanmaz.",
+    "dataAccount": "İsteğe bağlı hesap verileri: Kayıtlı hesaplarda yalnızca e-posta adresi, tuzlanmış PBKDF2 parola özeti, dil tercihi (tr/en), kullanıcı tarafından kaydedilen taramalar ve İNA senaryoları ile sürüm ve zaman damgası içeren anonimleştirilmiş rıza özeti (user_ref_hash) saklanır.",
+    "dataCookies": "Çerezler: Yalnızca oturum yönetimi ve istek güvenliği için kesinlikle gerekli olan birinci taraf çerezler (degerli.auth, degerli.csrf) kullanılır. Üçüncü taraf reklam veya analiz izleme çerezleri kullanılmaz.",
+    "legalBasisHeading": "3. Toplama Yöntemi ve Hukuki Sebepler",
+    "legalBasisBody": "Kişisel verileriniz kayıt, oturum açma ve hesap ayarları ekranlarındaki elektronik formlar aracılığıyla toplanır. İşleme faaliyetleri; KVKK Madde 5/2-c uyarınca hesap hizmetinin kurulması ve ifası ile Madde 5/2-ç ve 5/2-f uyarınca hukuki yükümlülüklerin yerine getirilmesi ve platform güvenliğinin (hız sınırlaması dâhil) sağlanması hukuki sebeplerine dayanır.",
+    "processorsHeading": "4. Altyapı, Veri İşleyenler ve Yurt Dışına Aktarım",
+    "processorsBody": "Hizmet sunumu amacıyla bulut VPS barındırma altyapısı (Oracle Cloud Infrastructure), yalnızca e-posta doğrulama ve parola sıfırlama iletileri için Brevo SMTP ve 30 günlük döngüsel saklama süresine sahip AES-256 şifreli yedekleme için Backblaze B2 kullanılır. Kişisel verileriniz hiçbir koşulda pazarlama amacıyla paylaşılmaz veya ticari olarak devredilmez. Kullanılan altyapı sağlayıcılarının yurt dışında bulunabilmesi nedeniyle kişisel verilerinizin işlenmesinde KVKK Madde 9 kapsamındaki şeffaf aktarım esasları gözetilir.",
+    "retentionHeading": "5. Saklama Süresi ve Hesap Silme",
+    "retentionBody": "Hesabınıza bağlı kişisel veriler hesabınız aktif olduğu sürece saklanır. Hesap Ayarları üzerinden hesabınızı dilediğiniz zaman anında ve kalıcı olarak silebilirsiniz. Şifreli yedeklerdeki kayıtlar en fazla 30 günlük döngüsel saklama süresi sonunda otomatik olarak silinir. E-posta ve kimlik bilgisi içermeyen anonimleştirilmiş user_ref_hash rıza kayıtları, KVKK uyum yükümlülüklerinin belgelenmesi amacıyla saklanır.",
+    "retentionSettingsLink": "Hesap Ayarları (/settings)",
+    "rightsHeading": "6. KVKK Madde 11 Kapsamındaki Haklarınız ve Başvuru",
+    "rightsIntro": "KVKK Madde 11 uyarınca veri sorumlusu olan Değerli'ye başvurarak aşağıdaki haklarınızı kullanabilirsiniz:",
+    "rightLearn": "Kişisel verilerinizin işlenip işlenmediğini öğrenme,",
+    "rightInfo": "Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,",
+    "rightPurpose": "Kişisel verilerinizin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,",
+    "rightTransfer": "Yurt içinde veya yurt dışında kişisel verilerinizin aktarıldığı üçüncü kişileri bilme,",
+    "rightRectify": "Kişisel verilerinizin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,",
+    "rightDelete": "KVKK Madde 7 kapsamında kişisel verilerinizin silinmesini veya yok edilmesini isteme ve yapılan işlemlerin aktarım yapılan üçüncü kişilere bildirilmesini talep etme,",
+    "rightObject": "İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme.",
+    "rightsContact": "Haklarınıza ilişkin taleplerinizi Hesap Ayarları (/settings) üzerinden veya privacy@degerli.tech adresine e-posta göndererek iletebilirsiniz.",
+    "backToRegister": "Kayıt sayfasına dön",
+    "backToHome": "Piyasa genel görünümüne dön"
   },
   "signIn": {
     "formAriaLabel": "Giriş formu",

@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Outlet, useMatches } from 'react-router'
+import { Link, Outlet, useMatches } from 'react-router'
 
 import { DataSourceDisclaimer } from '@/components/DataSourceDisclaimer'
 import { Disclaimer } from '@/components/Disclaimer'
@@ -42,9 +42,17 @@ export function AppShell() {
           {isResearch ? <Disclaimer /> : null}
           <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-start">
             <DataSourceDisclaimer />
-            <p className="font-mono text-[11px] leading-relaxed text-muted-foreground md:text-right">
-              {t('app.name')} — {t('app.tagline')}
-            </p>
+            <div className="flex flex-col items-start gap-1.5 font-mono text-[11px] leading-relaxed text-muted-foreground md:items-end md:text-right">
+              <p>
+                {t('app.name')} — {t('app.tagline')}
+              </p>
+              <Link
+                to="/privacy"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                {t('footer.privacyNotice')}
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

@@ -3,6 +3,9 @@
     "name": "Değerli",
     "tagline": "BIST value investing research platform"
   },
+  "footer": {
+    "privacyNotice": "Privacy Notice (KVKK)"
+  },
   "common": {
     "loading": "Loading…",
     "error": "Something went wrong",
@@ -895,6 +898,7 @@
     "privacyNoticeTitle": "Privacy notice",
     "privacyNoticeTr": "Kişisel verileriniz, KVKK kapsamında hesap oluşturma ve araştırma çalışmanızı saklama amacıyla işlenir.",
     "privacyNoticeEn": "Your personal data is processed under the KVKK to create your account and store your research work.",
+    "privacyNoticeReadFull": "Read the full KVKK Privacy Notice",
     "submit": "Create account",
     "submitting": "Creating account…",
     "emailTaken": "An account with this e-mail already exists.",
@@ -908,6 +912,38 @@
     "verificationSentBody": "We sent a verification e-mail to {{email}}. Saving screens and DCF scenarios requires a verified e-mail.",
     "returnToWork": "Return to your work",
     "noReturnUrl": "Go to the market overview"
+  },
+  "privacy": {
+    "title": "KVKK Privacy Notice",
+    "subtitle": "Information on the processing of personal data under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
+    "versionLabel": "Notice Version",
+    "effectiveDateLabel": "Effective Date",
+    "controllerHeading": "1. Data Controller & Contact",
+    "controllerBody": "Değerli (degerli.tech) acts as the data controller for personal data processed on the platform. You may direct any KVKK inquiries or data-subject requests to privacy@degerli.tech.",
+    "dataHeading": "2. Personal Data Collected, Purposes & Cookies",
+    "dataIntro": "The platform follows data minimization and collects only what is strictly necessary to operate optional accounts:",
+    "dataAnonymous": "Anonymous research: Browsing market overviews, stock pages, screens, and DCF models without an account collects no personal data.",
+    "dataAccount": "Optional account data: Registered accounts store only your e-mail address, salted PBKDF2 password hash, language preference (tr/en), user-saved screens and DCF scenarios, and an anonymized consent hash (user_ref_hash) with notice version and timestamp.",
+    "dataCookies": "Cookies: Only strictly necessary first-party session and CSRF cookies (degerli.auth, degerli.csrf) are used. No third-party advertising or analytics tracking cookies are placed.",
+    "legalBasisHeading": "3. Collection Method & Legal Basis",
+    "legalBasisBody": "Personal data is collected electronically through registration, sign-in, and account settings forms. Processing relies on KVKK Article 5/2-c (performance of the account service) and Articles 5/2-ç and 5/2-f (compliance with legal obligations and platform security, including rate limiting).",
+    "processorsHeading": "4. Infrastructure, Processors & Cross-Border Transfer",
+    "processorsBody": "To operate the service, Değerli uses cloud VPS hosting (Oracle Cloud Infrastructure), Brevo SMTP strictly for verification and password-reset e-mails, and Backblaze B2 for AES-256 encrypted backups with 30-day rolling retention. Personal data is never traded or disclosed for marketing. Because infrastructure providers may operate outside Turkey, cross-border data transfers are disclosed transparently in accordance with KVKK Article 9.",
+    "retentionHeading": "5. Retention & Account Deletion",
+    "retentionBody": "Account data is retained while your account remains active. You may trigger immediate self-service hard deletion at any time via Account Settings. Encrypted backup snapshots expire automatically on a 30-day rolling schedule. Anonymized user_ref_hash consent records are retained without e-mail or PII solely to document KVKK compliance.",
+    "retentionSettingsLink": "Account Settings (/settings)",
+    "rightsHeading": "6. KVKK Article 11 Rights & Requests",
+    "rightsIntro": "Under Article 11 of KVKK, you may apply to Değerli to exercise the following rights regarding your personal data:",
+    "rightLearn": "Learn whether your personal data is being processed,",
+    "rightInfo": "Request information if your personal data has been processed,",
+    "rightPurpose": "Learn the purpose of processing your personal data and whether it is used in accordance with that purpose,",
+    "rightTransfer": "Know the third parties to whom your personal data is transferred domestically or abroad,",
+    "rightRectify": "Request rectification if your personal data is incomplete or inaccurately processed,",
+    "rightDelete": "Request erasure or destruction of your personal data under KVKK Article 7 and notification of those actions to third parties to whom the data was transferred,",
+    "rightObject": "Object to any outcome against you resulting from analysis exclusively by automated systems and request compensation for damages arising from unlawful processing.",
+    "rightsContact": "You can submit Article 11 requests through Account Settings (/settings) or by writing to privacy@degerli.tech.",
+    "backToRegister": "Back to registration",
+    "backToHome": "Back to market overview"
   },
   "signIn": {
     "formAriaLabel": "Sign-in form",
