@@ -56,6 +56,24 @@ public sealed class TradingCalendarTests
         new(2026, 10, 29), // Cumhuriyet Bayramı (Thu)
     ];
 
+    /// <summary>
+    /// The 2027 BIST full-closure weekdays (Pay Piyasası 2027 tatil tablosu — SLICE-045).
+    /// </summary>
+    private static readonly DateOnly[] Bist2027Closures =
+    [
+        new(2027, 1, 1),   // Yılbaşı (Fri)
+        new(2027, 3, 9),   // Ramazan Bayramı (Tue)
+        new(2027, 3, 10),  // Ramazan Bayramı (Wed)
+        new(2027, 3, 11),  // Ramazan Bayramı (Thu)
+        new(2027, 4, 23),  // Ulusal Egemenlik ve Çocuk Bayramı (Fri)
+        new(2027, 5, 17),  // Kurban Bayramı (Mon)
+        new(2027, 5, 18),  // Kurban Bayramı (Tue)
+        new(2027, 5, 19),  // Kurban Bayramı / Atatürk'ü Anma, Gençlik ve Spor Bayramı (Wed)
+        new(2027, 7, 15),  // Demokrasi ve Millî Birlik Günü (Thu)
+        new(2027, 8, 30),  // Zafer Bayramı (Mon)
+        new(2027, 10, 29), // Cumhuriyet Bayramı (Fri)
+    ];
+
     // ---------------------------------------------------------------------------------
     // TC-MDF-087 (i) — weekend ∪ configured holiday
     // ---------------------------------------------------------------------------------
@@ -209,17 +227,27 @@ public sealed class TradingCalendarTests
         Assert.Equal(
             Bist2026Closures.OrderBy(date => date),
             shipped.Where(date => date.Year == 2026).OrderBy(date => date));
+        Assert.Equal(
+            Bist2027Closures.OrderBy(date => date),
+            shipped.Where(date => date.Year == 2027).OrderBy(date => date));
 
         // The arefe (half-day) dates are trading sessions, never seeded as holidays.
         Assert.DoesNotContain(new DateOnly(2026, 10, 28), shipped);
         Assert.DoesNotContain(new DateOnly(2025, 10, 28), shipped);
         Assert.DoesNotContain(new DateOnly(2025, 6, 5), shipped);
+        Assert.DoesNotContain(new DateOnly(2027, 3, 8), shipped);
+        Assert.DoesNotContain(new DateOnly(2027, 10, 28), shipped);
+
+        // Weekend closures are already non-trading and must not be seeded.
+        Assert.DoesNotContain(new DateOnly(2027, 5, 1), shipped);
+        Assert.DoesNotContain(new DateOnly(2027, 5, 16), shipped);
 
         // The shipped list is what production actually reads: composing it through the same
         // options shape the container binds keeps this pin honest.
         var calendar = Calendar(shipped.Select(date => date.ToString("yyyy-MM-dd")).ToArray());
         Assert.All(shipped, date => Assert.False(calendar.IsTradingDay(date)));
         Assert.Equal(new DateOnly(2026, 10, 28), calendar.LatestTradingDayOnOrBefore(new DateOnly(2026, 10, 29)));
+        Assert.Equal(new DateOnly(2027, 5, 14), calendar.LatestTradingDayOnOrBefore(new DateOnly(2027, 5, 19)));
     }
 
     /// <summary>

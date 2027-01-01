@@ -7,7 +7,7 @@
 ## Phase 0 — Initial Production Launch (`degerli.tech`)
 
 - [ ] Merge verified slices (`SLICE-040`..`SLICE-043`) to `dev` → `main` so GHCR production builds include the ROIC omitted-debt-leg fix and KAP truncated-429 resilience.
-- [ ] Add `Ingestion__Macro__EvdsApiKey` (and optional `XU100` universe defaults for dividends/corporate-actions) to `compose.prod.yml`.
+- [x] Add `Ingestion__Macro__EvdsApiKey` (and optional `XU100` universe defaults for dividends/corporate-actions) to `compose.prod.yml`.
 - [ ] Provision VPS + configure DNS (`degerli.tech`), SMTP credentials, and initial 3-year database restore.
 - [ ] Data-quality follow-ups from initial audit:
   - Prefer `price_derived_share_counts` / balance-sheet `PAID_IN_CAPITAL` over stale MKK dev-gateway `share_counts` in `MarketSnapshotEngine`.

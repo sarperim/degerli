@@ -556,6 +556,39 @@ public sealed class LiveActivationTests : IClassFixture<PostgresFixture>, IClass
             StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// SLICE-045 — production compose wires the required KVKK consent salt
+    /// (<c>Auth__UserRefHashKey</c>), optional <c>Ingestion__Macro__EvdsApiKey</c>, and
+    /// <c>XU100</c> universe defaults for dividends and corporate actions, with matching
+    /// template entries in <c>.env.example</c>.
+    /// </summary>
+    [Fact]
+    public void SLICE_045_prod_compose_wires_auth_salt_macro_and_xu100_defaults()
+    {
+        var composeProd = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "compose.prod.yml"));
+        Assert.Contains(
+            "Auth__UserRefHashKey: ${Auth__UserRefHashKey:?set Auth__UserRefHashKey in .env}",
+            composeProd,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "Ingestion__Dividends__UniverseIndex: ${Ingestion__Dividends__UniverseIndex:-XU100}",
+            composeProd,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "Ingestion__CorporateActions__UniverseIndex: ${Ingestion__CorporateActions__UniverseIndex:-XU100}",
+            composeProd,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "Ingestion__Macro__EvdsApiKey: ${Ingestion__Macro__EvdsApiKey:-}",
+            composeProd,
+            StringComparison.Ordinal);
+
+        var envExample = File.ReadAllText(Path.Combine(FindRepositoryRoot(), ".env.example"));
+        Assert.Contains("Auth__UserRefHashKey=", envExample, StringComparison.Ordinal);
+        Assert.Contains("Ingestion__Dividends__UniverseIndex=XU100", envExample, StringComparison.Ordinal);
+        Assert.Contains("Ingestion__CorporateActions__UniverseIndex=XU100", envExample, StringComparison.Ordinal);
+    }
+
     // ---------------------------------------------------------------------------------
     // Harness
     // ---------------------------------------------------------------------------------

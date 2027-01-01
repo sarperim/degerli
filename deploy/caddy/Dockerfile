@@ -8,7 +8,7 @@
 # the Caddyfile's {$DOMAIN} environment placeholder at runtime (architecture §6.3).
 
 # --- SPA build -----------------------------------------------------------------
-FROM node:22-bookworm-slim AS spa
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS spa
 
 WORKDIR /web
 
