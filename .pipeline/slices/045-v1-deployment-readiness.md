@@ -20,6 +20,7 @@ scope:
   - tests/Api.IntegrationTests/Degerli.Api.IntegrationTests.csproj
   - src/Web/package.json
   - src/Web/package-lock.json
+  - .trivyignore.yaml
 ---
 
 # SLICE-045 — v1 Deployment Readiness (2027 Holidays, Prod Env Passthroughs, Multi-Arch Builds & Docs Freshness)
@@ -58,3 +59,4 @@ Prepare the v1 production deployment stack and supporting documentation for laun
 - Enabled multi-arch (`linux/amd64,linux/arm64`) builds via `$BUILDPLATFORM` build stages (`src/Api/Dockerfile`, `deploy/caddy/Dockerfile`) and QEMU + scoped GHA caches in `.github/workflows/deploy.yml`.
 - Bumped `Microsoft.*` NuGet packages `10.0.12` → `10.0.16` (0 vulnerable packages across all 9 projects; `dotnet build Degerli.sln -c Release` succeeded with 0 warnings/0 errors) and resolved `src/Web` npm HIGH advisories (`jsdom@^27.0.1` + `npm audit fix`: `npm audit --audit-level=high` exit 0, lint/typecheck/i18n/advice/api/build green, Vitest `65/65` files / `484/484` tests passed).
 - Updated `IMPLEMENTATION_STATUS.md` (`Last verified: 2027-01-01`; `scripts/implementation-status.sh` passed 141/141 checks), `deploy/README.md`, and `docs/roadmap.md`.
+- Refreshed `.trivyignore.yaml` against live Trivy scans of `degerli-api:scan` (0 CVEs) and `degerli-web:scan` (Alpine 3.24.4 OS layer 0 CVEs): pruned 5 resolved CVEs (`CVE-2026-78669`, `CVE-2026-111943`, `CVE-2026-78667`, `CVE-2026-97031`, `CVE-2026-97054`) and re-baselined the 8 upstream `usr/bin/caddy` Go 1.27.3 CVEs (`CVE-2026-116587`, `CVE-2026-116591`, `CVE-2026-78661`, `CVE-2026-97044`, `CVE-2026-97048`, `CVE-2026-97049`, `CVE-2026-97050`, `CVE-2026-97053`) scoped to `usr/bin/caddy` with `expired_at: 2027-03-31`.

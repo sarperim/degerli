@@ -651,7 +651,7 @@ the repo or the images (`.env.example` is the template; architecture §6.3).
 |---|---|
 | GitHub Actions secrets | `SSH_PRIVATE_KEY`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_HOST_KEY` |
 | GitHub Actions variables | `DEPLOY_PATH`, `PUBLIC_URL` |
-| VPS `.env` (compose) | `DOMAIN`, `POSTGRES_*`, `ConnectionStrings__Default`, `DEGERLI_BUILDER_PASSWORD`, `Auth__UserRefHashKey`, `Smtp__*`, `Evren__ApiKey`, `APP_URL`, `ALERT_EMAIL` (plus optional `Ingestion__Statements__Source`, `Ingestion__Disclosures__Source`, `Ingestion__Kap__ApiKey`, `Ingestion__Kap__ApiSecret`) |
+| VPS `.env` (compose) | `DOMAIN`, `POSTGRES_*`, `ConnectionStrings__Default`, `DEGERLI_BUILDER_PASSWORD`, `Auth__UserRefHashKey`, `Smtp__*`, `Evren__ApiKey`, `APP_URL`, `ALERT_EMAIL` (plus optional `Ingestion__Statements__Source`, `Ingestion__Disclosures__Source`, `Ingestion__Kap__ApiKey`, `Ingestion__Kap__ApiSecret`, `Ingestion__Macro__EvdsApiKey`) |
 | VPS `/etc/degerli/backup.env` | `BACKUP_PASSPHRASE`, `RCLONE_REMOTE` |
 
 `DEPLOY_HOST_KEY` is the deploy host's public host-key line exactly as it appears in
