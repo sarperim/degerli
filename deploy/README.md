@@ -28,7 +28,9 @@ Everything runs from [`compose.prod.yml`](../compose.prod.yml) on one Hetzner VP
 | `postgres` | `postgres:17` | private; backed up nightly |
 
 **Images are public on GHCR** (portfolio artifact, architecture §5). The VPS pulls
-without registry credentials. Build/push is owned by [`deploy.yml`](../.github/workflows/deploy.yml).
+without registry credentials. Build/push is owned by [`deploy.yml`](../.github/workflows/deploy.yml),
+and published images are multi-arch (`linux/amd64`, `linux/arm64`) to support both
+x86_64 and ARM64 hosts (such as Oracle Cloud Ampere A1).
 
 ---
 
@@ -48,7 +50,7 @@ without registry credentials. Build/push is owned by [`deploy.yml`](../.github/w
    cd /opt/degerli
    cp .env.example .env
    # edit .env: POSTGRES_PASSWORD, ConnectionStrings__Default, DEGERLI_BUILDER_PASSWORD,
-   #            Smtp__*, Evren__ApiKey, APP_URL, ALERT_EMAIL, DOMAIN
+   #            Auth__UserRefHashKey, Smtp__*, Evren__ApiKey, APP_URL, ALERT_EMAIL, DOMAIN
    ```
    `DEGERLI_BUILDER_PASSWORD` is required (**≥ 12 characters** — the minimum the seed
    enforces, `DegerliSeed.MinimumBuilderPasswordLength`): the `migrate` step seeds the
@@ -649,7 +651,7 @@ the repo or the images (`.env.example` is the template; architecture §6.3).
 |---|---|
 | GitHub Actions secrets | `SSH_PRIVATE_KEY`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_HOST_KEY` |
 | GitHub Actions variables | `DEPLOY_PATH`, `PUBLIC_URL` |
-| VPS `.env` (compose) | `DOMAIN`, `POSTGRES_*`, `ConnectionStrings__Default`, `DEGERLI_BUILDER_PASSWORD`, `Smtp__*`, `Evren__ApiKey`, `APP_URL`, `ALERT_EMAIL` (plus optional `Ingestion__Statements__Source`, `Ingestion__Disclosures__Source`, `Ingestion__Kap__ApiKey`, `Ingestion__Kap__ApiSecret`) |
+| VPS `.env` (compose) | `DOMAIN`, `POSTGRES_*`, `ConnectionStrings__Default`, `DEGERLI_BUILDER_PASSWORD`, `Auth__UserRefHashKey`, `Smtp__*`, `Evren__ApiKey`, `APP_URL`, `ALERT_EMAIL` (plus optional `Ingestion__Statements__Source`, `Ingestion__Disclosures__Source`, `Ingestion__Kap__ApiKey`, `Ingestion__Kap__ApiSecret`) |
 | VPS `/etc/degerli/backup.env` | `BACKUP_PASSPHRASE`, `RCLONE_REMOTE` |
 
 `DEPLOY_HOST_KEY` is the deploy host's public host-key line exactly as it appears in
