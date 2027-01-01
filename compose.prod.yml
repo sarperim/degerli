@@ -53,8 +53,12 @@ x-api-environment: &api-environment
   Ingestion__Disclosures__Source: ${Ingestion__Disclosures__Source:-kap-public}
   Ingestion__Statements__UniverseIndex: ${Ingestion__Statements__UniverseIndex:-XU100}
   Ingestion__Disclosures__UniverseIndex: ${Ingestion__Disclosures__UniverseIndex:-XU100}
+  Ingestion__Dividends__UniverseIndex: ${Ingestion__Dividends__UniverseIndex:-XU100}
+  Ingestion__CorporateActions__UniverseIndex: ${Ingestion__CorporateActions__UniverseIndex:-XU100}
+  Ingestion__Macro__EvdsApiKey: ${Ingestion__Macro__EvdsApiKey:-}
   Ingestion__Kap__ApiKey: ${Ingestion__Kap__ApiKey:-}
   Ingestion__Kap__ApiSecret: ${Ingestion__Kap__ApiSecret:-}
+  Auth__UserRefHashKey: ${Auth__UserRefHashKey:?set Auth__UserRefHashKey in .env}
   APP_URL: ${APP_URL:?set APP_URL in .env}
   ALERT_EMAIL: ${ALERT_EMAIL:?set ALERT_EMAIL in .env}
   DataProtection__KeysPath: /app/data-protection-keys
