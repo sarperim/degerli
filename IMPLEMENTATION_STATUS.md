@@ -15,7 +15,7 @@
 > default in `compose.dev.yml`, `compose.prod.yml`, and `.env.example` (`SLICE-003`) for statements
 > and disclosures.
 
-Last verified: 2026-11-03
+Last verified: 2027-01-01
 
 **Not to be confused with:**
 
