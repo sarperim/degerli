@@ -12,6 +12,7 @@ import {
 } from '@/components/honest-data'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { HelpTooltip } from '@/components/ui/help-tooltip'
 import {
   Table,
   TableBody,
@@ -33,6 +34,10 @@ import { SectionMarkers } from '@/screens/stock-page/SectionMarkers'
 import { KeyMetricsPanel } from '@/screens/stock-page/KeyMetricsPanel'
 import { LayoutNoticeBlock, StatementsView } from '@/screens/stock-page/StatementsView'
 import { ValuationHistoryChart } from '@/screens/stock-page/ValuationSection'
+import {
+  CONCEPT_GLOSSARY_KEYS,
+  type ConceptId,
+} from '@/screens/stock-page/conceptGlossary'
 import { servesStatements } from '@/screens/stock-page/statementsView'
 
 import {
@@ -125,6 +130,14 @@ const FINANCIAL_COLUMN_KEYS: Record<(typeof FINANCIAL_COLUMNS)[number], string> 
   ebit: 'stockPage.financials.columns.ebit',
   netIncome: 'stockPage.financials.columns.netIncome',
   fcf: 'stockPage.financials.columns.fcf',
+}
+
+const FINANCIAL_COLUMN_CONCEPTS: Partial<
+  Record<(typeof FINANCIAL_COLUMNS)[number], ConceptId>
+> = {
+  ebitda: 'ebitda',
+  ebit: 'ebit',
+  fcf: 'fcf',
 }
 
 /** SCR-005 §1 — Overview & Business Description (FR-RES-005/022/026). */
@@ -313,9 +326,25 @@ function FinancialsSummaryTable({
         <TableHeader>
           <TableRow>
             <TableHead>{t('stockPage.financials.columns.period')}</TableHead>
-            {FINANCIAL_COLUMNS.map((column) => (
-              <TableHead key={column}>{t(FINANCIAL_COLUMN_KEYS[column])}</TableHead>
-            ))}
+            {FINANCIAL_COLUMNS.map((column) => {
+              const columnLabel = t(FINANCIAL_COLUMN_KEYS[column])
+              const concept = FINANCIAL_COLUMN_CONCEPTS[column]
+              return (
+                <TableHead key={column}>
+                  {concept ? (
+                    <span className="inline-flex items-center gap-1">
+                      <span>{columnLabel}</span>
+                      <HelpTooltip
+                        term={columnLabel}
+                        description={t(CONCEPT_GLOSSARY_KEYS[concept])}
+                      />
+                    </span>
+                  ) : (
+                    columnLabel
+                  )}
+                </TableHead>
+              )
+            })}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -683,7 +712,15 @@ export function ProfitabilitySection({ symbol }: { symbol: string }) {
                     key={code}
                     className="grid grid-cols-[minmax(120px,180px)_1fr_auto] items-center gap-4 py-3"
                   >
-                    <dt className="font-mono text-xs text-muted-foreground">{title}</dt>
+                    <dt className="font-mono text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>{title}</span>
+                        <HelpTooltip
+                          term={title}
+                          description={t(CONCEPT_GLOSSARY_KEYS[code])}
+                        />
+                      </span>
+                    </dt>
                     <div
                       aria-hidden="true"
                       className="relative h-2 w-full bg-secondary"
@@ -742,6 +779,13 @@ const GROWTH_FAMILY_KEYS: Record<(typeof GROWTH_FAMILIES)[number], string> = {
   eps: 'stockPage.growth.families.eps',
   fcf: 'stockPage.growth.families.fcf',
   div: 'stockPage.growth.families.div',
+}
+
+const GROWTH_FAMILY_CONCEPTS: Partial<
+  Record<(typeof GROWTH_FAMILIES)[number], ConceptId>
+> = {
+  eps: 'eps',
+  fcf: 'fcf',
 }
 
 /** SCR-005 §5 — Growth (FR-RES-010/016). */
@@ -812,7 +856,23 @@ export function GrowthSection({ symbol }: { symbol: string }) {
                     className="border-b border-border pb-5"
                   >
                     <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-                      <span>3Y / 5Y / 10Y · TMS 29 (2023-12-31)</span>
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1">
+                          <span>3Y / 5Y / 10Y</span>
+                          <HelpTooltip
+                            term="CAGR"
+                            description={t(CONCEPT_GLOSSARY_KEYS.cagr)}
+                          />
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <span>TMS 29 (2023-12-31)</span>
+                          <HelpTooltip
+                            term="TMS 29"
+                            description={t(CONCEPT_GLOSSARY_KEYS.tms29)}
+                          />
+                        </span>
+                      </span>
                       <span>
                         {startYear} → {endYear}
                       </span>
@@ -938,13 +998,25 @@ export function GrowthSection({ symbol }: { symbol: string }) {
                       <TableBody>
                         {GROWTH_FAMILIES.map((family) => {
                           const windows = sectionData.metrics[family] ?? []
+                          const familyLabel = t(GROWTH_FAMILY_KEYS[family])
+                          const concept = GROWTH_FAMILY_CONCEPTS[family]
                           return (
                             <TableRow key={family}>
                               <TableHead
                                 scope="row"
                                 className="pl-0 align-middle font-semibold text-foreground"
                               >
-                                {t(GROWTH_FAMILY_KEYS[family])}
+                                {concept ? (
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span>{familyLabel}</span>
+                                    <HelpTooltip
+                                      term={familyLabel}
+                                      description={t(CONCEPT_GLOSSARY_KEYS[concept])}
+                                    />
+                                  </span>
+                                ) : (
+                                  familyLabel
+                                )}
                               </TableHead>
                               {windowOrder.map((yrs, colIdx) => {
                                 const w = windows.find((item) => item.window === yrs)
@@ -1120,7 +1192,13 @@ export function BalanceSheetSection({ symbol }: { symbol: string }) {
             <dl className="grid grid-cols-1 gap-6 border-b border-border pb-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
                 <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                  {t('stockPage.balanceSheet.bookValue')}
+                  <span className="inline-flex items-center gap-1">
+                    <span>{t('stockPage.balanceSheet.bookValue')}</span>
+                    <HelpTooltip
+                      term={t('stockPage.balanceSheet.bookValue')}
+                      description={t(CONCEPT_GLOSSARY_KEYS.bookValue)}
+                    />
+                  </span>
                 </dt>
                 <dd className="font-mono text-2xl font-medium tracking-tight text-foreground">
                   <FigureValue figure={sectionData.bookValue} locale={locale} />
@@ -1128,7 +1206,13 @@ export function BalanceSheetSection({ symbol }: { symbol: string }) {
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                  {t('stockPage.balanceSheet.bookValuePerShare')}
+                  <span className="inline-flex items-center gap-1">
+                    <span>{t('stockPage.balanceSheet.bookValuePerShare')}</span>
+                    <HelpTooltip
+                      term={t('stockPage.balanceSheet.bookValuePerShare')}
+                      description={t(CONCEPT_GLOSSARY_KEYS.bookValuePerShare)}
+                    />
+                  </span>
                 </dt>
                 <dd className="font-mono text-2xl font-medium tracking-tight text-[var(--stale-foreground)]">
                   <FigureValue figure={sectionData.bookValuePerShare} locale={locale} />
@@ -1136,26 +1220,39 @@ export function BalanceSheetSection({ symbol }: { symbol: string }) {
               </div>
             </dl>
             <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {BALANCE_SHEET_LINES.map((code) => (
-                <div
-                  key={code}
-                  data-line={code}
-                  className="flex items-center justify-between gap-3 border-b border-border pb-2"
-                >
-                  <dt className="text-xs text-muted-foreground">
-                    {t(BALANCE_SHEET_LINE_KEYS[code])}
-                  </dt>
-                  <dd className="font-mono text-sm font-medium text-foreground">
-                    <FigureValue
-                      figure={
-                        sectionData.lines[code] ?? { value: null, restated: false }
-                      }
-                      locale={locale}
-                      unit={code === SHARES_OUTSTANDING_LINE ? t('units.count') : undefined}
-                    />
-                  </dd>
-                </div>
-              ))}
+              {BALANCE_SHEET_LINES.map((code) => {
+                const lineLabel = t(BALANCE_SHEET_LINE_KEYS[code])
+                return (
+                  <div
+                    key={code}
+                    data-line={code}
+                    className="flex items-center justify-between gap-3 border-b border-border pb-2"
+                  >
+                    <dt className="text-xs text-muted-foreground">
+                      {code === 'sharesDiluted' ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>{lineLabel}</span>
+                          <HelpTooltip
+                            term={lineLabel}
+                            description={t(CONCEPT_GLOSSARY_KEYS.sharesDiluted)}
+                          />
+                        </span>
+                      ) : (
+                        lineLabel
+                      )}
+                    </dt>
+                    <dd className="font-mono text-sm font-medium text-foreground">
+                      <FigureValue
+                        figure={
+                          sectionData.lines[code] ?? { value: null, restated: false }
+                        }
+                        locale={locale}
+                        unit={code === SHARES_OUTSTANDING_LINE ? t('units.count') : undefined}
+                      />
+                    </dd>
+                  </div>
+                )
+              })}
             </dl>
             <SectionMarkers
               asOf={sectionData.asOf}
@@ -1317,7 +1414,15 @@ export function DividendsSection({ symbol }: { symbol: string }) {
               <Table>
                 <TableHeader className="bg-transparent">
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-0">{t('stockPage.dividends.columns.exDate')}</TableHead>
+                    <TableHead className="pl-0">
+                      <span className="inline-flex items-center gap-1">
+                        <span>{t('stockPage.dividends.columns.exDate')}</span>
+                        <HelpTooltip
+                          term={t('stockPage.dividends.columns.exDate')}
+                          description={t(CONCEPT_GLOSSARY_KEYS.exDate)}
+                        />
+                      </span>
+                    </TableHead>
                     <TableHead>{t('stockPage.dividends.columns.payDate')}</TableHead>
                     <TableHead className="pr-0 text-right">{t('stockPage.dividends.columns.amount')}</TableHead>
                   </TableRow>
@@ -1340,8 +1445,14 @@ export function DividendsSection({ symbol }: { symbol: string }) {
               </Table>
             </TableContainer>
             {sectionData.ttmPerShare !== undefined ? (
-              <p className="text-xs text-muted-foreground">
-                {t('stockPage.dividends.ttm')}:{' '}
+              <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1">
+                  <span>{t('stockPage.dividends.ttm')}:</span>
+                  <HelpTooltip
+                    term={t('stockPage.dividends.ttm')}
+                    description={t(CONCEPT_GLOSSARY_KEYS.ttm)}
+                  />
+                </span>
                 <span className="tabular-nums">
                   {formatNumber(locale, sectionData.ttmPerShare)}
                 </span>

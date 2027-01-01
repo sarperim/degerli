@@ -7,6 +7,7 @@ import {
   NotMeaningful,
   RestatedMarker,
 } from '@/components/honest-data'
+import { HelpTooltip } from '@/components/ui/help-tooltip'
 import {
   Table,
   TableBody,
@@ -27,6 +28,11 @@ import { formatAsOfDate, formatDecimal, formatNumber, formatPercent } from '@/li
 import { SectionBody } from '@/screens/stock-page/SectionBody'
 import { SectionMarkers } from '@/screens/stock-page/SectionMarkers'
 import { fetchStockKeyMetrics, stockPageQueryKeys } from '@/screens/stock-page/api'
+import {
+  CONCEPT_GLOSSARY_KEYS,
+  conceptIdForKeyMetric,
+  keyMetricTermKeyOverride,
+} from '@/screens/stock-page/conceptGlossary'
 import {
   corporateActionKindKey,
   financialProfileLabelKey,
@@ -232,7 +238,13 @@ function CapitalTrackerBlock({
       <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <div data-row="paidInCapital" className="flex flex-col gap-0.5 rounded-md border p-2">
           <dt className="text-xs text-muted-foreground">
-            {t('stockPage.capitalTracker.rows.paidInCapital')}
+            <span className="inline-flex items-center gap-1.5">
+              <span>{t('stockPage.capitalTracker.rows.paidInCapital')}</span>
+              <HelpTooltip
+                term={t('stockPage.capitalTracker.rows.paidInCapital')}
+                description={t(CONCEPT_GLOSSARY_KEYS.paidInCapital)}
+              />
+            </span>
           </dt>
           <dd className="text-sm font-medium text-foreground">
             {tracker.paidInCapital === null ? (
@@ -276,7 +288,13 @@ function CapitalTrackerBlock({
 
         <div data-row="shareCountChangeYoy" className="flex flex-col gap-0.5 rounded-md border p-2">
           <dt className="text-xs text-muted-foreground">
-            {t('stockPage.capitalTracker.rows.shareCountChangeYoy')}
+            <span className="inline-flex items-center gap-1.5">
+              <span>{t('stockPage.capitalTracker.rows.shareCountChangeYoy')}</span>
+              <HelpTooltip
+                term={t('stockPage.capitalTracker.rows.shareCountChangeYoy')}
+                description={t(CONCEPT_GLOSSARY_KEYS.shareCountChangeYoy)}
+              />
+            </span>
           </dt>
           <dd className="text-sm font-medium text-foreground">
             {tracker.shareCountChangeYoy.value === null ? <Dash /> : null}
@@ -301,7 +319,13 @@ function CapitalTrackerBlock({
 
         <div data-row="payoutRatio" className="flex flex-col gap-0.5 rounded-md border p-2">
           <dt className="text-xs text-muted-foreground">
-            {t('stockPage.capitalTracker.rows.payoutRatio')}
+            <span className="inline-flex items-center gap-1.5">
+              <span>{t('stockPage.capitalTracker.rows.payoutRatio')}</span>
+              <HelpTooltip
+                term={t('stockPage.capitalTracker.rows.payoutRatio')}
+                description={t(CONCEPT_GLOSSARY_KEYS.payoutRatio)}
+              />
+            </span>
           </dt>
           <dd className="text-sm font-medium text-foreground">
             {tracker.payoutRatio.value === null ? (
@@ -322,8 +346,12 @@ function CapitalTrackerBlock({
       </dl>
 
       <div data-slot="corporate-actions" className="flex flex-col gap-2">
-        <p className="text-xs font-medium text-muted-foreground">
-          {t('stockPage.capitalTracker.rows.bedelliBedelsizHistory')}
+        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <span>{t('stockPage.capitalTracker.rows.bedelliBedelsizHistory')}</span>
+          <HelpTooltip
+            term={t('stockPage.capitalTracker.rows.bedelliBedelsizHistory')}
+            description={t(CONCEPT_GLOSSARY_KEYS.bedelliBedelsiz)}
+          />
         </p>
         {tracker.corporateActions.length === 0 ? (
           <p data-slot="no-corporate-actions" className="text-sm text-muted-foreground">
@@ -451,15 +479,24 @@ export function KeyMetricsPanel({ symbol }: { symbol: string }) {
                       </TableRow>
                       {group.rows.map((metric) => {
                         const entry = metrics[metric.code]
+                        const metricLabel = t(metric.labelKey)
+                        const conceptId = conceptIdForKeyMetric(metric.code)
+                        const termKeyOverride = keyMetricTermKeyOverride(metric.code)
+                        const tooltipTerm = termKeyOverride ? t(termKeyOverride) : metricLabel
                         return (
                           <TableRow key={metric.code} data-metric={metric.code}>
                             <TableHead scope="row" className="font-normal text-foreground">
-                              {t(metric.labelKey)}
-                              {metric.window !== undefined &&
-                              entry?.windowYears != null &&
-                              entry.windowYears < metric.window ? (
-                                <>
-                                  {' '}
+                              <span className="inline-flex flex-wrap items-center gap-1.5">
+                                <span>{metricLabel}</span>
+                                {conceptId ? (
+                                  <HelpTooltip
+                                    term={tooltipTerm}
+                                    description={t(CONCEPT_GLOSSARY_KEYS[conceptId])}
+                                  />
+                                ) : null}
+                                {metric.window !== undefined &&
+                                entry?.windowYears != null &&
+                                entry.windowYears < metric.window ? (
                                   <span
                                     data-slot="actual-window"
                                     className="text-xs text-muted-foreground"
@@ -468,14 +505,9 @@ export function KeyMetricsPanel({ symbol }: { symbol: string }) {
                                       years: entry.windowYears,
                                     })}
                                   </span>
-                                </>
-                              ) : null}
-                              {entry?.regimeBreak === true ? (
-                                <>
-                                  {' '}
-                                  <RegimeBreakMarker />
-                                </>
-                              ) : null}
+                                ) : null}
+                                {entry?.regimeBreak === true ? <RegimeBreakMarker /> : null}
+                              </span>
                             </TableHead>
                             <TableCell className="text-right">
                               <CurrentValue

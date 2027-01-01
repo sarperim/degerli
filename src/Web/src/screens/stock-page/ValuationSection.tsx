@@ -6,6 +6,7 @@ import type { TooltipContentProps } from 'recharts'
 
 import { NotMeaningful } from '@/components/honest-data'
 import { EmptyState } from '@/components/ui/empty-state'
+import { HelpTooltip } from '@/components/ui/help-tooltip'
 import type {
   SectorStripEntry,
   StockValuationResponse,
@@ -16,6 +17,7 @@ import { SectionBody } from '@/screens/stock-page/SectionBody'
 import { SectionMarkers } from '@/screens/stock-page/SectionMarkers'
 import { SectionShell } from '@/screens/stock-page/StockSections'
 import { fetchStockValuation, stockPageQueryKeys } from '@/screens/stock-page/api'
+import { CONCEPT_GLOSSARY_KEYS } from '@/screens/stock-page/conceptGlossary'
 import {
   filterValuationHistoryByRange,
   isPercentValuationMetric,
@@ -247,7 +249,13 @@ function StripMetric({
       className="flex flex-col gap-1.5 border-b border-border pb-4 lg:border-b-0 lg:pb-0"
     >
       <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-        {label}
+        <span className="inline-flex items-center gap-1">
+          <span>{label}</span>
+          <HelpTooltip
+            term={label}
+            description={t(CONCEPT_GLOSSARY_KEYS[code])}
+          />
+        </span>
       </dt>
       <dd className="flex flex-col gap-1">
         <span
@@ -407,6 +415,7 @@ export function ValuationSection({ symbol }: { symbol: string }) {
               <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {VALUATION_METRIC_ORDER.map((code) => {
                   const value = data.current[code] ?? null
+                  const metricLabel = t(VALUATION_METRIC_LABEL_KEYS[code])
                   return (
                     <div
                       key={code}
@@ -414,7 +423,13 @@ export function ValuationSection({ symbol }: { symbol: string }) {
                       className="flex items-center justify-between gap-3"
                     >
                       <dt className="text-xs text-muted-foreground">
-                        {t(VALUATION_METRIC_LABEL_KEYS[code])}
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>{metricLabel}</span>
+                          <HelpTooltip
+                            term={metricLabel}
+                            description={t(CONCEPT_GLOSSARY_KEYS[code])}
+                          />
+                        </span>
                       </dt>
                       <dd
                         data-slot="stock-value"
