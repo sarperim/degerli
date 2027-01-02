@@ -310,6 +310,35 @@ describe('TC-ACC-023 — Register error and outcome states render', () => {
     )
 
     await screen.findByText(catalogValue('en', 'register.successTitle'))
-    expect(receivedBody).toMatchObject({ languagePref: 'en' })
+    expect(receivedBody).toMatchObject({
+      languagePref: 'en',
+      consent: { noticeVersion: '2027-01' },
+    })
+  })
+
+  it('links to the full KVKK privacy notice at /privacy and submits noticeVersion 2027-01', async () => {
+    const user = userEvent.setup()
+    let receivedBody: Record<string, unknown> | null = null
+    server.use(
+      http.post(`${API_BASE}/auth/register`, async ({ request }) => {
+        receivedBody = (await request.json()) as Record<string, unknown>
+        return HttpResponse.json({ email: VALID_EMAIL }, { status: 201 })
+      }),
+    )
+
+    renderRegister()
+
+    const privacyLink = screen.getByRole('link', {
+      name: catalogValue('tr', 'register.privacyNoticeReadFull'),
+    })
+    expect(privacyLink).toHaveAttribute('href', '/privacy')
+
+    await fillValid(user)
+    await user.click(screen.getByRole('button', { name: tr.submit }))
+
+    await screen.findByText(catalogValue('tr', 'register.successTitle'))
+    expect(receivedBody).toMatchObject({
+      consent: { noticeVersion: '2027-01' },
+    })
   })
 })

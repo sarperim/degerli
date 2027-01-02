@@ -13,10 +13,10 @@ export const PASSWORD_MIN_LENGTH = 10
  * Version of the privacy notice a consent is recorded against (BR-ACC-002).
  *
  * Must be one the API accepts (`Auth` section `NoticeVersions`, `src/Api/Identity/AuthOptions.cs`:
- * server default and `appsettings.json` both serve `"2026-10"`); any other value is
+ * server default and `appsettings.json` accept `"2026-10"` and `"2027-01"`); any other value is
  * rejected 400 `VALIDATION_FAILED` `consent.noticeVersion:"unknown"`.
  */
-export const PRIVACY_NOTICE_VERSION = '2026-10'
+export const PRIVACY_NOTICE_VERSION = '2027-01'
 
 // Pragmatic e-mail shape check; the server owns the authoritative validation.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
