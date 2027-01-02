@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The checked-in fixture-universe module (test strategy §12, decision F): one
+       synthetic dataset shared by the L2 integration suite and the L4 compose.ci
+       stack. It is a plain library over Degerli.Persistence so both callers seed
+       through exactly one deterministic code path; the L2 absolute-date variant and
+       the L4 now-anchored variant are the same module with a different
+       FixtureAnchor. It is deliberately a fixtures-only assembly — no product
+       behavior lives here. -->
+  <!-- It is also the L4 seeding entrypoint: `dotnet Degerli.Fixtures.dll` applies
+       migrations + the now-anchored variant against ConnectionStrings__Default
+       (compose.ci.yml `fixtures` one-shot service). The seeded-universe types stay
+       usable as a library from the integration tests. -->
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Degerli.Fixtures</AssemblyName>
+    <RootNamespace>Degerli.Fixtures</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Persistence/Degerli.Persistence.csproj" />
+    <!-- The L4 entrypoint runs the product's derived-data jobs at the anchor so the
+         compose.ci stack serves populated market/derived reads (TKT-foundation-013).
+         The jobs are the single source of truth for the formulas, so the fixture
+         module composes them rather than re-deriving their values. Transitive over
+         src/Core. The Dockerfile.ci already copies all of src/ and publishes this
+         project, so no Dockerfile change is needed. -->
+    <ProjectReference Include="../../src/Ingestion/Degerli.Ingestion.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Real-source capture and double payloads live as standalone .json/.html files on
+         disk under Payloads/<source>/ and compile into Degerli.Fixtures.dll under the
+         stable manifest name `real-sources/<catalog-name>`. -->
+    <EmbeddedResource Include="Payloads\**\*" LogicalName="real-sources/%(Filename)" />
+  </ItemGroup>
+
+</Project>

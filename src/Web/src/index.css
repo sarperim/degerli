@@ -1,0 +1,324 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-anchor: none;
+  }
+
+  body {
+    overflow-anchor: none;
+    overflow-x: clip;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--color-ring);
+  }
+}
+
+/* Tactile atmosphere from geminisonuiux.html: interactive canvas grid, film grain & magnetic reticle */
+#global-grid-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.cursorless-active,
+  html.cursorless-active * {
+    cursor: none !important;
+  }
+}
+
+.cursor-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate3d(-100px, -100px, 0);
+  opacity: 0;
+  transition: opacity 140ms ease;
+  will-change: transform, width, height;
+}
+
+.cursor-reticle.visible {
+  opacity: 1;
+}
+
+.cursor-reticle.is-text {
+  opacity: 0 !important;
+}
+
+.cursor-reticle span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--brand-accent);
+  border-style: solid;
+}
+
+.cursor-reticle .tl {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.cursor-reticle .tr {
+  top: 0;
+  right: 0;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.cursor-reticle .bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.cursor-reticle .br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 101;
+  mix-blend-mode: difference;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.cursor-dot::before,
+.cursor-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: #ffffff;
+  transform: translate(-50%, -50%);
+  transition: transform 120ms ease, height 120ms ease, opacity 120ms ease;
+}
+
+.cursor-dot::before {
+  width: 11px;
+  height: 1.5px;
+}
+
+.cursor-dot::after {
+  width: 1.5px;
+  height: 11px;
+}
+
+.cursor-dot.visible {
+  opacity: 1;
+}
+
+.cursor-dot.is-text::before {
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleX(0);
+}
+
+.cursor-dot.is-text::after {
+  height: 18px;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-reticle,
+  .cursor-dot {
+    display: none !important;
+  }
+}
+
+/* SLICE-039: Split-Rail Fill viewport scroll indicator.
+   A compact 1px bronze progress rail pinned to the right edge. Native main-viewport
+   scrollbars are hidden on fine pointers; nested scroll surfaces keep a quiet 6px bar. */
+@media (hover: hover) and (pointer: fine) {
+  /* Suppress the native main-viewport scrollbar only while the rail is mounted
+     and active (html.scroll-rail-active), so non-rail desktop contexts and
+     environments where the component never mounts keep the native scrollbar. */
+  html.scroll-rail-active,
+  html.scroll-rail-active body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html.scroll-rail-active::-webkit-scrollbar,
+  html.scroll-rail-active body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  :where(*:not(html):not(body)) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) var(--color-background);
+  }
+
+  :where(*:not(html):not(body))::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  :where(*:not(html):not(body))::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  :where(*:not(html):not(body))::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 0;
+  }
+
+  :where(*:not(html):not(body))::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-accent);
+  }
+}
+
+.viewport-scroll-rail {
+  position: fixed;
+  top: clamp(88px, 16vh, 148px);
+  bottom: clamp(48px, 14vh, 132px);
+  right: 2px;
+  width: 22px;
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.viewport-scroll-rail[data-overflow='true'].is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 150ms ease-out;
+}
+
+.viewport-scroll-rail__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 10px;
+  width: 2px;
+}
+
+.viewport-scroll-rail__base {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: var(--color-border);
+  opacity: 0.65;
+}
+
+.viewport-scroll-rail__fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--brand-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: width 160ms ease;
+  will-change: transform;
+}
+
+.viewport-scroll-rail:hover .viewport-scroll-rail__fill,
+.viewport-scroll-rail.is-dragging .viewport-scroll-rail__fill {
+  width: 2px;
+}
+
+.viewport-scroll-rail__tick {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 1px;
+  background: var(--brand-accent);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.viewport-scroll-rail__readout {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-muted-foreground);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) translateY(-50%);
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.viewport-scroll-rail.is-dragging .viewport-scroll-rail__readout {
+  opacity: 1;
+}
+
+body.scroll-rail-dragging {
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport-scroll-rail,
+  .viewport-scroll-rail.is-visible,
+  .viewport-scroll-rail__fill,
+  .viewport-scroll-rail__readout {
+    transition-duration: 1ms;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  .viewport-scroll-rail {
+    display: none !important;
+  }
+}

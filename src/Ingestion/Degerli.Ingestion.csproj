@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Degerli.Core.csproj" />
+    <!-- C3a writes the fact tables, so the ingestion adapters own their persistence
+         through the one shared EF model (`Degerli.Persistence` header note). -->
+    <ProjectReference Include="../Persistence/Degerli.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.8.6" />
+    <PackageReference Include="Cronos" Version="0.13.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- Data platform workers (C3a/C3c): source adapters, validation, scheduler and the
+       run ledger. Hosted in-process by the API container (AD-04). -->
+
+</Project>

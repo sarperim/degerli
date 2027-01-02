@@ -1,0 +1,1228 @@
+{
+  "app": {
+    "name": "Değerli",
+    "tagline": "BIST değer yatırımı araştırma platformu"
+  },
+  "footer": {
+    "privacyNotice": "KVKK Aydınlatma Metni"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "error": "Bir şeyler ters gitti",
+    "retry": "Yeniden dene",
+    "cancel": "Vazgeç",
+    "close": "Kapat"
+  },
+  "units": {
+    "percent": "%",
+    "percentYoY": "% (yıllık)",
+    "ratio": "x",
+    "currencyTry": "₺",
+    "count": "adet",
+    "usdPerOunce": "USD/ons",
+    "tryPerGram": "₺/g",
+    "unknown": "Birim belirtilmemiş"
+  },
+  "header": {
+    "ariaLabel": "Site başlığı",
+    "primaryNav": "Ana menü",
+    "languageToggle": "Dil seçimi",
+    "themeToggle": "Koyu tema",
+    "lightMode": "Açık",
+    "darkMode": "Koyu",
+    "turkish": "Türkçe",
+    "english": "English",
+    "searchLabel": "Hisse ara",
+    "searchPlaceholder": "Kod veya şirket adı ara",
+    "signIn": "Giriş yap",
+    "register": "Kayıt ol",
+    "signOut": "Çıkış yap"
+  },
+  "nav": {
+    "marketOverview": "Piyasa Genel Görünümü",
+    "stocks": "Hisse Senetleri",
+    "screener": "Tarayıcı",
+    "savedScreens": "Kayıtlı Taramalarım",
+    "dcfScenarios": "DCF Senaryolarım",
+    "settings": "Hesap Ayarları",
+    "admin": "Yönetim"
+  },
+  "placeholder": {
+    "badge": "İskelet",
+    "note": "Bu ekran TKT-foundation-002 kapsamında yalnızca yapı iskeleti olarak yer alır."
+  },
+  "screens": {
+    "marketOverview": {
+      "title": "Piyasa Genel Görünümü",
+      "description": "BIST 100/30 endeksleri, sektörler, piyasa genişliği, hareket edenler ve makro göstergeler için giriş noktası.",
+      "asOfExplanation": "Fiyatlar en güncel tamamlanmış seansın kapanış değerleridir; gün içi fiyat gösterilmez."
+    },
+    "stockList": {
+      "title": "Hisse Senetleri",
+      "description": "Kapsanan tüm hisseleri sektöre göre filtreleyin ve ada/koda göre arayın."
+    },
+    "screener": {
+      "title": "Tarayıcı",
+      "description": "Beş metrik ailesi üzerinden VE mantığıyla ölçüt kurun ve eşleşen hisseleri görün."
+    },
+    "savedScreens": {
+      "title": "Kayıtlı Taramalarım",
+      "description": "Kayıtlı taramalarınızı en güncel EOD verisiyle yeniden çalıştırın, adlandırın ve silin."
+    },
+    "stockPage": {
+      "title": "Hisse Sayfası",
+      "description": "Bir hissenin iş tanımı, değerleme, finansallar, kârlılık, büyüme, bilanço, temettü ve KAP raporları bölümleri."
+    },
+    "dcfCalculator": {
+      "title": "DCF Hesaplayıcı",
+      "description": "Kendi varsayımlarınızla bir hissenin adil değerini hesaplayın ve duyarlılık tablosunu inceleyin."
+    },
+    "register": {
+      "title": "Kayıt Ol",
+      "description": "E-posta ve parola ile hesap oluşturun; yarım kalan işinize dönün."
+    },
+    "signIn": {
+      "title": "Giriş Yap",
+      "description": "E-posta ve parola ile oturum açın; kayıtlı dil tercihiniz uygulanır."
+    },
+    "passwordReset": {
+      "title": "Parola Sıfırlama",
+      "description": "E-posta ile gönderilen bağlantı üzerinden parolanızı yenileyin."
+    },
+    "accountSettings": {
+      "title": "Hesap Ayarları",
+      "description": "Dil tercihi, parola değişikliği, kayıtlı işler ve hesap silme işlemlerini yönetin."
+    },
+    "dcfScenarios": {
+      "title": "DCF Senaryolarım",
+      "description": "Hisselere göre gruplanmış kayıtlı DCF senaryolarınızı açın, adlandırın ve silin."
+    },
+    "admin": {
+      "title": "Yönetim Paneli",
+      "description": "Yalnızca geliştiriciye açık operasyonel özet, karantina, kapsam ve çalıştırma günlüğü yüzeyi.",
+      "sessionErrorTitle": "Yönetim alanı doğrulanamadı",
+      "sessionErrorBody": "Erişiminiz doğrulanırken bir sorun oluştu. Lütfen tekrar deneyin."
+    }
+  },
+  "stockPage": {
+    "identity": {
+      "withName": "{{symbol}} — {{name}}"
+    },
+    "sectionsLabel": "Bölümler",
+    "sections": {
+      "overview": "Genel Bakış",
+      "valuation": "Değerleme",
+      "financials": "Finansallar",
+      "profitability": "Kârlılık",
+      "growth": "Büyüme",
+      "balanceSheet": "Bilanço",
+      "dividends": "Temettüler",
+      "kapReports": "KAP Raporları"
+    },
+    "overview": {
+      "openKapReports": "KAP Raporlarını aç ↗"
+    },
+    "descriptionLastReviewed": "Son inceleme: {{date}}",
+    "sectionErrorTitle": "Bu bölüm yüklenemedi",
+    "sectionErrorBody": "Bu bölüm yüklenirken bir sorun oluştu. Diğer bölümler etkilenmedi.",
+    "dcfHandoff": "DCF hesaplayıcıyı aç",
+    "backToStockList": "← Hisse Senetleri",
+    "valuation": {
+      "current": {
+        "title": "Güncel çarpanlar"
+      },
+      "history": {
+        "title": "Fiyat geçmişi",
+        "captionAdjusted": "{{count}} düzeltilmiş kapanış",
+        "captionRaw": "{{count}} kapanış",
+        "close": "Kapanış",
+        "range": {
+          "label": "Zaman aralığı",
+          "1W": "1H",
+          "1M": "1A",
+          "1Y": "1Y",
+          "max": "Tümü"
+        }
+      },
+      "strip": {
+        "title": "Sektör karşılaştırması",
+        "sectorMedian": "Sektör medyanı",
+        "noMedian": "Sektör medyanı yok",
+        "noSectorDataTitle": "Bu sektör için yeterli veri yok",
+        "peerCount": "{{count}} emsalin medyanı",
+        "exclusionDisclosure": "F/K medyanı zarar eden şirketleri hariç tutar ({{count}} hariç)."
+      },
+      "metrics": {
+        "pe": "F/K",
+        "pb": "PD/DD",
+        "ev_ebitda": "FD/FAVÖK",
+        "ev_fcf": "FD/Serbest Nakit Akışı",
+        "fcf_yield": "Serbest Nakit Akışı Getirisi"
+      }
+    },
+    "financials": {
+      "openKapReports": "Tam KAP Raporları ↗",
+      "period": "FY{{year}}",
+      "periodQuarter": "Ç{{quarter}} {{year}}",
+      "periodEnding": "{{date}} biten dönem",
+      "columns": {
+        "period": "Dönem",
+        "revenue": "Hasılat",
+        "ebitda": "FAVÖK",
+        "ebit": "FVÖK",
+        "netIncome": "Net kâr",
+        "fcf": "Serbest nakit akışı"
+      },
+      "basis": {
+        "label": "Dönem türü",
+        "annual": "Yıllık",
+        "quarterly": "Çeyreklik"
+      },
+      "spanLabel": "{{year}} {{months}} Aylık ({{range}})",
+      "tableCaption": "{{date}} itibarıyla · Tutarlar ₺ cinsindendir",
+      "emptyBasis": "Bu dönem türü için finansal tablo yok.",
+      "badges": {
+        "consolidated": "Konsolide",
+        "solo": "Solo",
+        "tms29": "TMS 29 Enflasyon Düzeltmeli",
+        "kapSource": "KAP Kaynak"
+      },
+      "tables": {
+        "incomeStatement": "Gelir Tablosu",
+        "balanceSheet": "Finansal Durum Tablosu",
+        "cashFlow": "Nakit Akış Tablosu"
+      },
+      "groups": {
+        "currentAssets": "Dönen Varlıklar",
+        "nonCurrentAssets": "Duran Varlıklar",
+        "liabilities": "Yükümlülükler",
+        "equity": "Özkaynaklar",
+        "derived": "Türetilmiş Kalemler"
+      },
+      "rows": {
+        "rev": "Hasılat",
+        "revenueGrowthYoy": "Hasılat Büyümesi (Yıllık %)",
+        "cogs": "Satışların Maliyeti",
+        "grossProfit": "Brüt Kâr",
+        "grossMargin": "Brüt Kâr Marjı (%)",
+        "rnd": "Ar-Ge Giderleri",
+        "sga": "Genel Yönetim Giderleri (SG&A)",
+        "opIncomeOther": "Esas Faaliyetlerden Diğer Gelirler",
+        "opExpenseOther": "Esas Faaliyetlerden Diğer Giderler",
+        "ebit": "Faaliyet Kârı (FVÖK)",
+        "operatingMargin": "Faaliyet Kâr Marjı (%)",
+        "ebitda": "FAVÖK",
+        "ebitdaMargin": "FAVÖK Marjı (%)",
+        "investIncome": "Yatırım Faaliyetlerinden Gelirler",
+        "investExpense": "Yatırım Faaliyetlerinden Giderler",
+        "finIncome": "Finansman Gelirleri",
+        "finExpense": "Finansman Giderleri",
+        "monetaryGl": "Net Parasal Pozisyon Kâr/Zararı (TMS 29)",
+        "pretaxIncome": "Vergi Öncesi Kâr",
+        "taxExpense": "Vergi Gideri",
+        "effectiveTaxRate": "Efektif Vergi Oranı (%)",
+        "netIncome": "Net Kâr (Toplam)",
+        "netIncomeParent": "Net Kâr (Ana Ortaklık)",
+        "netMarginParent": "Net Kâr Marjı (Ana Ortaklık, %)",
+        "cash": "Nakit ve Nakit Benzerleri",
+        "stInvestments": "Kısa Vadeli Finansal Yatırımlar",
+        "tradeReceivables": "Ticari Alacaklar",
+        "inventory": "Stoklar",
+        "otherCurrentAssets": "Diğer Dönen Varlıklar",
+        "currentAssets": "Toplam Dönen Varlıklar",
+        "ppeNet": "Maddi Duran Varlıklar (Net)",
+        "rouAsset": "Kullanım Hakkı Varlıkları (TFRS 16)",
+        "goodwill": "Şerefiye",
+        "intangibles": "Maddi Olmayan Duran Varlıklar",
+        "otherNonCurrentAssets": "Diğer Duran Varlıklar",
+        "totalAssets": "Toplam Varlıklar",
+        "shortTermDebt": "Kısa Vadeli Borçlanmalar",
+        "stLease": "Kiralama Yükümlülükleri (Kısa Vadeli)",
+        "tradePayables": "Ticari Borçlar",
+        "deferredRevenue": "Ertelenmiş Gelirler",
+        "otherCurrentLiabilities": "Diğer Kısa Vadeli Yükümlülükler",
+        "currentLiabilities": "Toplam Kısa Vadeli Yükümlülükler",
+        "longTermDebt": "Uzun Vadeli Borçlanmalar",
+        "ltLease": "Kiralama Yükümlülükleri (Uzun Vadeli)",
+        "otherNonCurrentLiabilities": "Diğer Uzun Vadeli Yükümlülükler",
+        "totalLiabilities": "Toplam Yükümlülükler",
+        "paidInCapital": "Ödenmiş Sermaye",
+        "tms29Adjustment": "TMS 29 Sermaye Düzeltmesi",
+        "retainedEarnings": "Geçmiş Yıllar Kâr/Zararları",
+        "equityParent": "Ana Ortaklığa Ait Özkaynaklar",
+        "minorityInterest": "Kontrol Gücü Olmayan Paylar",
+        "totalEquity": "Toplam Özkaynaklar",
+        "netWorkingCapital": "Net İşletme Sermayesi",
+        "grossDebt": "Brüt Borç",
+        "netDebt": "Net Borç",
+        "tangibleBookValue": "Maddi Defter Değeri",
+        "bvps": "Hisse Başına Defter Değeri (BVPS)",
+        "tbvPerShare": "Düzeltilmiş TBV/Pay",
+        "cfNetIncome": "Dönem Kârı",
+        "deprAmort": "Amortisman ve İtfa Gideri",
+        "impairment": "Değer Düşüklüğü (İptali)",
+        "provisions": "Karşılıklar",
+        "monetaryAdj": "Parasal Pozisyon Kazanç/Kayıp Düzeltmeleri",
+        "wcChange": "İşletme Sermayesindeki Değişimler",
+        "ocf": "İşletme Faaliyetlerinden Nakit Akışı (CFO)",
+        "capex": "Yatırım Harcamaları (CapEx)",
+        "fcf": "Serbest Nakit Akışı",
+        "fcfMargin": "Serbest Nakit Akışı Marjı (%)",
+        "fcfPerShare": "Hisse Başına Serbest Nakit Akışı",
+        "assetSaleProceeds": "Duran Varlık Satış Gelirleri",
+        "acquisitionCash": "Devralma Nakit Çıkışları (M&A)",
+        "equityIssueCash": "Bedelli Sermaye Artırımı Nakit Girişi",
+        "buyback": "Geri Edinilen Paylar",
+        "dividendsPaid": "Ödenen Temettüler",
+        "interestPaid": "Ödenen Faiz",
+        "debtIssued": "Borçlanma Nakit Girişleri",
+        "debtRepaid": "Borç Ödeme Nakit Çıkışları"
+      },
+      "ev": {
+        "title": "Piyasa ve Firma Değeri",
+        "sharePrice": "Pay Fiyatı",
+        "splitAdjShares": "Bölünme Düzeltmeli Pay Sayısı",
+        "marketCap": "Piyasa Değeri",
+        "grossDebt": "+ Brüt Borç",
+        "cash": "− Nakit ve Nakit Benzerleri",
+        "minorityInterest": "+ Kontrol Gücü Olmayan Paylar",
+        "enterpriseValue": "= Firma Değeri (FD)"
+      },
+      "layoutNotice": {
+        "title": "Banka/sigorta düzeni",
+        "body": "Bu şirket banka veya sigorta muhasebe düzeninde raporluyor; sanayi şirketleri için hazırlanan tablo düzeni bu şirkete uygulanmaz. Banka formatındaki tablolar ayrı bir adımda eklenecek, bu yüzden burada yarım doldurulmuş bir tablo gösterilmiyor."
+      }
+    },
+    "statements": {
+      "subtabs": {
+        "label": "Tablo görünümü",
+        "all": "Tüm tablolar",
+        "IS": "Gelir (IS)",
+        "BS": "Bilanço (BS)",
+        "CF": "Nakit akış (CF)"
+      }
+    },
+    "profitability": {
+      "metrics": {
+        "roic": "ROIC",
+        "roe": "ROE",
+        "gross_margin": "Brüt kâr marjı",
+        "operating_margin": "Faaliyet kâr marjı"
+      }
+    },
+    "growth": {
+      "families": {
+        "rev": "Hasılat",
+        "eps": "HBK",
+        "fcf": "Serbest nakit akışı",
+        "div": "Temettüler"
+      },
+      "window": "{{years}} yıl",
+      "actualWindow": "fiili {{years}} yıl"
+    },
+    "balanceSheet": {
+      "period": "FY{{year}}",
+      "lines": {
+        "cash": "Nakit",
+        "shortTermDebt": "Kısa vadeli borç",
+        "longTermDebt": "Uzun vadeli borç",
+        "totalEquity": "Toplam özkaynak",
+        "currentAssets": "Dönen varlıklar",
+        "currentLiabilities": "Kısa vadeli yükümlülükler",
+        "sharesDiluted": "Seyreltilmiş pay sayısı",
+        "sharesOutstanding": "Pay sayısı"
+      },
+      "bookValue": "Defter değeri",
+      "bookValuePerShare": "Hisse başına defter değeri"
+    },
+    "dividends": {
+      "columns": {
+        "exDate": "Hak kullanım tarihi",
+        "payDate": "Ödeme tarihi",
+        "amount": "Hisse başına tutar"
+      },
+      "ttm": "Son 12 ay hisse başına temettü",
+      "neverPaidTitle": "Temettü ödenmedi",
+      "neverPaidBody": "Bu şirket hiç temettü ödemedi.",
+      "neverPaidCoverage": "Bu, temettü verimizin kapsadığı dönem için geçerlidir; bu dönemden önceki ödemeler burada görünmez.",
+      "unavailableTitle": "Temettü verisi yok",
+      "unavailableBody": "Bu şirket için temettü verisi henüz yüklenmedi."
+    },
+    "keyMetrics": {
+      "title": "Kilit Değer Metrikleri ve Rekabet Avantajı Göstergeleri",
+      "tableCaption": "{{date}} itibarıyla · Değerler sunucudan geldiği gibidir",
+      "columns": {
+        "metric": "Metrik",
+        "current": "Güncel",
+        "companyMedian": "5Y Şirket Medyanı",
+        "sectorMedian": "Sektör Medyanı"
+      },
+      "groups": {
+        "moat": "Kârlılık ve Nakit Dönüşümü",
+        "valuation": "Değerleme",
+        "health": "Finansal Sağlık",
+        "growth": "Büyüme (3Y ve 5Y CAGR)"
+      },
+      "rows": {
+        "roic": "ROIC (%)",
+        "croic": "CROIC (%)",
+        "roe": "ROE (Grup/Konsolide, %)",
+        "roa": "ROA (%)",
+        "fcf_ni": "FCF / Net Kâr (Yıllık)",
+        "fcf_ni_3y": "FCF / Net Kâr (3Y Ortalama)",
+        "cfo_ebit": "CFO / FVÖK",
+        "monetary_gain_pretax": "Parasal Kazanç / Vergi Öncesi Kâr (%) (TMS 29)",
+        "ev_ebit": "FD/FVÖK",
+        "ev_ebitda": "FD/FAVÖK",
+        "pe": "F/K",
+        "p_fcf": "F/Serbest Nakit Akışı",
+        "fcf_yield": "Serbest Nakit Akışı Getirisi (%)",
+        "pb": "PD/DD",
+        "p_tbv": "PD/Maddi Defter Değeri",
+        "div_yield": "Temettü Verimi (%)",
+        "net_debt_ebitda": "Net Borç / FAVÖK",
+        "net_debt_fcf": "Net Borç / Serbest Nakit Akışı",
+        "interest_coverage": "FVÖK / Faiz Gideri",
+        "cfo_interest": "CFO / Nakit Faiz",
+        "current_ratio": "Cari Oran",
+        "rev_cagr_3y": "Hasılat CAGR (3Y)",
+        "rev_cagr_5y": "Hasılat CAGR (5Y)",
+        "ebit_cagr_3y": "FVÖK CAGR (3Y)",
+        "ebit_cagr_5y": "FVÖK CAGR (5Y)",
+        "eps_cagr_3y": "EPS CAGR (3Y, Grup/Konsolide)",
+        "eps_cagr_5y": "EPS CAGR (5Y, Grup/Konsolide)",
+        "fcf_ps_cagr_3y": "FCF/Pay CAGR (3Y)",
+        "fcf_ps_cagr_5y": "FCF/Pay CAGR (5Y)",
+        "bvps_cagr_3y": "BVPS CAGR (3Y)",
+        "bvps_cagr_5y": "BVPS CAGR (5Y)"
+      },
+      "medianDisclosure": "{{window}} yıl · {{observations}} gözlem · derinlik {{depth}} yıl · eşik {{minimum}}",
+      "peerCount": "{{count}} emsalin medyanı",
+      "exclusionCount": "{{count}} emsal hariç tutuldu",
+      "regimeBreakMarker": "TMS 29 rejim kırılması",
+      "regimeBreakNotice": "† ile işaretlenen büyüme pencereleri TMS 29 geçişini (31.12.2023) kapsar; nominal değer gösterilir, gizlenmez.",
+      "tms29Alert": {
+        "title": "TMS 29 etkisi",
+        "body": "Vergi öncesi kârın parasal kazanç payı sunulmuştur ({{value}}). Enflasyon düzeltmesi kârlılık oranlarını bozabilir; oranı kendi bağlamında değerlendirin."
+      },
+      "profiles": {
+        "bank": "banka",
+        "insurance": "sigorta"
+      },
+      "financialNotice": "Bu şirket {{profile}} muhasebe düzeninde raporluyor; yalnızca bu düzene uygun metrikler gösteriliyor."
+    },
+    "capitalTracker": {
+      "title": "Sermaye ve Seyreltme Takibi",
+      "rows": {
+        "paidInCapital": "Ödenmiş Sermaye",
+        "sharesOutstanding": "Bölünme Düzeltmeli Pay Sayısı [C]",
+        "shareCountChangeYoy": "Pay Sayısı Değişimi (Y/Y %) [C]",
+        "bedelliBedelsizHistory": "Bedelli/Bedelsiz % Geçmişi",
+        "payoutRatio": "Temettü Dağıtım Oranı (%) [C]"
+      },
+      "actionKinds": {
+        "bedelli": "Bedelli",
+        "bedelsiz": "Bedelsiz",
+        "split": "Bölünme"
+      },
+      "priceDerivedBasis": "fiyat türevi pay sayısı",
+      "noCountHistory": "pay sayısı geçmişi tutulmadığı için hesaplanamaz",
+      "noActions": "Kayıtlı bedelli/bedelsiz işlemi yok.",
+      "adjustedDisclaimer": "Bu işlem geçmişi ve oranları kurumsal işlemler (bölünme, bedelli, bedelsiz) için düzeltilmiştir."
+    },
+    "glossary": {
+      "triggerLabel": "{{term}} hakkında açıklama",
+      "fcf_niTerm": "FCF / Net Kâr",
+      "pe": "Fiyat/Kazanç oranı; hisse fiyatının hisse başına yıllık net kâra oranını gösterir. Piyasanın bir birim net kâr için ne kadar bedel ödediğini ifade eder.",
+      "pb": "Piyasa Değeri/Defter Değeri oranı; şirketin piyasa değerinin ana ortaklığa ait özkaynaklarına oranıdır. Hissenin net varlık değerine göre konumunu gösterir.",
+      "ev_ebitda": "Firma Değeri/FAVÖK oranı; borç ve nakit dahil toplam firma değerinin faiz, vergi ve amortisman öncesi kâra oranıdır. Sermaye yapısından bağımsız işletme değerlemesi için kullanılır.",
+      "ev_fcf": "Firma Değeri/Serbest Nakit Akışı oranı; toplam firma değerinin şirketin ürettiği serbest nakit akışına bölünmesiyle bulunur. Yatırım harcamaları sonrası kalan nakde göre değerlemeyi gösterir.",
+      "fcf_yield": "Serbest Nakit Akışı Getirisi; serbest nakit akışının piyasa değerine yüzde oranıdır. Şirketin özkaynak değerine kıyasla ne kadar serbest nakit ürettiğini gösterir.",
+      "ev_ebit": "Firma Değeri/FVÖK oranı; toplam firma değerinin faiz ve vergi öncesi faaliyet kârına oranıdır. Amortisman ve itfa giderleri düşüldükten sonraki esas faaliyet kârını esas alır.",
+      "p_fcf": "Fiyat/Serbest Nakit Akışı oranı; piyasa değerinin serbest nakit akışına bölünmesiyle hesaplanır. Muhasebe kârı yerine nakit üretimine dayalı bir değerleme ölçütüdür.",
+      "p_tbv": "Piyasa Değeri/Maddi Defter Değeri oranı; şerefiye ve maddi olmayan duran varlıklar düşüldükten sonra kalan özkaynaklara göre piyasa değerini ölçer.",
+      "div_yield": "Temettü Verimi; son 12 ayda hisse başına ödenen brüt temettünün güncel hisse fiyatına yüzde oranıdır.",
+      "ebitda": "FAVÖK (Faiz, Amortisman ve Vergi Öncesi Kâr); şirketin ana faaliyetlerinden elde ettiği kâra nakit çıkışı gerektirmeyen amortisman ve itfa giderlerinin eklenmesiyle bulunur.",
+      "ebit": "FVÖK (Faiz ve Vergi Öncesi Kâr); finansman gelir-giderleri ve vergi öncesi esas faaliyet kârını gösterir.",
+      "fcf": "Serbest Nakit Akışı (FCF); işletme faaliyetlerinden sağlanan nakit akışından yatırım harcamalarının (CapEx) düşülmesiyle kalan nakittir. Borç ödeme, temettü veya yeniden yatırım için kullanılabilir.",
+      "roic": "Yatırılan Sermaye Getirisi (ROIC); vergi sonrası faaliyet kârının işletmede kullanılan borç ve özkaynak toplamına oranıdır. Şirketin sermayeyi ne ölçüde verimli kullandığını gösterir.",
+      "croic": "Yatırılan Sermayenin Nakit Getirisi (CROIC); serbest nakit akışının işletmeye yatırılan toplam sermayeye oranıdır. Muhasebe kârı yerine nakit bazlı sermaye verimliliğini ölçer.",
+      "roe": "Özkaynak Kârlılığı (ROE); net kârın ortalama özkaynaklara yüzde oranıdır. Hissedarların şirkette tuttuğu sermaye üzerinden elde edilen kârlılığı gösterir.",
+      "roa": "Aktif Kârlılığı (ROA); net kârın şirketin toplam varlıklarına yüzde oranıdır. Bilançodaki tüm varlıkların kâr üretme verimliliğini ölçer.",
+      "gross_margin": "Brüt Kâr Marjı; brüt kârın hasılata yüzde oranıdır. Üretim veya hizmet maliyetleri düşüldükten sonra kalan temel kârlılığı gösterir.",
+      "operating_margin": "Faaliyet Kâr Marjı; esas faaliyet kârının (FVÖK) hasılata yüzde oranıdır. Genel yönetim, pazarlama ve Ar-Ge giderleri sonrası operasyonel kârlılığı gösterir.",
+      "fcf_ni": "Serbest Nakit Akışı / Net Kâr oranı; muhasebe net kârının ne kadarının gerçek serbest nakit akışına dönüştüğünü gösterir. Kâr kalitesi ve nakit dönüşüm göstergesidir.",
+      "cfo_ebit": "İşletme Nakit Akışı / FVÖK oranı; faaliyet kârının nakit tahsilat ve işletme sermayesi hareketleri sonrası ne kadarının nakde döndüğünü ölçer.",
+      "monetary_gain_pretax": "Parasal Kazanç / Vergi Öncesi Kâr oranı; TMS 29 enflasyon muhasebesi kaynaklı net parasal pozisyon kazancının vergi öncesi kâr içindeki payını gösterir. Yüksek oranlar muhasebe kârının nakit dışı enflasyon etkisinden kaynaklanabileceğine işaret eder.",
+      "net_debt_ebitda": "Net Borç / FAVÖK oranı; nakit düşüldükten sonra kalan borcun yıllık FAVÖK'e bölünmesiyle bulunur. Mevcut faaliyet kârıyla net borcun kaç yılda karşılanabileceğini gösterir.",
+      "net_debt_fcf": "Net Borç / Serbest Nakit Akışı oranı; net borcun yıllık serbest nakit akışına bölünmesiyle hesaplanır. Borç yükünün yatırım sonrası nakit üretimine göre ölçüsünü verir.",
+      "interest_coverage": "Faiz Karşılama Oranı (FVÖK / Faiz Gideri); faaliyet kârının finansman faiz giderlerini kaç kat karşıladığını gösterir.",
+      "cfo_interest": "Nakit Faiz Karşılama Oranı (CFO / Nakit Faiz); işletme faaliyetlerinden elde edilen nakdin ödenen nakit faizi kaç kat karşıladığını ölçer.",
+      "current_ratio": "Cari Oran; dönen varlıkların kısa vadeli yükümlülüklere bölünmesiyle bulunur. Şirketin bir yıl içindeki kısa vadeli borç ve yükümlülüklerini karşılama likiditesini gösterir.",
+      "cagr": "CAGR (Bileşik Yıllık Büyüme Oranı); belirli bir dönem boyunca başlangıç değerinden bitiş değerine yıllık ortalama bileşik büyüme hızını ifade eder.",
+      "tms29": "TMS 29 (Yüksek Enflasyonlu Ekonomilerde Finansal Raporlama); mali tabloların 31.12.2023 itibarıyla genel fiyat düzeyindeki değişimlere göre enflasyon düzeltmesine tabi tutulmasını düzenleyen muhasebe standardıdır. Geçiş öncesi ve sonrası dönemler arasında karşılaştırılabilirliği etkileyebilir.",
+      "eps": "Hisse Başına Kâr (HBK / EPS); ana ortaklık veya grup net kârının pay sayısına bölünmesiyle elde edilir. Tek bir hisseye düşen dönemsel kâr payını ifade eder.",
+      "fcf_ps": "Hisse Başına Serbest Nakit Akışı; toplam serbest nakit akışının pay sayısına bölünmesiyle bulunur. Hisse sayısındaki değişimler ve seyreltme dikkate alınarak nakit büyümesini ölçer.",
+      "bvps": "Hisse Başına Defter Değeri (BVPS); özkaynakların pay sayısına bölünmesiyle hesaplanır. Muhasebe kayıtlarına göre bir hissenin net varlık değerini gösterir.",
+      "bookValue": "Defter Değeri; toplam varlıklardan toplam yükümlülüklerin çıkarılmasıyla kalan özkaynak tutarını ifade eder.",
+      "bookValuePerShare": "Hisse Başına Defter Değeri; toplam defter değerinin güncel pay sayısına bölünmesiyle elde edilen hisse başı özkaynak tutarıdır.",
+      "sharesDiluted": "Seyreltilmiş Pay Sayısı; mevcut paylara ek olarak dönüştürülebilir menkul kıymetler veya opsiyonlar kullanıldığında oluşabilecek potansiyel payları da içeren pay sayısıdır.",
+      "paidInCapital": "Ödenmiş Sermaye; şirket ortakları tarafından taahhüt edilip ödenmiş olan nominal sermaye tutarıdır. Piyasa değerinden farklı olarak bilançodaki kayıtlı sermaye tabanını gösterir.",
+      "shareCountChangeYoy": "Pay Sayısı Değişimi (Y/Y); toplam pay sayısındaki yıllık yüzde değişimdir. Bedelli sermaye artırımı kaynaklı seyreltmeyi veya pay geri edinimiyle azalışı gösterir.",
+      "payoutRatio": "Temettü Dağıtım Oranı; ödenen toplam temettünün dönem net kârına yüzde oranıdır. Şirketin kârının ne kadarını ortaklara dağıttığını, ne kadarını bünyede bıraktığını gösterir.",
+      "bedelliBedelsiz": "Bedelli ve Bedelsiz Sermaye Artırımları; şirketin nakit karşılığı yeni pay ihraç etmesi (bedelli) veya iç kaynaklardan karşılıksız pay dağıtması (bedelsiz) işlemlerinin geçmişidir.",
+      "exDate": "Hak Kullanım Tarihi (Ex-Date); hissenin açıklanan temettü hakkı olmaksızın işlem görmeye başladığı ilk gündür. Temettü hakkı kazanmak için payların bu tarihten önceki seans kapanışında elde bulunması gerekir.",
+      "ttm": "Son 12 Ay Hisse Başına Temettü (TTM); geriye dönük son 12 aylık dönemde hisse başına dağıtılan toplam temettü tutarını ifade eder.",
+      "enterpriseValue": "Firma Değeri (FD / Enterprise Value); piyasa değerine brüt borç ve kontrol gücü olmayan payların eklenip nakit ve nakit benzerlerinin düşülmesiyle bulunan toplam işletme değeridir.",
+      "marketCap": "Piyasa Değeri; güncel hisse fiyatının toplam pay sayısıyla çarpılmasıyla bulunan şirketin borsadaki toplam özkaynak değeridir.",
+      "grossDebt": "Brüt Borç; nakit düşülmeden önceki kısa ve uzun vadeli finansal borçlar ile kiralama yükümlülüklerinin toplamıdır.",
+      "minorityInterest": "Kontrol Gücü Olmayan Paylar; konsolide bağlı ortaklıklarda ana ortaklık dışındaki diğer hissedarlara ait özkaynak payıdır. Firma değeri hesabında piyasa değerine eklenir."
+    }
+  },
+  "stockList": {
+    "kicker": "Kapsanan evren",
+    "backToOverview": "Genel Bakış",
+    "searchLabel": "Hisse adı veya koduna göre ara",
+    "searchPlaceholder": "Kod veya şirket adı",
+    "sectorLabel": "Sektör",
+    "sectorAll": "Tüm sektörler",
+    "unclassified": "Sınıflandırılmamış",
+    "activeFiltersLabel": "Etkin filtreler",
+    "activeSector": "Sektör: {{sector}}",
+    "activeSearch": "Arama: {{query}}",
+    "clearFilters": "Filtreleri temizle",
+    "columns": {
+      "name": "Şirket",
+      "symbol": "Kod",
+      "sector": "Sektör"
+    },
+    "resultsCount": "{{count}} hisse",
+    "emptyTitle": "Eşleşen hisse yok",
+    "emptyBody": "Geçerli arama ve sektör filtresiyle eşleşen hisse bulunamadı. Arama terimini veya sektörü değiştirmeyi deneyin.",
+    "emptyUniverseTitle": "Hisse bulunamadı",
+    "emptyUniverseBody": "Kapsanan evrende gösterilecek hisse yok.",
+    "errorTitle": "Hisse listesi yüklenemedi",
+    "errorBody": "Liste yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+  },
+  "screener": {
+    "kicker": "Temel tarayıcı",
+    "families": {
+      "valuation": "Değerleme",
+      "quality": "Kalite",
+      "growth": "Büyüme",
+      "financial_health": "Finansal Sağlık",
+      "dividends": "Temettüler"
+    },
+    "metricSelectLabel": "Eklenecek metrik",
+    "addCriterion": "Ölçüt ekle",
+    "boundLabel": "Sınır türü",
+    "bound": {
+      "min": "En az",
+      "max": "En fazla",
+      "range": "Aralık"
+    },
+    "minValue": "{{metric}} — en az değer",
+    "maxValue": "{{metric}} — en fazla değer",
+    "windowLabel": "{{metric}} — dönem",
+    "windowYears": "{{years}} yıl",
+    "removeCriterion": "Ölçütü kaldır",
+    "clearAll": "Tümünü temizle",
+    "run": "Taramayı çalıştır",
+    "running": "Taranıyor…",
+    "runValidationHint": "Çalıştırmak için tüm ölçütlere geçerli sayısal sınırlar girin.",
+    "runErrorTitle": "Tarama çalıştırılamadı",
+    "runErrorBody": "Tarama çalıştırılırken bir sorun oluştu. Ölçütleriniz korundu; lütfen tekrar deneyin.",
+    "resultsInitialSummary": "Ölçüt ekleyip çalıştırın",
+    "initialTitle": "Henüz sonuç yok",
+    "initialBody": "Ölçüt ekleyip taramayı çalıştırdığınızda eşleşen hisseler burada listelenir.",
+    "resultsTitle": "Eşleşen hisseler",
+    "resultsCaption": "{{count}} hisse eşleşti",
+    "matchCount": "{{count}} eşleşme",
+    "excludedCount": "{{count}} hisse eksik veri nedeniyle hariç tutuldu",
+    "zeroTitle": "Eşleşen hisse yok",
+    "zeroBody": "Bu ölçütlerle eşleşen hisse bulunamadı. Ölçütleri gevşetmeyi deneyin.",
+    "columns": {
+      "stock": "Şirket",
+      "symbol": "Kod",
+      "sector": "Sektör"
+    },
+    "saveNameLabel": "Tarama adı",
+    "saveButton": "Taramayı kaydet",
+    "saving": "Kaydediliyor…",
+    "savedConfirmation": "“{{name}}” kaydedildi.",
+    "anonymousTitle": "Kaydetmek için giriş yapın",
+    "anonymousBody": "Bir taramayı kaydetmek için giriş yapmanız veya hesap oluşturmanız gerekir. Ölçütleriniz korunacaktır.",
+    "signIn": "Giriş yap",
+    "register": "Kayıt ol",
+    "unverifiedTitle": "Kaydetmek için e-postanızı doğrulayın",
+    "unverifiedBody": "Taramaları kaydetmek doğrulanmış bir e-posta gerektirir. Size gönderdiğimiz doğrulama bağlantısına tıklayın; ölçütleriniz ve adınız korunacaktır.",
+    "unverifiedLink": "Hesap ayarlarına git",
+    "duplicateName": "“{{name}}” adıyla kayıtlı bir taramanız zaten var. Farklı bir ad seçin.",
+    "saveErrorTitle": "Tarama kaydedilemedi",
+    "saveErrorBody": "Bir şeyler ters gitti. Girdikleriniz korundu; lütfen tekrar deneyin.",
+    "activeScreenLabel": "Etkin tarama: {{name}}",
+    "droppedCriteria": "Yeniden çalıştırmada artık sunulmayan şu ölçütler çıkarıldı: {{criteria}}."
+  },
+  "savedScreens": {
+    "listLabel": "Kayıtlı taramalar",
+    "columns": {
+      "name": "Tarama adı",
+      "actions": "İşlemler"
+    },
+    "reRun": "Yeniden çalıştır",
+    "reRunning": "Çalıştırılıyor…",
+    "rename": "Adlandır",
+    "renameInputLabel": "{{name}} için yeni ad",
+    "renameSave": "Kaydet",
+    "renaming": "Kaydediliyor…",
+    "renameCancel": "Vazgeç",
+    "delete": "Sil",
+    "deleteTitle": "Kayıtlı taramayı sil?",
+    "deleteDescription": "“{{name}}” taraması kalıcı olarak silinecek. Bu tarama artık Kayıtlı Taramalarım'da ve Tarayıcı'da görünmeyecek.",
+    "deleteConfirm": "Sil",
+    "emptyTitle": "Henüz kayıtlı taramanız yok",
+    "emptyBody": "Tarayıcıda ölçütlerinizi oluşturup bir taramayı kaydettiğinizde burada listelenir.",
+    "emptyAction": "Tarayıcıya git",
+    "anonymousTitle": "Kayıtlı taramalarınız için giriş yapın",
+    "anonymousBody": "Kayıtlı taramalarınızı görmek için giriş yapın veya hesap oluşturun. Araştırma içeriğinin geri kalanı hesapsız kullanılabilir.",
+    "signIn": "Giriş yap",
+    "register": "Kayıt ol",
+    "listErrorTitle": "Kayıtlı taramalar yüklenemedi",
+    "listErrorBody": "Liste yüklenirken bir sorun oluştu. Lütfen tekrar deneyin.",
+    "reRunErrorTitle": "Tarama çalıştırılamadı",
+    "reRunErrorBody": "Tarama çalıştırılırken bir sorun oluştu. Liste değişmedi; lütfen tekrar deneyin.",
+    "renameDuplicate": "“{{name}}” adıyla kayıtlı bir taramanız zaten var. Önceki ad korundu.",
+    "renameErrorBody": "Ad değiştirilemedi. Önceki ad korundu; lütfen tekrar deneyin.",
+    "deleteErrorTitle": "Tarama silinemedi",
+    "deleteErrorBody": "Tarama silinirken bir sorun oluştu. Lütfen tekrar deneyin."
+  },
+  "dcfScenarios": {
+    "listLabel": "DCF senaryoları",
+    "columns": {
+      "name": "Senaryo adı",
+      "actions": "İşlemler"
+    },
+    "groupLabel": "{{symbol}} hissesinin senaryoları",
+    "open": "Aç",
+    "openLabel": "{{name}} senaryosunu hesaplayıcıda aç",
+    "rename": "Adlandır",
+    "renameLabel": "{{name}} senaryosunu adlandır",
+    "renameInputLabel": "{{name}} için yeni ad",
+    "renameSave": "Kaydet",
+    "renaming": "Kaydediliyor…",
+    "renameCancel": "Vazgeç",
+    "renameDuplicate": "“{{name}}” adıyla bu hisse için kayıtlı bir senaryonuz zaten var. Önceki ad korundu.",
+    "renameErrorBody": "Ad değiştirilemedi. Önceki ad korundu; lütfen tekrar deneyin.",
+    "delete": "Sil",
+    "deleteLabel": "{{name}} senaryosunu sil",
+    "deleteTitle": "Senaryoyu sil?",
+    "deleteDescription": "“{{name}}” senaryosu kalıcı olarak silinecek. Bu senaryo artık DCF Senaryolarım'da ve hesaplayıcının seçicisinde görünmeyecek.",
+    "deleteConfirm": "Sil",
+    "deleteErrorTitle": "Senaryo silinemedi",
+    "deleteErrorBody": "Senaryo silinirken bir sorun oluştu. Lütfen tekrar deneyin.",
+    "emptyTitle": "Henüz kayıtlı senaryonuz yok",
+    "emptyBody": "DCF hesaplayıcıda varsayımlarınızı girip bir senaryoyu kaydettiğinizde burada listelenir.",
+    "emptyAction": "Bir hisse seçin",
+    "anonymousTitle": "DCF senaryolarınız için giriş yapın",
+    "anonymousBody": "Kayıtlı DCF senaryolarınızı açmak, adlandırmak ve silmek için giriş yapın veya hesap oluşturun. Araştırma içeriğinin geri kalanı hesapsız kullanılabilir.",
+    "signIn": "Giriş yap",
+    "register": "Kayıt ol",
+    "listErrorTitle": "DCF senaryoları yüklenemedi",
+    "listErrorBody": "Liste yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+  },
+  "accountSettings": {
+    "loading": "Hesap ayarları yükleniyor…",
+    "loadError": "Hesap bilgileri yüklenemedi. Lütfen tekrar deneyin.",
+    "anonymousTitle": "Hesap ayarları için giriş yapın",
+    "anonymousBody": "Hesap ayarlarınızı yönetmek için giriş yapın veya hesap oluşturun. Araştırma içeriğinin geri kalanı hesapsız kullanılabilir.",
+    "signIn": "Giriş yap",
+    "register": "Kayıt ol",
+    "languageTitle": "Dil tercihi",
+    "languageLabel": "Arayüz dili",
+    "languageHint": "Seçim hemen uygulanır ve hesabınıza kaydedilir; giriş yaptığınız her cihazda geçerli olur.",
+    "languageSaveFailed": "Dil tercihi kaydedilemedi. Önceki dil kullanılmaya devam ediyor.",
+    "passwordTitle": "Parola değiştir",
+    "currentLabel": "Mevcut parola",
+    "newPasswordLabel": "Yeni parola",
+    "passwordRules": "En az 10 karakter kullanın.",
+    "currentRequired": "Mevcut parolanızı girin.",
+    "newRequired": "Yeni parolanızı girin.",
+    "newTooShort": "Parola en az {{min}} karakter olmalıdır.",
+    "currentMismatch": "Mevcut parola hatalı.",
+    "passwordSubmit": "Parolayı değiştir",
+    "passwordSubmitting": "Değiştiriliyor…",
+    "passwordSuccess": "Parolanız değiştirildi. Oturumunuz açık kalıyor.",
+    "passwordError": "Parola değiştirilemedi. Girdikleriniz korundu; lütfen tekrar deneyin.",
+    "entryPointsTitle": "Kayıtlı işlerim",
+    "entryScreens": "Kayıtlı Taramalarım",
+    "entryScenarios": "DCF Senaryolarım",
+    "verificationTitle": "E-posta doğrulama",
+    "verificationEmailLabel": "E-posta adresi",
+    "verifiedBadge": "Doğrulandı",
+    "verifiedBody": "E-posta adresiniz doğrulandı. Taramaları ve DCF senaryolarını kaydedebilirsiniz.",
+    "unverifiedBadge": "Doğrulanmadı",
+    "unverifiedBody": "E-posta adresiniz henüz doğrulanmadı. Kaydetmek için size gönderdiğimiz doğrulama bağlantısına tıklayın.",
+    "resend": "Doğrulama e-postasını yeniden gönder",
+    "resending": "Gönderiliyor…",
+    "resent": "Yeni bir doğrulama e-postası gönderildi.",
+    "resendFailed": "E-posta gönderilemedi. Lütfen tekrar deneyin.",
+    "deletionTitle": "Hesabı sil",
+    "deletionBody": "Hesabınızı ve tüm kişisel verilerinizi kalıcı olarak siler.",
+    "deleteButton": "Hesabımı sil",
+    "deleteDialogTitle": "Hesabı sil?",
+    "deleteDialogDescription": "Bu işlem geri alınamaz. Hesabınız, kişisel verileriniz, kayıtlı taramalarınız ve DCF senaryolarınız kalıcı olarak silinecek.",
+    "deleteConfirm": "Hesabı sil",
+    "deleteError": "Hesap silinemedi. Lütfen tekrar deneyin."
+  },
+  "headerSearch": {
+    "viewAll": "Tüm eşleşmeleri gör",
+    "noMatches": "Eşleşen hisse yok",
+    "resultsLabel": "Arama sonuçları"
+  },
+  "honestData": {
+    "asOf": "Veri {{date}} itibarıyla",
+    "asOfExplanation": "Veri tarihi, değerin ait olduğu zaman noktasını gösterir.",
+    "asOfRecencyExplanation": "Bu, kaynağın bu veri için yayımladığı en güncel tarihtir.",
+    "stale": "Güncel değil",
+    "staleExplanation": "Bu değer en son bilinen geçerli veridir; daha güncel bir tamamlanmış seans veya yayım henüz ulaşmadı. Değerin kendisi hatalı değildir.",
+    "restated": "Yeniden düzenlendi",
+    "restatedNotice": "* ile işaretlenen tutarlar şirket tarafından yeniden düzenlenmiştir; daha önce bildirilen tutarlar geçersizdir.",
+    "adjusted": "Düzeltilmiş",
+    "adjustedNotice": "Geçmiş seriler kurumsal işlemler (bölünme, bedelsiz ve bedelli sermaye artırımı) için düzeltilmiştir.",
+    "notMeaningful": "Anlamsız",
+    "notMeaningfulTitle": "Bu metrik bu hisse için anlamsızdır — örneğin negatif kâr ile fiyat/kazanç oranı.",
+    "noDataTitle": "Henüz veri yok",
+    "noDataBody": "Bu öğe için gösterilecek veri yok.",
+    "preparingTitle": "Hazırlanıyor",
+    "unavailableTitle": "Kullanılamıyor",
+    "coverageBoundary": "{{date}} tarihinden itibaren mevcut"
+  },
+  "disclaimer": {
+    "label": "Yasal uyarı",
+    "text": "Değerli yalnızca araştırma bilgisi sunar. Yatırım tavsiyesi değildir ve hiçbir menkul kıymetin alım ya da satımına yönelik öneri içermez."
+  },
+  "dataSources": {
+    "label": "Veri kaynakları",
+    "line": "{{class}} — {{source}}",
+    "classes": {
+      "prices": "Fiyatlar ve şirket temelleri",
+      "indexLevels": "Endeks seviyeleri (BIST 100 / BIST 30)",
+      "universe": "Evren ve sektör sınıflandırması",
+      "statements": "Mali tablolar ve bildirimler",
+      "macro": "Makro seriler (TÜİK TÜFE, TCMB politika faizi, USD/TRY, EUR/TRY, altın)"
+    },
+    "nature": {
+      "eod": "Gün sonu (EOD) verisi"
+    },
+    "state": {
+      "live": "Kaynak etkin",
+      "unavailable": "Kullanılamıyor"
+    },
+    "freeSourceNote": "Veriler ücretsiz ve herkese açık kaynak akışlarından alınır.",
+    "fixtureCaveat": "Geliştirme amaçlı örnek (fixture) veriler yalnızca geliştirme ortamında kullanılır; hiçbir zaman gerçek veri olarak sunulmaz."
+  },
+  "marketOverview": {
+    "moverLinkLabel": "{{symbol}} {{change}} {{volume}} — değişim, hacim",
+    "errorTitle": "Bu bölüm yüklenemedi",
+    "errorBody": "Bu bölüm yüklenirken bir sorun oluştu. Lütfen tekrar deneyin.",
+    "hero": {
+      "eyebrow": "BIST 100 · GÜN SONU",
+      "eyebrowIntraday": "BIST 100 · GÜN İÇİ",
+      "primaryCta": "Hisseleri tara",
+      "secondaryCta": "Hisse listesini incele",
+      "scrubHint": "64 seanslık BIST 100 EOD eğrisini incelemek için imleci arka plan üzerinde gezdirin",
+      "plateCaption": "Salt Galata — Eski Osmanlı Bankası (1892), Bankalar Caddesi",
+      "swapPhoto": "Görsel değiştir"
+    },
+    "macro": {
+      "title": "Makro göstergeler",
+      "inflationTitle": "Enflasyon",
+      "spread": "Fark: {{value}} puan",
+      "eodNote": "Makro veriler gün sonu (EOD) değerleridir; gerçek zamanlı değildir.",
+      "cadence": {
+        "monthly": "En güncel yayımlanmış değer — bu seri aylık yayımlanır.",
+        "perRelease": "En güncel yayımlanmış değer — bu seri karar bazında yayımlanır.",
+        "daily": "En güncel tamamlanmış günün değeri."
+      },
+      "source": "Kaynak: {{source}}",
+      "independentUnavailable": "Bağımsız enflasyon ölçüsü şu anda kullanılamıyor.",
+      "series": {
+        "TUIK_CPI": "TÜİK TÜFE (Yıllık)",
+        "INDEP_CPI": "Bağımsız TÜFE (Yıllık)",
+        "CBRT_REPO": "TCMB Politika Faizi",
+        "USD_TRY": "ABD Doları/TL",
+        "EUR_TRY": "Euro/TL",
+        "GOLD": "Altın (ons)"
+      }
+    },
+    "blocks": {
+      "indices": {
+        "title": "Endeksler",
+        "xu100": "BIST 100",
+        "xu30": "BIST 30"
+      },
+      "sectors": {
+        "kicker": "Sektörler",
+        "title": "Sektör performansı",
+        "subtitle": "Dönem seçin veya hisse listesini filtrelemek için bir sektöre tıklayın.",
+        "periodLabel": "Dönem",
+        "period": {
+          "daily": "1G",
+          "1w": "1H",
+          "1m": "1A",
+          "ytd": "YBB"
+        }
+      },
+      "breadth": {
+        "title": "Piyasa genişliği",
+        "advancing": "Yükselen",
+        "declining": "Düşen",
+        "unchanged": "Değişmeyen"
+      },
+      "movers": {
+        "kicker": "Hacim nitelikli hareketler",
+        "title": "En çok hareket edenler",
+        "gainers": "Yükselenler",
+        "losers": "Düşenler",
+        "symbolCol": "Hisse",
+        "changeCol": "1G %",
+        "volumeCol": "Hacim",
+        "empty": "Gösterilecek hareket eden hisse yok."
+      },
+      "volume": {
+        "title": "Piyasa hacmi",
+        "label": "Toplam işlem hacmi"
+      },
+      "valuation": {
+        "title": "Piyasa değerlemesi",
+        "marketPe": "Piyasa F/K",
+        "marketDivYield": "Piyasa temettü verimi",
+        "exclusion": "Zarar açıklayan {{count}} şirket piyasa F/K toplamının dışında tutulmuştur."
+      }
+    }
+  },
+  "dcf": {
+    "param": {
+      "base_fcf": "Başlangıç serbest nakit akışı",
+      "growth_rate": "Büyüme oranı",
+      "horizon_years": "Projeksiyon ufku",
+      "terminal_growth": "Nihai büyüme oranı",
+      "discount_rate": "İskonto oranı",
+      "debt": "Borç",
+      "cash": "Nakit ve nakit benzerleri",
+      "share_count": "Hisse sayısı (sulandırılmış)"
+    },
+    "unit": {
+      "currency": "₺",
+      "percent": "%",
+      "years": "yıl",
+      "shares": "hisse"
+    },
+    "canonicalSource": "Kanonik tablo · {{date}} itibarıyla",
+    "baselineDefault": "Temel varsayılan",
+    "baselineVersion": "Temel sürüm {{version}}",
+    "backToStock": "{{symbol}} hissesine dön",
+    "error": {
+      "notNumber": "Geçerli bir sayı girin.",
+      "notInteger": "Tam sayı girin.",
+      "outOfRange": "Bu değer geçerli aralığın dışında.",
+      "notComputable": "Bu değerlerle model hesaplanamaz (iskonto oranı nihai büyümeden büyük olmalıdır)."
+    },
+    "fairValue": "Adil değer (hisse başına)",
+    "price": "Güncel fiyat",
+    "framing": "Kendi varsayımlarınıza göre",
+    "verdict": {
+      "above": "Kendi varsayımlarınıza göre fiyat, adil değerinizin {{percent}} üzerinde.",
+      "below": "Kendi varsayımlarınıza göre fiyat, adil değerinizin {{percent}} altında.",
+      "equal": "Kendi varsayımlarınıza göre fiyat, adil değerinize çok yakın."
+    },
+    "unsaved": "Kaydedilmemiş değişiklikler",
+    "resetToBaseline": "Temel değerlere dön",
+    "scenario": {
+      "heading": "Senaryolar",
+      "nameLabel": "Senaryo adı",
+      "saveButton": "Senaryoyu kaydet",
+      "saving": "Kaydediliyor…",
+      "savedConfirmation": "“{{name}}” kaydedildi.",
+      "anonymousTitle": "Kaydetmek için giriş yapın",
+      "anonymousBody": "Bir senaryoyu kaydetmek için giriş yapmanız veya hesap oluşturmanız gerekir; varsayımlarınız ve adınız korunacaktır.",
+      "signIn": "Giriş yap",
+      "register": "Kayıt ol",
+      "unverifiedTitle": "Kaydetmek için e-postanızı doğrulayın",
+      "unverifiedBody": "Senaryoları kaydetmek doğrulanmış bir e-posta gerektirir; varsayımlarınız ve adınız korunacaktır.",
+      "unverifiedLink": "Hesap ayarlarına git",
+      "duplicateName": "“{{name}}” adıyla bu hisse için kayıtlı bir senaryonuz zaten var. Farklı bir ad seçin.",
+      "saveErrorTitle": "Senaryo kaydedilemedi",
+      "saveErrorBody": "Bir şeyler ters gitti. Girdikleriniz korundu; lütfen tekrar deneyin.",
+      "pickerLabel": "Bu hissenin senaryoları",
+      "pickerAnonymous": "Bu hisse için kayıtlı senaryolarınızı görmek ve yüklemek üzere giriş yapın.",
+      "pickerEmpty": "Bu hisse için kayıtlı bir senaryonuz yok.",
+      "pickerError": "Kayıtlı senaryolarınız yüklenemedi.",
+      "load": "Yükle",
+      "loadConfirmTitle": "Taslak değişiklikler silinsin mi?",
+      "loadConfirmDescription": "“{{name}}” senaryosunu yüklemek, kaydedilmemiş değişikliklerinizi silecek.",
+      "loadConfirm": "Yükle ve değişiklikleri sil"
+    },
+    "missingInputs": {
+      "title": "Eksik girdiler",
+      "body": "Bu hissenin hesaplanması için gereken bazı girdiler veri kaynaklarında eksik: {{fields}}. Eksik değerleri siz sağlayana kadar hesaplama yapılmaz; girdiğiniz değerlerle model çalışır."
+    },
+    "sectorNotApplicable": {
+      "title": "Finans sektörü için İNA uygulanamaz",
+      "body": "Bankalar, sigorta şirketleri ve finansal kurumlarda serbest nakit akışı geleneksel sanayi şirketlerinden farklı işlediğinden İNA modeli uygulanmaz. {{symbol}} için PD/DD, Özsermaye Kârlılığı (ROE) ve sektör medyanlarını hisse sayfasından inceleyebilirsiniz.",
+      "browseStocks": "Hisse listesine git"
+    },
+    "range": {
+      "title": "Kapanış fiyatı ve duyarlılık aralığı",
+      "bear": "Alt sınır",
+      "bull": "Üst sınır",
+      "eod": "Kapanış",
+      "implied": "Adil değer"
+    },
+    "sensitivity": {
+      "title": "Duyarlılık tablosu",
+      "axisLabel": "İskonto oranı \\ nihai büyüme",
+      "notComputable": "Hesaplanamaz",
+      "currentCell": "Geçerli sonuç"
+    }
+  },
+  "register": {
+    "formAriaLabel": "Kayıt formu",
+    "emailLabel": "E-posta adresi",
+    "passwordLabel": "Şifre",
+    "passwordRules": "En az 10 karakter kullanın.",
+    "emailInvalid": "Geçerli bir e-posta adresi girin.",
+    "passwordInvalid": "Şifre en az {{min}} karakter olmalıdır.",
+    "consentLabel": "Gizlilik bildirimini kabul ediyorum.",
+    "consentInvalid": "Kayıt olmak için gizlilik bildirimini kabul etmelisiniz.",
+    "privacyNoticeTitle": "Gizlilik bildirimi",
+    "privacyNoticeTr": "Kişisel verileriniz, KVKK kapsamında hesap oluşturma ve araştırma çalışmanızı saklama amacıyla işlenir.",
+    "privacyNoticeEn": "Your personal data is processed under the KVKK to create your account and store your research work.",
+    "privacyNoticeReadFull": "Tam KVKK Aydınlatma Metnini okuyun",
+    "submit": "Hesap oluştur",
+    "submitting": "Hesap oluşturuluyor…",
+    "emailTaken": "Bu e-posta ile bir hesap zaten var.",
+    "signInInstead": "Bunun yerine giriş yapın",
+    "rateLimited": "Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
+    "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "signInPrompt": "Zaten hesabınız var mı?",
+    "signInLink": "Giriş yapın",
+    "successTitle": "Giriş yaptınız",
+    "verificationSentTitle": "Doğrulama e-postası gönderildi",
+    "verificationSentBody": "{{email}} adresine bir doğrulama e-postası gönderdik. Taramaları ve DCF senaryolarını kaydetmek doğrulanmış bir e-posta gerektirir.",
+    "returnToWork": "Çalışmanıza dönün",
+    "noReturnUrl": "Piyasa genel görünümüne git"
+  },
+  "privacy": {
+    "title": "KVKK Aydınlatma Metni",
+    "subtitle": "6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Madde 10 kapsamında kişisel verilerin işlenmesine ilişkin bilgilendirme.",
+    "versionLabel": "Bildirim Sürümü",
+    "effectiveDateLabel": "Yürürlük Tarihi",
+    "controllerHeading": "1. Veri Sorumlusu ve İletişim",
+    "controllerBody": "Değerli (degerli.tech) platformu kapsamında işlenen kişisel veriler bakımından veri sorumlusu Değerli'dir. KVKK kapsamındaki tüm soru ve başvurularınız için privacy@degerli.tech adresi üzerinden iletişime geçebilirsiniz.",
+    "dataHeading": "2. İşlenen Kişisel Veriler, Amaçlar ve Çerezler",
+    "dataIntro": "Platformumuzda veri minimizasyonu ilkesi uygulanır ve yalnızca hizmetin sunulması için zorunlu veriler işlenir:",
+    "dataAnonymous": "Anonim araştırma kullanımı: Kayıt olmadan yapılan piyasa, hisse, tarama ve İNA incelemelerinde hiçbir kişisel veri toplanmaz.",
+    "dataAccount": "İsteğe bağlı hesap verileri: Kayıtlı hesaplarda yalnızca e-posta adresi, tuzlanmış PBKDF2 parola özeti, dil tercihi (tr/en), kullanıcı tarafından kaydedilen taramalar ve İNA senaryoları ile sürüm ve zaman damgası içeren anonimleştirilmiş rıza özeti (user_ref_hash) saklanır.",
+    "dataCookies": "Çerezler: Yalnızca oturum yönetimi ve istek güvenliği için kesinlikle gerekli olan birinci taraf çerezler (degerli.auth, degerli.csrf) kullanılır. Üçüncü taraf reklam veya analiz izleme çerezleri kullanılmaz.",
+    "legalBasisHeading": "3. Toplama Yöntemi ve Hukuki Sebepler",
+    "legalBasisBody": "Kişisel verileriniz kayıt, oturum açma ve hesap ayarları ekranlarındaki elektronik formlar aracılığıyla toplanır. İşleme faaliyetleri; KVKK Madde 5/2-c uyarınca hesap hizmetinin kurulması ve ifası ile Madde 5/2-ç ve 5/2-f uyarınca hukuki yükümlülüklerin yerine getirilmesi ve platform güvenliğinin (hız sınırlaması dâhil) sağlanması hukuki sebeplerine dayanır.",
+    "processorsHeading": "4. Altyapı, Veri İşleyenler ve Yurt Dışına Aktarım",
+    "processorsBody": "Hizmet sunumu amacıyla bulut VPS barındırma altyapısı (Oracle Cloud Infrastructure), yalnızca e-posta doğrulama ve parola sıfırlama iletileri için Brevo SMTP ve 30 günlük döngüsel saklama süresine sahip AES-256 şifreli yedekleme için Backblaze B2 kullanılır. Kişisel verileriniz hiçbir koşulda pazarlama amacıyla paylaşılmaz veya ticari olarak devredilmez. Kullanılan altyapı sağlayıcılarının yurt dışında bulunabilmesi nedeniyle kişisel verilerinizin işlenmesinde KVKK Madde 9 kapsamındaki şeffaf aktarım esasları gözetilir.",
+    "retentionHeading": "5. Saklama Süresi ve Hesap Silme",
+    "retentionBody": "Hesabınıza bağlı kişisel veriler hesabınız aktif olduğu sürece saklanır. Hesap Ayarları üzerinden hesabınızı dilediğiniz zaman anında ve kalıcı olarak silebilirsiniz. Şifreli yedeklerdeki kayıtlar en fazla 30 günlük döngüsel saklama süresi sonunda otomatik olarak silinir. E-posta ve kimlik bilgisi içermeyen anonimleştirilmiş user_ref_hash rıza kayıtları, KVKK uyum yükümlülüklerinin belgelenmesi amacıyla saklanır.",
+    "retentionSettingsLink": "Hesap Ayarları (/settings)",
+    "rightsHeading": "6. KVKK Madde 11 Kapsamındaki Haklarınız ve Başvuru",
+    "rightsIntro": "KVKK Madde 11 uyarınca veri sorumlusu olan Değerli'ye başvurarak aşağıdaki haklarınızı kullanabilirsiniz:",
+    "rightLearn": "Kişisel verilerinizin işlenip işlenmediğini öğrenme,",
+    "rightInfo": "Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,",
+    "rightPurpose": "Kişisel verilerinizin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,",
+    "rightTransfer": "Yurt içinde veya yurt dışında kişisel verilerinizin aktarıldığı üçüncü kişileri bilme,",
+    "rightRectify": "Kişisel verilerinizin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,",
+    "rightDelete": "KVKK Madde 7 kapsamında kişisel verilerinizin silinmesini veya yok edilmesini isteme ve yapılan işlemlerin aktarım yapılan üçüncü kişilere bildirilmesini talep etme,",
+    "rightObject": "İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme.",
+    "rightsContact": "Haklarınıza ilişkin taleplerinizi Hesap Ayarları (/settings) üzerinden veya privacy@degerli.tech adresine e-posta göndererek iletebilirsiniz.",
+    "backToRegister": "Kayıt sayfasına dön",
+    "backToHome": "Piyasa genel görünümüne dön"
+  },
+  "signIn": {
+    "formAriaLabel": "Giriş formu",
+    "emailLabel": "E-posta adresi",
+    "emailInvalid": "Geçerli bir e-posta adresi girin.",
+    "passwordLabel": "Şifre",
+    "passwordRequired": "Şifrenizi girin.",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…",
+    "invalidCredentials": "E-posta veya şifre hatalı.",
+    "lockedOut": "Çok fazla başarısız deneme yapıldı. Lütfen bir süre sonra tekrar deneyin.",
+    "rateLimited": "Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
+    "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "registerPrompt": "Hesabınız yok mu?",
+    "registerLink": "Kayıt olun"
+  },
+  "verifyEmail": {
+    "title": "E-posta doğrulama",
+    "checking": "E-postanız doğrulanıyor…",
+    "verifiedTitle": "E-postanız doğrulandı",
+    "verifiedBody": "E-posta adresiniz doğrulandı. Artık taramaları ve DCF senaryolarını kaydedebilirsiniz.",
+    "continueToApp": "Uygulamaya devam et",
+    "failedTitle": "Bu doğrulama bağlantısı süresi dolmuş veya geçersiz",
+    "failedBody": "Bu doğrulama bağlantısı süresi dolmuş veya geçersiz. Devam etmek için yeni bir doğrulama e-postası isteyin.",
+    "unauthenticatedTitle": "E-postanızı doğrulamak için giriş yapın",
+    "unauthenticatedBody": "Bu doğrulama bağlantısını giriş yaptığınız tarayıcıda açın veya e-posta adresinizi doğrulamaya devam etmek için giriş yapın.",
+    "signIn": "Giriş yap",
+    "rateLimitedTitle": "Çok fazla istek",
+    "rateLimitedBody": "Kısa sürede çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
+    "retry": "Tekrar dene",
+    "resend": "Doğrulama e-postasını yeniden gönder",
+    "resending": "Gönderiliyor…",
+    "resent": "Yeni bir doğrulama e-postası gönderildi.",
+    "resendFailed": "E-posta gönderilemedi. Lütfen tekrar deneyin.",
+    "backToRegister": "Kayıt sayfasına dön"
+  },
+  "passwordReset": {
+    "requestDescription": "E-posta adresinizi girin; kayıtlıysa parolanızı yenilemeniz için bir bağlantı göndeririz.",
+    "requestFormAriaLabel": "Parola sıfırlama isteği formu",
+    "emailLabel": "E-posta adresi",
+    "emailInvalid": "Geçerli bir e-posta adresi girin.",
+    "requestSubmit": "Sıfırlama bağlantısı gönder",
+    "requestSubmitting": "Gönderiliyor…",
+    "requestGenericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "rateLimited": "Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
+    "neutralTitle": "İsteğiniz alındı",
+    "neutralBody": "Bu adres kayıtlıysa, parolanızı yenilemeniz için bir bağlantı gönderdik. Gelen kutunuzu kontrol edin.",
+    "backToSignIn": "Girişe dön",
+    "setDescription": "Hesabınız için yeni bir parola girin.",
+    "setFormAriaLabel": "Parola güncelleme formu",
+    "passwordLabel": "Yeni parola",
+    "passwordRules": "En az 10 karakter kullanın.",
+    "passwordInvalid": "Parola en az {{min}} karakter olmalıdır.",
+    "setSubmit": "Parolayı güncelle",
+    "setSubmitting": "Güncelleniyor…",
+    "setGenericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "expiredTitle": "Bu sıfırlama bağlantısı süresi dolmuş veya geçersiz",
+    "expiredBody": "Bağlantının süresi dolmuş veya geçersiz. Devam etmek için yeni bir sıfırlama bağlantısı isteyin.",
+    "requestNewLink": "Yeni sıfırlama bağlantısı iste",
+    "successTitle": "Parolanız güncellendi",
+    "successBody": "Yeni parolanızla giriş yaptınız. Çalışmanıza devam edebilirsiniz.",
+    "continueToApp": "Uygulamaya devam et"
+  },
+  "admin": {
+    "sectionsNavLabel": "Yönetim bölümleri",
+    "accessDenied": {
+      "title": "Bu alana erişiminiz yok",
+      "body": "Yönetim paneli yalnızca builder rolüne açıktır. Platform içeriğine dönmek için aşağıdaki bağlantıyı kullanabilirsiniz.",
+      "back": "Piyasa genel görünümüne dön"
+    },
+    "sections": {
+      "summary": "Operasyon özeti",
+      "quarantine": "Karantina kuyruğu",
+      "coverage": "Kapsam raporu",
+      "ledger": "Çalıştırma günlüğü",
+      "stats": "Kullanım istatistikleri",
+      "descriptions": "Açıklamalar",
+      "dcfBaselines": "DCF temel değerleri",
+      "metrics": "Ölçüt görünürlüğü"
+    },
+    "runStatus": {
+      "succeeded": "Başarılı",
+      "failed": "Başarısız",
+      "partial": "Kısmi",
+      "running": "Çalışıyor",
+      "queued": "Sırada"
+    },
+    "summary": {
+      "jobsHeading": "İşlerin son çalıştırmaları",
+      "job": "İş",
+      "status": "Durum",
+      "finishedAt": "Tamamlanma zamanı",
+      "neverRun": "Henüz çalışmadı",
+      "freshnessHeading": "Veri tazeliği",
+      "dataType": "Veri türü",
+      "lastSuccess": "Son başarı",
+      "noLastSuccess": "Kayıt yok",
+      "contentHeading": "İçerik kapsamı",
+      "descriptionsPublished": "Yayımlanmış açıklama",
+      "descriptionsDraft": "Taslak açıklama",
+      "universe": "Evren",
+      "quarantineHeading": "Karantina",
+      "openQuarantineLink": "Karantina kuyruğunu aç",
+      "refresh": "Yenile",
+      "errorTitle": "Operasyon özeti yüklenemedi",
+      "errorBody": "Özet yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "quarantine": {
+      "filterLabel": "Durum",
+      "statusOpen": "Açık",
+      "statusDismissed": "Kapatıldı",
+      "columns": {
+        "job": "İş",
+        "reason": "Neden",
+        "source": "Kaynak",
+        "quarantinedAt": "Karantina tarihi",
+        "actions": "İşlemler"
+      },
+      "inspect": "Yükü incele",
+      "hide": "Yükü gizle",
+      "viewLedger": "Bu işin çalıştırma günlüğü",
+      "dismiss": "Kapat",
+      "noteLabel": "Çözüm notu",
+      "noteRequired": "Kapatmak için bir çözüm notu girin.",
+      "dismissError": "Kayıt kapatılamadı. Lütfen tekrar deneyin.",
+      "resolutionNote": "Çözüm notu",
+      "emptyOpenTitle": "Açık karantina kaydı yok",
+      "emptyOpenBody": "Şu anda açık karantina kaydı bulunmuyor; sistem sağlıklı görünüyor.",
+      "emptyDismissedTitle": "Kapatılmış kayıt yok",
+      "emptyDismissedBody": "Seçili durumda kapatılmış karantina kaydı bulunmuyor.",
+      "errorTitle": "Karantina kuyruğu yüklenemedi",
+      "errorBody": "Kuyruk yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "reason": {
+      "MISSING_PROVENANCE": "Kaynak bilgisi eksik",
+      "NEGATIVE_PRICE": "Geçersiz fiyat (negatif)",
+      "UNPARSEABLE_PAYLOAD": "Yük ayrıştırılamadı",
+      "SCHEMA_MISMATCH": "Şema uyuşmazlığı",
+      "CONFLICTING_VALUE": "Çelişen değer",
+      "MISSING_CLASSIFICATION": "Sınıflandırma eksik"
+    },
+    "coverage": {
+      "scopeLabel": "Kapsam",
+      "scopeInstrument": "Hisse",
+      "scopeFund": "Fon",
+      "instrument": "Hisse",
+      "fund": "Fon",
+      "listingDate": "Kotasyon tarihi",
+      "dataTypes": "Veri türleri",
+      "present": "Mevcut",
+      "gap": "Eksik",
+      "emptyTitle": "Kapsam kaydı yok",
+      "emptyBody": "Seçili kapsam için gösterilecek kayıt bulunmuyor.",
+      "errorTitle": "Kapsam raporu yüklenemedi",
+      "errorBody": "Rapor yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "dataTypes": {
+      "prices": "Fiyatlar",
+      "statements": "Mali tablolar",
+      "dividends": "Temettüler",
+      "corporate_actions": "Kurumsal işlemler",
+      "disclosures": "KAP bildirimleri",
+      "nav": "NAV",
+      "performance": "Getiri",
+      "holdings": "Portföy"
+    },
+    "ledger": {
+      "filterJob": "İş",
+      "filterStatus": "Durum",
+      "allJobs": "Tüm işler",
+      "allStatuses": "Tüm durumlar",
+      "columns": {
+        "job": "İş",
+        "status": "Durum",
+        "startedAt": "Başlangıç",
+        "finishedAt": "Bitiş"
+      },
+      "autoRefreshNotice": "Çalışan bir işlem olduğu için bu görünüm düzenli olarak güncellenir.",
+      "refresh": "Yenile",
+      "triggerHeading": "İş çalıştır",
+      "triggerJobLabel": "Çalıştırılacak iş",
+      "backfillLabel": "Geçmişe dönük (backfill) çalıştır",
+      "backfillFromLabel": "Başlangıç tarihi",
+      "backfillFromRequired": "Backfill için bir başlangıç tarihi girin.",
+      "trigger": "Çalıştır",
+      "triggerTitle": "İşi çalıştır",
+      "triggerConfirm": "Onayla ve çalıştır",
+      "triggerDescription": "{{job}} işi şimdi çalıştırılacak.",
+      "triggerBackfillDescription": "{{job}} işi {{date}} tarihinden itibaren geçmişe dönük çalıştırılacak.",
+      "cancel": "İptal",
+      "emptyTitle": "Bu filtreyle çalıştırma yok",
+      "emptyBody": "Seçili iş ve durum filtresiyle eşleşen çalıştırma bulunamadı.",
+      "errorTitle": "Çalıştırma günlüğü yüklenemedi",
+      "errorBody": "Günlük yüklenirken bir sorun oluştu. Lütfen tekrar deneyin.",
+      "triggerError": "Çalıştırma başlatılamadı. Lütfen tekrar deneyin."
+    },
+    "stats": {
+      "registered": "Kayıtlı hesap",
+      "verified": "Doğrulanmış hesap",
+      "savedScreens": "Kayıtlı tarama",
+      "dcfScenarios": "DCF senaryosu",
+      "aggregateNote": "Yalnızca toplam sayılar gösterilir; hiçbir kullanıcıya özel veri paylaşılmaz.",
+      "errorTitle": "İstatistikler yüklenemedi",
+      "errorBody": "İstatistikler yüklenirken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "descriptions": {
+      "filterLabel": "Durum",
+      "statusDraft": "Taslak",
+      "statusReviewed": "İncelendi",
+      "statusPublished": "Yayımlandı",
+      "emptyTitle": "Açıklama yok",
+      "emptyBody": "Seçili durumda gösterilecek işletme açıklaması bulunmuyor.",
+      "errorTitle": "Açıklamalar yüklenemedi",
+      "errorBody": "Açıklama kuyruğu yüklenirken bir sorun oluştu. Lütfen tekrar deneyin.",
+      "columns": {
+        "stock": "Hisse",
+        "status": "Durum",
+        "actions": "İşlemler"
+      },
+      "edit": "Düzenle",
+      "editorLabel": "{{symbol}} açıklama düzenleyicisi",
+      "editorHeading": "{{symbol}} açıklamasını düzenle",
+      "textTrLabel": "Türkçe metin",
+      "textEnLabel": "İngilizce metin",
+      "sourceRefsHeading": "KAP kaynakları",
+      "sourceRefStub": "KAP kaynağı #{{id}} (çözümlenemedi)",
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "saveError": "Açıklama kaydedilemedi. Girdiğiniz metinler korundu; lütfen tekrar deneyin.",
+      "publish": "Yayımla",
+      "publishDisabledReason": "Yayımlamak için her iki dilde de metin gereklidir.",
+      "publishTitle": "Açıklamayı yayımla",
+      "publishConfirm": "Bu açıklama {{symbol}} hisse sayfasında herkese açık olarak görünecek.",
+      "publishConfirmAction": "Yayımla",
+      "publishError": "Açıklama yayımlanamadı. Metinler korundu; lütfen tekrar deneyin.",
+      "publishedNotice": "Açıklama yayımlandı"
+    },
+    "dcfBaselines": {
+      "heading": "DCF temel değerleri",
+      "explanation": "Temel değerler kanonik finansal verilerden türetilir; elle düzenlenmez. Yenileme, her hisse için yeni bir sürüm oluşturur.",
+      "regenerate": "Temel değerleri yenile",
+      "confirmTitle": "DCF temel değerlerini yenile",
+      "confirmDescription": "Temel değerler kanonik finansal verilerden yeniden oluşturulacak ve sürümlenecek. Her hisse için tek bir etkin sürüm olur; önceki sürümler korunur.",
+      "confirm": "Onayla ve yenile",
+      "cancel": "Vazgeç",
+      "successTitle": "Yenileme tamamlandı.",
+      "successBody": "Yenileme çalıştırması çalıştırma günlüğüne eklendi.",
+      "errorBody": "Yenileme başlatılırken bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "metrics": {
+      "columnMetric": "Ölçüt",
+      "columnFamily": "Aile",
+      "columnState": "Durum",
+      "columnActions": "İşlemler",
+      "screenable": "Görünür",
+      "hidden": "Gizli",
+      "hide": "Gizle",
+      "show": "Göster",
+      "confirmTitle": "{{metric}} görünürlüğünü değiştir",
+      "confirmDescription": "Bu ölçütü gizlerseniz, ölçüt oluşturucu artık onu sunmaz; bu ölçütü kullanan kayıtlı ekranlar yeniden çalıştırıldığında çıkarılan ölçüt olarak bildirilir.",
+      "confirmHide": "Gizle",
+      "confirmShow": "Göster",
+      "toggleError": "Görünürlük güncellenemedi. Lütfen tekrar deneyin.",
+      "errorTitle": "Ölçüt görünürlüğü yüklenemedi",
+      "errorBody": "Ölçütler yüklenirken bir sorun oluştu. Lütfen tekrar deneyin.",
+      "emptyTitle": "Ölçüt bulunamadı",
+      "emptyBody": "Görüntülenecek ekran ölçütü bulunmuyor."
+    }
+  },
+  "priceState": {
+    "label": "Fiyat durumu",
+    "valueLabel": "Fiyat",
+    "changeVsPrevClose": "önceki seans kapanışına göre",
+    "intraday": {
+      "label": "Son güncelleme {{time}} — kesinleşmedi"
+    },
+    "close": {
+      "label": "Seans kapanışı — {{date}}"
+    }
+  }
+}

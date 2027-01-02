@@ -1,6 +1,6 @@
 # Market Overview & Macro Indicators Test Plan
 
-**Prepared by:** test-planner · **Date:** 2026-10-06 · **Status:** approved v1.1 (builder final review 2026-10-07 — F-MOV-1 accepted, stays Could/contract-only; §6 interpretations upheld)
+**Prepared by:** test-planner · **Date:** 2026-10-06 · **Status:** v1.7 — TC-MOV-034/035 added 2026-10-21 (TKT-foundation-042: honest null index levels + input-aware same-day repair; `01` §10.9.13 amended / §10.9.14 extended, v1.5.18); v1.5 — TC-MOV-033 added 2026-10-20 (TKT-foundation-038: per-series, publication-aware macro freshness; `01` §10.9.12 freshness note, `02` §5.6); v1.4 — TC-MOV-031 (§9 percentage display-unit case, TKT-foundation-036, `03` §2/§4 fraction-units pin) and TC-MOV-032 (§2 Group C overview display freshness, TKT-foundation-037, `01` §10.9.13 serve-path extension) added 2026-10-20; v1.3 — TC-MOV-029/030 added 2026-10-20 (TKT-foundation-031, `01` §10.9.14); v1.2 — §8 real-source EVDS case added 2026-10-17 (architecture v1.5 §10.9.6; test-planner-applied at the delivery planner's request, builder-directed); §7 v1.4 post-board cases (delivery-planner-applied 2026-10-15; test-planner confirmation pending); v1.1 approved (builder final review 2026-10-07 — F-MOV-1 accepted, stays Could/contract-only; §6 interpretations upheld)
 **Derives from:** `analysis/market-overview.md` (FR-MOV-001..021, UC-MOV-001..005, NFR-MOV-001..006) · `ux/market-overview.md` (SCR-001, UXR-MOV-001..012) · `architecture/` v1.2 (`02` §3.2/§6.3, `03` §3, `01` §8–§9) · strategy (approved) · fixture contract `01-fixture-universe.md` (FU).
 **TC ID convention:** `TC-MOV-NNN`, permanent. Levels: L1 unit · L2 integration · L3 web component · L4 e2e.
 
@@ -43,6 +43,34 @@
 - Expected: re-running the snapshot job for T produces a single row (idempotent by snapshot_date); GET overview always serves the latest completed snapshot — after a T+1 run, payload reflects T+1 with its own asOf.
 - Dependencies: —
 
+**TC-MOV-029 — Snapshot serves price-derived blocks with zero share data (honest nulls)**
+- Traces: FR-MOV-001..006, 021, BR-MOV-009/010/011, NFR-MOV-001 · Level: L2 · Design: EP — the real dev-stack shape (prices + index levels, no `SHARES_DILUTED`) · Architecture: `01` §10.9.14
+- Preconditions: seeded FU fact world with every `SHARES_DILUTED` line item removed (prices, previous closes, index levels, income and dividends intact).
+- Steps: run the `market-snapshot` job for T; read the stored row and `GET /api/v1/market/overview`.
+- Expected: exactly one row written at T; the overview serves `state: available`, `asOf: T`, `stale: false`; index levels 10200.00/+2.00 and 30600.00/+2.00; breadth 10/5/1; `volumeTotal` 174,500,000; gainers 9 entries ETA…DELTA and losers 5 entries THETA…UNSEC (price facts, independent of any share count); `marketPe: null`, `marketPeExcludedCount` 16 (every constituent disclosed as non-P/E), `marketDivYield: null`, `sectorPerformance: {}` (omitted sectors, never `0.0`).
+- Dependencies: —
+
+**TC-MOV-030 — Partial share data: share-derived aggregates over the share-bearing subset**
+- Traces: FR-MOV-002/003/004/005/006/021, BR-MOV-010/011 · Level: L2 · Design: decision table — mixed share-bearing / no-share constituents · Architecture: `01` §10.9.14
+- Preconditions: as TC-MOV-029 but only the sector-A members (ALFA, BETA, GAMA, DELTA, REST) keep their `SHARES_DILUTED` rows.
+- Steps: run the `market-snapshot` job for T; read the stored row and the served payload.
+- Expected: price-derived blocks unchanged (breadth 10/5/1, `volumeTotal` 174,500,000, gainers/losers as TC-MOV-029) — no-share members still participate; market P/E = 3,750 / 325 = 11.5385 over the share-bearing profitable members only; `marketPeExcludedCount` 13 (11 no-share + BETA/GAMA loss-makers); `marketDivYield` = 150 / 5,030 = 0.029821 over the share-bearing members; `sectorPerformance` = `{"A": 0.002530}` with B and C omitted (no share-bearing member); payload `state: available`.
+- Dependencies: —
+
+**TC-MOV-034 — A missing index level is honestly empty, never a fabricated 0.0000**
+- Traces: FR-MOV-001 (index levels + change), FR-MOV-010/NFR-MOV-001 (the served row must be truthful), FR-MOV-003/004/005/021 (a missing index fact does not take the row down), BR-MOV-009; `01` §10.9.14 (honest index-level empty state), §10.7 honest-state · Level: L2 · Design: EP — missing-input class (the live dev-stack shape: prices stored, the day's `index_levels` not landed) · Architecture: `01` §10.9.14 extension (v1.5.18)
+- Preconditions: seeded FU fact world with the resolved day's `index_levels` rows removed (prices and previous closes intact).
+- Steps: run the `market-snapshot` job for T; read the stored row and `GET /api/v1/market/overview`; restore the day's levels and run the job again.
+- Expected: the row is written with `xu100_level`/`xu100_change_pct`/`xu30_level`/`xu30_change_pct` **NULL** (red before TKT-foundation-042: `0.0000`); the price-derived blocks are real (breadth 10/5/1, `volumeTotal` 174,500,000, gainers/losers as TC-MOV-001); the payload serves `state: available`, `asOf: T`, `indices: null` with real breadth/movers/volume. After the levels land the next run repairs the same row with 10200.00/+2.00 and 30600.00/+2.00 and the payload serves the real `indices` object again.
+- Dependencies: —
+
+**TC-MOV-035 — Same-day recompute is input-aware: honest unchanged, in-place repair on changed inputs**
+- Traces: FR-MOV-001 (the level block after repair), BR-MOV-009 (a recompute over changed canonical facts is still canonical), NFR-MOV-001, TC-MOV-005 (one row per trading day — preserved), `02` §3.2 (recompute semantics) · Level: L2 · Design: decision table — identical inputs / changed inputs / historical day · Architecture: `01` §10.9.13 amended (v1.5.18)
+- Preconditions: a completed earlier trading day's snapshot row exists; the resolved day T is snapshotted once **without** its index levels (the broken-row world), then the levels land.
+- Steps: (a) re-run the job for T with identical inputs; (b) re-run for T after the day's index levels land; (c) compare the earlier day's row before/after.
+- Expected: (a) the run reports `unchanged: 1` and writes nothing (red before: `written: 0, unchanged: 0` — a counting lie); (b) the run repairs the existing row **in place** — the corrected 10200.00/+2.00 and 30600.00/+2.00 values, served in the payload, still exactly one row for T and one per trading day overall — and the repair is counted in the run ledger (pre-042 it reported `0/0` and left the broken row; the distinct `rewritten` stat needs the run-ledger seam, flagged on the ticket); (c) the earlier day's row is byte-identical (levels, breadth, volume, P/E, movers, sector JSON, `computed_at`) — historical days stay immutable.
+- Dependencies: TC-MOV-034 (the broken-row precondition) — independent test cases, same fixture shape.
+
 ### Group B — Macro ingestion (UC-MOV-002)
 
 **TC-MOV-006 — Daily macro series ingest**
@@ -76,6 +104,13 @@
 - Expected: alert e-mail and log event identify the series, the failure class (unreachable / invalid / late), and the run.
 - Dependencies: —
 
+**TC-MOV-033 — Macro freshness is per series and publication-frequency aware**
+- Traces: FR-MOV-010, FR-MOV-016, FR-MOV-009, NFR-MOV-001, UC-MOV-001 alternate a, UC-MOV-003 · Level: L2 · Design: decision table — series × {own rows written by a `partial` run, job failure newer than the rows, monthly window open/closed, admin-entered with no value} · Architecture: `01` §10.9.12 freshness note, `02` §5.6
+- Preconditions: the live `macro-cpi` ledger shape reproduced on doubles — `failed@t1`, `partial@t2` (which really wrote the series, `recorded_at = t2`), no `succeeded` run ever; the fixture/tests never call a live source.
+- Steps: read the series through `MacroFreshnessService.GetStateAsync` (and the strip envelope via `GET /api/v1/market/macro` for the unavailable cell).
+- Expected: (a) the monthly series whose own rows were written after the last failure serves `stale: false` / `state: fresh` (red under the old job-scoped rule — stale forever, because a `partial` run never counted as success); (b) a job failure **newer** than the series' latest `recorded_at` still serves `stale: true` with its last-known value and as-of (the honesty direction survives); (c) publication awareness — a monthly series with `asOf = today − 40` serves fresh and `asOf = today − 70` with no newer value serves stale, under the shipped 65-day window (`MacroFreshnessService.MonthlyPublicationWindowDays`), even though `recorded_at` is recent in both; `per_release` keeps its no-window posture (stale only on the per-series failure rule) and `daily` keeps its 1-day tolerance from `recorded_at`; (d) `INDEP_CPI` (admin-entered, no owning job) with no value serves `state: "unavailable"`, `stale: false` and does not poison the strip envelope (top-level `stale: false` when every available series is fresh).
+- Dependencies: TC-MOV-009, TC-MOV-013 (the daily freshness lane and the strip payload are unchanged).
+
 ### Group C — Public endpoints (`03` §3)
 
 **TC-MOV-012 — GET /market/overview payload**
@@ -98,11 +133,20 @@
 - Status: **specified, blocked-on-formula** (§6 flag F-MOV-1): the 1W/1M/YTD aggregate formula is undefined in the architecture. When the feature is promoted: recommended formula = cap-weighted total return over the period (mirroring the locked daily formula); the fixture doc gains a period-history table and goldens at that time. The API contract itself is testable now: `period=1w|1m|ytd` returns the precomputed aggregate for that period with the same envelope; invalid period → 400 VALIDATION_FAILED.
 - Dependencies: —
 
+**TC-MOV-032 — Overview display freshness is stored-prices-based**
+- Traces: FR-MOV-010, FR-MOV-016, NFR-MOV-001, BR-MOV-001, UXR-MOV-010; architecture `01` §10.9.13 (doctrine extended from the write path to the serve path) · Level: L2 · Design: decision table — {served row} × {latest stored trading day}
+- Preconditions: L2 fixture universe (Tuesday anchor T = 2026-10-06, Monday 2026-10-05 the preceding session); snapshot rows produced by the real `market-snapshot` job, never hand-written; the stored-prices world is controlled by deleting/re-seeding fixture price rows (never a live source).
+- Steps / Expected (decision table):
+  1. Monday snapshot row + **Monday-only** stored prices, Tuesday clock → `state: available`, `asOf` = Monday, **`stale: false`** (Monday is the freshest completed session that exists; Tuesday's EOD has not landed) — red on a weekday-based rule that compares against Tuesday.
+  2. The same world plus **Tuesday prices stored** (a completed newer session the row lacks — a missed `market-snapshot` run), still a Monday snapshot, Tuesday clock → `asOf` = Monday (last-known-good still served) but **`stale: true`** — the honest missed-run direction survives the fix.
+  3. Tuesday snapshot row over Tuesday prices, Tuesday clock → `asOf` = Tuesday, `stale: false` (ordinary trading-day case, unchanged).
+- Dependencies: —
+
 ### Group D — SCR-001 rendering (L3/L4)
 
 **TC-MOV-016 — Dashboard renders anonymously, TR default, all blocks**
 - Traces: UXR-MOV-001..005, 007, 010, FR-MOV-020, UC-MOV-001 critical flow 1, NFR-MOV-004 · Level: L4 · Design: EP — populated class
-- Expected: anonymous visit to root renders all blocks with values; every macro value shows unit, source, and as-of date (NFR-MOV-004 proxy); index/sector/mover change directions conveyed non-color-only; disclaimer visible (FR-MOV-020); initial language Turkish (TR default); language toggle present; equity as-of date displayed.
+- Expected: anonymous visit to root renders all blocks with values; every macro value shows unit, source, and as-of date (NFR-MOV-004 proxy); index/sector/mover change directions conveyed non-color-only; disclaimer visible (FR-MOV-020); initial language Turkish (TR default); language toggle present; equity as-of date displayed. **v1.6 amendment (TKT-foundation-036):** the index/mover change assertions pin the known FU fixture **values**, not just a sign — `index-xu100` shows "+2,00%" (payload fraction `0.02`) and the mover ETA shows "+10,00%" (`0.10`); a formatter that renders the served fraction verbatim fails ("+0,02%" / "+0,10%"), which is why a sign-only regex let the 100× display defect ship.
 - Dependencies: —
 
 **TC-MOV-017 — Inflation pair displayed side by side**
@@ -168,42 +212,42 @@
 
 | Requirement | Flows covered | Test Cases | Status |
 |---|---|---|---|
-| FR-MOV-001 | main | TC-001, 012, 016 | planned |
-| FR-MOV-002 | main | TC-001, 012, 016, 019 | planned |
+| FR-MOV-001 | main | TC-001, 012, 016, 031 (v1.6 — fraction-unit change rendering); TC-034/035 (v1.7 — honest null levels + same-day repair) | planned |
+| FR-MOV-002 | main | TC-001, 012, 016, 019, 031 (v1.6 — sector entry change rendering) | planned |
 | FR-MOV-003 | main | TC-001, 012, 016 | planned |
-| FR-MOV-004 | main | TC-001, 002, 003, 012, 016, 019, 020 | planned |
-| FR-MOV-005 | main | TC-001, 012, 016 | planned |
-| FR-MOV-006 | main | TC-001, 004, 012, 016, 021 | planned |
+| FR-MOV-004 | main | TC-001, 002, 003, 012, 016, 019, 020, 031 (v1.6 — mover change + `aria-label`) | planned |
+| FR-MOV-005 | main | TC-001, 012, 016; TC-034 (v1.7 — unaffected by a missing index fact); ₺ volume-semantic pin MDF-064/069 (v1.5 — values unchanged) | planned |
+| FR-MOV-006 | main | TC-001, 004, 012, 016, 021; TC-031 div-yield regression guard (v1.6) | planned |
 | FR-MOV-007 | main | TC-013, 016, 017 | planned |
-| FR-MOV-008 | main | TC-013, 017, 018 | planned |
-| FR-MOV-009 | main | TC-013, 016, 017 | planned |
-| FR-MOV-010 | main | TC-012, 013, 016, 024 | planned |
+| FR-MOV-008 | main | TC-013, 017, 018, 027 | planned |
+| FR-MOV-009 | main | TC-013, 016, 017, 033 | planned |
+| FR-MOV-010 | main | TC-012, 013, 016, 024, 032, 033; TC-034/035 (v1.7) | planned |
 | FR-MOV-011 | main | TC-019 | planned |
 | FR-MOV-012 | main | TC-019 | planned |
 | FR-MOV-013 | main | TC-019 | planned |
-| FR-MOV-014 | main | TC-006, 007, 008 | planned |
+| FR-MOV-014 | main | TC-006, 007, 008, 026, 027, 028 | planned |
 | FR-MOV-015 | main | TC-009, 011 | planned |
-| FR-MOV-016 | main | TC-009, 013, 024 | planned |
+| FR-MOV-016 | main | TC-009, 013, 024, 032, 033 | planned |
 | FR-MOV-017 | Could | TC-015 (blocked-on-formula F-MOV-1) | flagged — accepted (2026-10-07) |
 | FR-MOV-020 | main | TC-016 (+ XC sweep) | planned |
-| FR-MOV-021 | main | TC-001, 020 | planned |
+| FR-MOV-021 | main | TC-001, 020; TC-031 (v1.6 — mover change rendering); ₺ volume-semantic pin MDF-064/069 (v1.5 — values unchanged) | planned |
 | UC-MOV-001 | main; alt a (macro stale); alt b (equity stale) | TC-016; TC-009, 013, 018; TC-014, 024 | planned |
 | UC-MOV-002 | main; alt a (indep unreachable); alt b (revision) | TC-006, 007, 008; TC-009; TC-007 | planned |
-| UC-MOV-003 | main; alt a (independent unavailable) | TC-017; TC-018, 013 | planned |
+| UC-MOV-003 | main; alt a (independent unavailable) | TC-017; TC-018, 013, 033 | planned |
 | UC-MOV-004 | main; alt a (no stock page) | TC-019; covered by construction — movers are computed over the current universe only (TC-001/002 assert entries are universe stocks) | planned |
 | UC-MOV-005 | main; alt a (permanent source death — builder decision) | TC-009, 011, 014; manual ledger | planned |
-| NFR-MOV-001 | freshness | TC-001, 005, 009, 010 | planned |
+| NFR-MOV-001 | freshness | TC-001, 005, 009, 010, 032, 033; TC-034/035 (v1.7) | planned |
 | NFR-MOV-002 | bilingual | TC-023; XC i18n parity + TR default | planned |
 | NFR-MOV-003 | public availability | TC-012, 013, 016 (anonymous); 99.0% figure → operational ledger | planned |
 | NFR-MOV-004 | plain language | TC-016, 017 (units/asOf presence); builder review ledger | planned |
 | NFR-MOV-005 | cost $0 | manual ledger | manual |
 | NFR-MOV-006 | regulatory | TC-016; XC disclaimer sweep + advice grep | planned |
-| UXR-MOV-001..005 | blocks | TC-016 (+ 001/012 payload) | planned |
+| UXR-MOV-001..005 | blocks | TC-016 (+ 001/012 payload); TC-031 (v1.6 — signed magnitude truthful) | planned |
 | UXR-MOV-006 | exclusion disclosure | TC-021 | planned |
 | UXR-MOV-007 | macro strip | TC-016, 017 | planned |
 | UXR-MOV-008 | inflation pair | TC-017, 018 | planned |
-| UXR-MOV-009 | unavailable state | TC-013, 018 | planned |
-| UXR-MOV-010 | as-of + stale | TC-012, 013, 016, 024 | planned |
+| UXR-MOV-009 | unavailable state | TC-013, 018; TC-034 (v1.7 — honest `indices: null`) | planned |
+| UXR-MOV-010 | as-of + stale | TC-012, 013, 016, 024, 032, 033 | planned |
 | UXR-MOV-011 | navigation | TC-019 | planned |
 | UXR-MOV-012 | period selector (Could) | TC-015 | flagged — accepted (2026-10-07) |
 
@@ -215,4 +259,45 @@
 - **I-MOV-3 (interpretation):** UC-MOV-004 alternate a (a linked stock with no stock page) is impossible by construction — movers are computed over the covered universe; asserted as an invariant (entries are universe stocks) rather than a fallback path.
 
 ---
-*Change record: v1.0 2026-10-06 — initial MOV test plan, batch mode. v1.1 2026-10-07 — builder final review: F-MOV-1 accepted (stays Could; TC-MOV-015 contract-only; golden deferred to promotion); interpretations I-MOV-1..3 upheld; plan approved.*
+## 7. Post-board correctness cases — v1.4 (builder-approved 2026-10-15 via the delivery planner; test-planner confirmation pending)
+
+**TC-MOV-026 — Macro ingest via the consolidated EVDS adapter**
+- Preconditions: EVDS-envelope macro payload covering the five official series (FU §7/§10); TCMB EVDS API key configured.
+- Steps: run the macro job; read `macro_values` for each series; simulate a failure (stale case).
+- Expected: `TUIK_CPI`, `CBRT_REPO`, `USD_TRY`, `EUR_TRY`, `GOLD` ingested from one adapter; a re-published (revised) value appends a new `recorded_at` row (canonical = latest); a source failure keeps last-known-good, marks stale, alerts (existing MOV freshness behavior unchanged). Strip goldens (FU §11.3) unchanged.
+- Traces: FR-MOV-014, UC-MOV-002, `03` §1 · Level: L2 · Design: multi-series ingestion + revision case
+
+**TC-MOV-027 — Manual independent-CPI entry (admin)**
+- Preconditions: builder session; no `INDEP_CPI` value for the month yet.
+- Steps: `POST /api/v1/admin/macro/indep-cpi {valueDate, value}`; re-post the same date with a corrected value; read the served macro strip payload.
+- Expected: first post appends a `macro_values` row (series `INDEP_CPI`, `recorded_at` = entry time); the correction appends a second row → canonical = latest; a non-builder session gets `403`. Before any entry, the strip degrades to official-only with the "independent measure unavailable" note (UXR-MOV-008). No `INDEP_CPI` value ever arrives from the macro adapter.
+- Traces: FR-MOV-008/014, UC-MOV-003, `03` §8 · Level: L2 · Design: mutation + revision + authorization
+
+---
+
+## 8. Real-source parsing-fidelity case — v1.5 (builder-directed via the delivery planner, 2026-10-17; architecture v1.5 §10.9.6 authority)
+
+**Home decision:** the EVDS real-envelope case lives **here**, not in the MDF plan's parsing-fidelity lane — FR-MOV-014 is MOV-owned (macro adapters are the MOV domain's ingestion scope) and TC-MOV-026 is its canonical-envelope sibling; the lane itself (catalog, posture, product-adapter rule) is shared via FU §10b. Serves **TKT-foundation-019**. Per the lane's product-path rule (MDF §8 preamble / DR-01): the captured **raw bytes** are served through the WireMock harness with the correct `Content-Type; charset=` header and decoded by the **production** adapter — never a fixture-owned decoder; the case asserts parse shape/fidelity (capture-recorded pins), never derived numbers.
+
+**TC-MOV-028 — Real EVDS envelope parses through the hardened macro adapter**
+- Preconditions: a bounded real EVDS capture in the real-source catalog (raw body + declared charset, honestly labeled — produced by TKT-foundation-019's live capture); WireMock serves the raw bytes at the macro route with the correct `Content-Type; charset=` header; the production `MacroSourceAdapter` hardened to parse the real shape (§10.9.6); TCMB EVDS API key configured (test value).
+- Steps: run the macro job against the real-envelope stub; read `macro_values` and the run ledger; re-run against the canonical EVDS envelope (TC-MOV-026's payload).
+- Expected: the five official series (`TUIK_CPI`, `CBRT_REPO`, `USD_TRY`, `EUR_TRY`, `GOLD`) parse from the real shape into `macro_values` with `source_ref` = `evds`; the bounded 90-day value-date lookback is respected (no values outside it); capture-pinned series values flow through unchanged (fidelity pins — no strip/snapshot golden derives from them); the API-key redaction posture is unchanged (the key appears only in the adapter's outbound request — never in stored payloads, quarantine records, or logs, asserted via the Serilog test sink); the canonical envelope remains the L2 golden shape (TC-MOV-026 goldens unchanged — both shapes parse through the same production adapter); `INDEP_CPI` never arrives from the adapter (five-series set).
+- Explicit (non-TC) criterion for TKT-foundation-019: the bounded live capture itself — date-window bounded, honestly labeled, redaction-checked — a live-pull observation recorded on the ticket, not a TC.
+- Traces: FR-MOV-014, UC-MOV-002 main, `01` v1.5 §10.9.6, FU §10b · Level: L2 · Design: EP — real-envelope valid class; fidelity pins capture-recorded (never derived numbers)
+- Dependencies: TC-MOV-026.
+
+---
+
+## 9. Percentage display-unit case — v1.6 (delivery planner applied for TKT-foundation-036, 2026-10-20; test-planner confirmation pending)
+
+**Home decision:** the fraction-unit display contract is MOV-owned (§2 Groups A/D) — the served numbers themselves are already pinned by TC-MOV-001/012; what was missing was a case pinning **the unit the client renders**. It lives here, not in the UX/global plans, because the affected surfaces are exactly SCR-001's percentage surfaces.
+
+**TC-MOV-031 — A fractional percentage payload renders the correct value on every SCR-001 percentage surface**
+- Preconditions: L3 — MSW doubles serving the **API golden units** (`03` §2: every ratio/percentage metric is a decimal fraction). Payload under test carries the user-verified live shape `changePct: 0.014735` (AGHOL, +1,47%), `-0.1` (TCKRC, −10,00%), `0.02` (index, +2,00%) and a sector entry `0.022409` (+2,24%); the double for `marketDivYield` stays `0.011225` (`%` fraction, correct path).
+- Steps: render SCR-001 in TR and in EN; read each percentage surface.
+- Expected: (a) index rows render "+1,47%"/"−10,00%" in TR and "+1.47%" in EN — never "+0,01%" (the 100× defect); (b) mover entries render the same in visible text **and** in the link's `aria-label` (the accessible name carries the corrected magnitude, UXR-MOV-001/004); (c) sector-performance entries render "+2,24%"; (d) the already-correct paths are unchanged and never double-scaled: `marketDivYield` 0.011225 → 1,12% (`formatRatioPercent`), a stock/DCF `%` metric 0.182 → 18,2% (`formatPercent`); (e) at the formatter level `formatSignedPercent` scales every fraction by 100 with an explicit sign, including a flat `0` → "+0,00%". Every audit-table row (field → surface → unit → formatter) has at least one assertion.
+- Traces: FR-MOV-001/002/004/021, FR-MOV-006 (regression guard), UXR-MOV-001/003/004, NFR-MOV-004, `01` §10.7 (a wrong number is a fabricated number), `03` §2/§4 fraction-units convention · Level: L3 · Design: EP — fraction-unit payload class (plus the live-shaped boundary values the defect shipped on)
+- Dependencies: TC-MOV-016 (its L4 counterpart; the sign-only assertion is now value-pinned).
+
+*Change record: v1.0 2026-10-06 — initial MOV test plan, batch mode. v1.1 2026-10-07 — builder final review: F-MOV-1 accepted (stays Could; TC-MOV-015 contract-only; golden deferred to promotion); interpretations I-MOV-1..3 upheld; plan approved. v1.2 2026-10-17 — §8 real-source parsing-fidelity case TC-MOV-028 added (real EVDS envelope through the hardened macro adapter; architecture v1.5 §10.9.6; serves TKT-foundation-019; home decision recorded in §8 — MOV owns FR-MOV-014, the lane is shared via FU §10b). §5 matrix: FR-MOV-008/014 rows extended (also recording the v1.4 TC-MOV-026/027 rows the v1.4 pass left out of this plan's own matrix), FR-MOV-005/021 rows note the ₺ volume-semantic pin (FLG-09 — values unchanged, no golden re-derivation). Goldens untouched. Applied by the test-planner at the delivery planner's request, builder-directed (architecture v1.5 §10.9 authority); the v1.4 §7 pending-confirmation note is unchanged. v1.3 2026-10-20 — TC-MOV-029/030 added to Group A for the price-derived vs share-derived aggregate decoupling (architecture v1.5.9 §10.9.14; TKT-foundation-031, user-authorized product change): TC-MOV-029 pins the zero-share-count world (price-derived blocks served, `marketPe`/`marketDivYield` null, `marketPeExcludedCount` = constituent count, `sectorPerformance` `{}`) and TC-MOV-030 pins the partial-shares world (share-derived aggregates over the share-bearing subset, no-share members still counted in breadth/movers/volume and in the disclosed exclusion count). TC-MOV-001..005 goldens untouched — the FU world has share counts for every constituent, so every decoupling branch is a no-op there. Applied by the ticket implementer under the 030 precedent (explicit foundation criteria; architecture authority). v1.4 2026-10-20 — §9 percentage display-unit case TC-MOV-031 added and TC-MOV-016's L4 expectation amended to known-fixture **values** (TKT-foundation-036, the morning-check 100× home-screen display defect; architecture v1.5.12 `03` §2/§4 fraction-units pin). Applied by the delivery planner for the ticket (explicit foundation criteria; test-planner confirmation pending, the v1.2/v1.3 precedent). §5 matrix rows FR-MOV-001/002/004/006/021 and UXR-MOV-001..005 gain TC-031. No L2 golden changes: the API and every FU golden were already correct — the missing assertion was on the client surface. v1.4.1 2026-10-20 — **TC-MOV-032 added to Group C** for the overview's display-freshness rule (architecture §10.9.13 doctrine extended from the write path to the serve path; TKT-foundation-037, user-reported 2026-10-20 "Bayat badge on the freshest completed session"): pins the stored-prices decision table — Monday snapshot over Monday-only prices on a Tuesday clock serves `stale: false`; the same world plus a newer stored session the snapshot lacks serves `stale: true` (the honest missed-run direction survives); a Tuesday snapshot over Tuesday prices serves `stale: false`. §5 matrix: FR-MOV-010/016, NFR-MOV-001 and UXR-MOV-010 rows extended with TC-032. TC-MOV-001..005/012/014/015 goldens untouched — the FU anchor T is a trading day with prices, so the resolution is a no-op there (no permitted golden delta; `MarketEndpointsTests`, `EodChainTests`, `EodStaleServingTests` and `MarketSnapshotTests` re-run green unchanged). Applied by the ticket implementer under the 030/031 precedent (explicit foundation criteria; architecture authority; test-planner confirmation pending). v1.5 2026-10-20 — TC-MOV-033 added to Group B for the per-series, publication-aware macro freshness fix (TKT-foundation-038, user-reported morning check 2026-10-20: TÜİK TÜFE and TCMB Politika Faizi showed `Bayat` on their latest published values because the freshness rule was job-scoped and only counted `succeeded` runs — the live `macro-cpi` ledger is 14 failed + 2 honest `partial`, zero `succeeded`). The case pins the amended doctrine (`02` §5.6, `01` §10.9.12 freshness note): a series is failure-stale only when the owning job's latest failure is newer than that series' own `recorded_at` (a `partial` run that wrote it refreshes the clock) and newer than the job's last success; a monthly series' age window is measured from its published value date (65 days, `MacroFreshnessService.MonthlyPublicationWindowDays`) instead of the re-recorded `recorded_at`; `per_release` keeps its no-window posture and `INDEP_CPI` (admin-entered, no owning job) is never failure-stale; the strip envelope aggregates available series only. TC-MOV-006/009/013/016/024 and the FU/Sunday construction re-run green — no golden delta on the daily lane. Applied by the ticket implementer (delivery-planner-applied, test-planner confirmation pending — the v1.2/v1.3 precedent). v1.7 2026-10-21 — **TC-MOV-034/035 added to Group A** for the two live-verified market-snapshot defects of the 2026-10-20 evening dev-stack run (TKT-foundation-042, architecture v1.5.18): TC-MOV-034 pins the honest empty index block — a resolved day with prices but no `index_levels` stores NULL level/change columns (never a fabricated `0.0000`), the price-derived blocks stay real and `GET /market/overview` serves `state: available` + `indices: null`, with the row repaired once the levels land; TC-MOV-035 pins the input-aware recompute — a value-identical same-day re-run reports the honest `unchanged: 1` (pre-042: 0) and a re-run over changed inputs repairs the row in place (corrected values, served corrected, still one row per trading day, repair counted in the run ledger) while a historical day's row stays byte-identical (pre-042: `written: 0, unchanged: 0`, broken row left in place, SQL `DELETE` the only cure). §5 matrix: FR-MOV-001/005/010, NFR-MOV-001 and UXR-MOV-009 rows extended with TC-034/035. The only FU/golden delta is the 028 no-op test's expectation (a value-identical re-run now reports `unchanged: 1`); TC-MOV-001..005/012/014/015 and the `MarketEndpointsTests` payload goldens are unchanged (both FU levels are always stored). Applied by the ticket implementer under the 030/031 precedent (explicit foundation criteria; architecture authority; test-planner confirmation pending).*

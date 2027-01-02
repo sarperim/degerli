@@ -1,0 +1,274 @@
+/*
+ * Değerli design tokens (TKT-foundation-011).
+ *
+ * The design-system foundation, authored directly as in-repo code (decision
+ * D-UX-TOOL: no design tool). Styling stays compatible with the frozen stack —
+ * Tailwind CSS v4 + shadcn/ui (Radix) — per architecture §5 / M-8.
+ *
+ * Layers:
+ *   1. Primitive palette + semantic shadcn tokens (:root, .dark).
+ *   2. Honest-data status tokens (stale / restated / adjusted / not-meaningful)
+ *      — the display vocabulary of the honest-data envelope (architecture §10.7;
+ *      UX UXR-G-007..010).
+ *   3. Spacing scale, layout widths and the TR + EN type scale.
+ *   4. The `@theme inline` bridge that exposes every token as a Tailwind utility.
+ *
+ * Typography note (TR + EN): Turkish and English share the Latin script, so one
+ * font stack serves both; the stack below falls back through fonts with full
+ * Turkish glyph coverage (İ ı Ş ş Ğ ğ Ç ç Ö ö Ü ü). Do not apply CSS
+ * `text-transform: uppercase` to Turkish copy — case mapping is locale-sensitive;
+ * when it is unavoidable, the element must carry `lang="tr"` so the browser
+ * applies Turkish casing rules (dotted/dotless i).
+ */
+
+/* 1. Primitive + semantic tokens (shadcn/ui-compatible, archival paper light) */
+:root {
+  color-scheme: light;
+  --background: #F4F3EF;
+  --foreground: #171A1E;
+  --card: #FAF9F6;
+  --card-foreground: #171A1E;
+  --popover: #FAF9F6;
+  --popover-foreground: #171A1E;
+  --primary: #171A1E;
+  --primary-foreground: #FAF9F6;
+  --secondary: #EAEAE4;
+  --secondary-foreground: #171A1E;
+  --muted: #EAEAE4;
+  --muted-foreground: #505862;
+  --accent: #EAEAE4;
+  --accent-foreground: #171A1E;
+  --destructive: #A94141;
+  --destructive-foreground: #FAF9F6;
+  --border: #D9DBD3;
+  --border-strong: #B6BBB1;
+  --input: #B6BBB1;
+  --ring: #9B6123;
+
+  /* Editorial palette extensions (degerlilatest.html) */
+  --ink-muted: #7C848E;
+  --brand-accent: #9B6123;
+  --brand-accent-soft: rgba(155, 97, 35, 0.09);
+  --accent-soft: var(--brand-accent-soft);
+  --brand-accent-border: rgba(155, 97, 35, 0.36);
+  --regime: #3E5D82;
+  --regime-soft: rgba(62, 93, 130, 0.09);
+  --regime-border: rgba(62, 93, 130, 0.38);
+  --pos: #267349;
+  --neg: #A94141;
+  --grid-line: rgba(23, 26, 30, 0.038);
+  --grid-glow: rgba(155, 97, 35, 0.38);
+  --crosshair: rgba(23, 26, 30, 0.18);
+  --curve-stroke: rgba(155, 97, 35, 0.50);
+  --curve-fill: rgba(155, 97, 35, 0.055);
+  --grain-opacity: 0.025;
+
+  /* 2. Honest-data / status tokens. Surfaces pair a soft background with a dark
+   * foreground so text and asterisks keep contrast without relying on colour
+   * alone (UXR-G-009 requires the restatement marker to be textual, not
+   * colour-only). */
+  --success: rgba(38, 115, 73, 0.11);
+  --success-foreground: #1E5C3A;
+  --warning: rgba(155, 97, 35, 0.11);
+  --warning-foreground: #7D4D1A;
+  --info: rgba(62, 93, 130, 0.10);
+  --info-foreground: #324C6B;
+
+  /* stale — last-known-good data past its freshness window (UXR-G-008). */
+  --stale: var(--brand-accent-soft);
+  --stale-foreground: #7D4D1A;
+  /* restated — figures a company has restated (UXR-G-009). */
+  --restated: var(--brand-accent-soft);
+  --restated-foreground: #7D4D1A;
+  /* adjusted — corporate-action-adjusted historical series (UXR-G-010). */
+  --adjusted: var(--regime-soft);
+  --adjusted-foreground: #324C6B;
+  /* not-meaningful — a metric with no meaningful value (UXR-RES-025). */
+  --not-meaningful: #EAEAE4;
+  --not-meaningful-foreground: #505862;
+
+  --radius: 2px;
+
+  /* 3. Layout */
+  --width-content: 1240px; /* editorial max container width */
+  --width-prose: 42rem;
+
+  /* Spacing scale (rem). Semantic names sit alongside Tailwind's numeric scale. */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  /* Semantic spacing */
+  --space-gutter: 1rem; /* page horizontal gutter */
+  --space-section-y: 1.5rem; /* vertical rhythm between page sections */
+  --space-stack: 0.75rem; /* default gap between stacked controls */
+
+  /* Type scale (TR + EN). Each size carries its own line-height. */
+  --font-family-sans:
+    'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono:
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --font-size-caption: 0.75rem;
+  --line-height-caption: 1.35;
+  --font-size-body: 0.875rem;
+  --line-height-body: 1.5;
+  --font-size-body-lg: 1rem;
+  --line-height-body-lg: 1.55;
+  --font-size-lead: 1.125rem;
+  --line-height-lead: 1.55;
+  --font-size-h3: 1.25rem;
+  --line-height-h3: 1.35;
+  --font-size-h2: 1.5rem;
+  --line-height-h2: 1.3;
+  --font-size-h1: 1.875rem;
+  --line-height-h1: 1.2;
+  --font-size-display: 2.25rem;
+  --line-height-display: 1.15;
+}
+
+/* Dark theme token set (shadcn `.dark` convention, warm obsidian). Toggled via
+ * `<html class="dark">` by `@/lib/theme`. */
+.dark {
+  color-scheme: dark;
+  --background: #111316;
+  --foreground: #DCE1E6;
+  --card: #16191E;
+  --card-foreground: #DCE1E6;
+  --popover: #16191E;
+  --popover-foreground: #DCE1E6;
+  --primary: #DCE1E6;
+  --primary-foreground: #111316;
+  --secondary: #1B1F25;
+  --secondary-foreground: #DCE1E6;
+  --muted: #1B1F25;
+  --muted-foreground: #909AA5;
+  --accent: #21262E;
+  --accent-foreground: #DCE1E6;
+  --destructive: #C86A6A;
+  --destructive-foreground: #111316;
+  --border: #252A32;
+  --border-strong: #37404C;
+  --input: #37404C;
+  --ring: #C68B49;
+
+  --ink-muted: #5F6873;
+  --brand-accent: #C68B49;
+  --brand-accent-soft: rgba(198, 139, 73, 0.12);
+  --accent-soft: var(--brand-accent-soft);
+  --brand-accent-border: rgba(198, 139, 73, 0.40);
+  --regime: #7E97B8;
+  --regime-soft: rgba(126, 151, 184, 0.12);
+  --regime-border: rgba(126, 151, 184, 0.42);
+  --pos: #5FA57C;
+  --neg: #C86A6A;
+  --grid-line: rgba(220, 225, 230, 0.028);
+  --grid-glow: rgba(198, 139, 73, 0.38);
+  --crosshair: rgba(220, 225, 230, 0.18);
+  --curve-stroke: rgba(198, 139, 73, 0.50);
+  --curve-fill: rgba(198, 139, 73, 0.055);
+  --grain-opacity: 0.032;
+
+  --success: rgba(95, 165, 124, 0.14);
+  --success-foreground: #7CC097;
+  --warning: rgba(198, 139, 73, 0.14);
+  --warning-foreground: #DDA567;
+  --info: rgba(126, 151, 184, 0.14);
+  --info-foreground: #9FB5D2;
+  --stale: var(--brand-accent-soft);
+  --stale-foreground: #DDA567;
+  --restated: var(--brand-accent-soft);
+  --restated-foreground: #DDA567;
+  --adjusted: var(--regime-soft);
+  --adjusted-foreground: #9FB5D2;
+  --not-meaningful: #1B1F25;
+  --not-meaningful-foreground: #909AA5;
+}
+
+/* 4. Expose tokens as Tailwind utilities (bg-*, text-*, border-*, font-*, text-*
+ * sizes, spacing, radii). `inline` keeps the var() indirection so the `.dark`
+ * overrides above take effect without a rebuild. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-accent: var(--brand-accent);
+  --color-regime: var(--regime);
+  --color-pos: var(--pos);
+  --color-neg: var(--neg);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-stale: var(--stale);
+  --color-stale-foreground: var(--stale-foreground);
+  --color-restated: var(--restated);
+  --color-restated-foreground: var(--restated-foreground);
+  --color-adjusted: var(--adjusted);
+  --color-adjusted-foreground: var(--adjusted-foreground);
+  --color-not-meaningful: var(--not-meaningful);
+  --color-not-meaningful-foreground: var(--not-meaningful-foreground);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  --container-content: var(--width-content);
+  --container-prose: var(--width-prose);
+
+  /* Semantic spacing only. Numeric-named spacing tokens are deliberately NOT
+   * mapped here: names like `lg`/`sm` collide with Tailwind's container scale
+   * (`max-w-lg`, `w-sm`), silently overriding them. Use the numeric spacing
+   * utilities (`p-4`, `gap-3`) or the semantic tokens below. */
+  --spacing-gutter: var(--space-gutter);
+  --spacing-section: var(--space-section-y);
+  --spacing-stack: var(--space-stack);
+
+  --text-caption: var(--font-size-caption);
+  --text-caption--line-height: var(--line-height-caption);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--line-height-body);
+  --text-body-lg: var(--font-size-body-lg);
+  --text-body-lg--line-height: var(--line-height-body-lg);
+  --text-lead: var(--font-size-lead);
+  --text-lead--line-height: var(--line-height-lead);
+  --text-h3: var(--font-size-h3);
+  --text-h3--line-height: var(--line-height-h3);
+  --text-h2: var(--font-size-h2);
+  --text-h2--line-height: var(--line-height-h2);
+  --text-h1: var(--font-size-h1);
+  --text-h1--line-height: var(--line-height-h1);
+  --text-display: var(--font-size-display);
+  --text-display--line-height: var(--line-height-display);
+}

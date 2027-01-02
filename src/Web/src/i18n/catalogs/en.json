@@ -1,0 +1,1228 @@
+{
+  "app": {
+    "name": "Değerli",
+    "tagline": "BIST value investing research platform"
+  },
+  "footer": {
+    "privacyNotice": "Privacy Notice (KVKK)"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "units": {
+    "percent": "%",
+    "percentYoY": "% year-on-year",
+    "ratio": "x",
+    "currencyTry": "TRY",
+    "count": "shares",
+    "usdPerOunce": "USD per ounce",
+    "tryPerGram": "TRY per gram",
+    "unknown": "Unit not specified"
+  },
+  "header": {
+    "ariaLabel": "Site header",
+    "primaryNav": "Primary navigation",
+    "languageToggle": "Language selection",
+    "themeToggle": "Dark theme",
+    "lightMode": "Light",
+    "darkMode": "Dark",
+    "turkish": "Türkçe",
+    "english": "English",
+    "searchLabel": "Search stocks",
+    "searchPlaceholder": "Search by code or company name",
+    "signIn": "Sign in",
+    "register": "Register",
+    "signOut": "Sign out"
+  },
+  "nav": {
+    "marketOverview": "Market Overview",
+    "stocks": "Stocks",
+    "screener": "Screener",
+    "savedScreens": "My Saved Screens",
+    "dcfScenarios": "My DCF Scenarios",
+    "settings": "Account Settings",
+    "admin": "Admin"
+  },
+  "placeholder": {
+    "badge": "Scaffold",
+    "note": "This screen exists as a structural placeholder under TKT-foundation-002."
+  },
+  "screens": {
+    "marketOverview": {
+      "title": "Market Overview",
+      "description": "Entry point for BIST 100/30 indices, sectors, market breadth, movers and macro indicators.",
+      "asOfExplanation": "Prices are the closing values of the most recently completed session; intraday prices are not shown."
+    },
+    "stockList": {
+      "title": "Stocks",
+      "description": "Filter all covered stocks by sector and search by name or code."
+    },
+    "screener": {
+      "title": "Screener",
+      "description": "Build AND-combined criteria across five metric families and see matching stocks."
+    },
+    "savedScreens": {
+      "title": "My Saved Screens",
+      "description": "Re-run your saved screens against the latest EOD data, rename and delete them."
+    },
+    "stockPage": {
+      "title": "Stock Page",
+      "description": "Business description, valuation, financials, profitability, growth, balance sheet, dividend and KAP report sections for one stock."
+    },
+    "dcfCalculator": {
+      "title": "DCF Calculator",
+      "description": "Value a stock with your own assumptions and explore the sensitivity grid."
+    },
+    "register": {
+      "title": "Register",
+      "description": "Create an account with e-mail and password; return to your in-progress work."
+    },
+    "signIn": {
+      "title": "Sign In",
+      "description": "Authenticate with e-mail and password; your stored language preference is applied."
+    },
+    "passwordReset": {
+      "title": "Password Reset",
+      "description": "Set a new password via the e-mailed time-limited link."
+    },
+    "accountSettings": {
+      "title": "Account Settings",
+      "description": "Manage language preference, password change, saved work and account deletion."
+    },
+    "dcfScenarios": {
+      "title": "My DCF Scenarios",
+      "description": "Open, rename and delete your saved DCF scenarios grouped by stock."
+    },
+    "admin": {
+      "title": "Admin Dashboard",
+      "description": "Builder-only operational surface for summary, quarantine, coverage and the run ledger.",
+      "sessionErrorTitle": "The admin area could not be checked",
+      "sessionErrorBody": "Something went wrong while confirming your access. Please try again."
+    }
+  },
+  "stockPage": {
+    "identity": {
+      "withName": "{{symbol}} — {{name}}"
+    },
+    "sectionsLabel": "Sections",
+    "sections": {
+      "overview": "Overview",
+      "valuation": "Valuation",
+      "financials": "Financials",
+      "profitability": "Profitability",
+      "growth": "Growth",
+      "balanceSheet": "Balance Sheet",
+      "dividends": "Dividends",
+      "kapReports": "KAP Reports"
+    },
+    "overview": {
+      "openKapReports": "Open KAP Reports ↗"
+    },
+    "descriptionLastReviewed": "Last reviewed: {{date}}",
+    "sectionErrorTitle": "This section could not be loaded",
+    "sectionErrorBody": "Something went wrong while loading this section. The other sections are unaffected.",
+    "dcfHandoff": "Open DCF calculator",
+    "backToStockList": "← Stock List",
+    "valuation": {
+      "current": {
+        "title": "Current multiples"
+      },
+      "history": {
+        "title": "Price history",
+        "captionAdjusted": "{{count}} adjusted closes",
+        "captionRaw": "{{count}} closes",
+        "close": "Close",
+        "range": {
+          "label": "Time range",
+          "1W": "1W",
+          "1M": "1M",
+          "1Y": "1Y",
+          "max": "Max"
+        }
+      },
+      "strip": {
+        "title": "Vs. sector",
+        "sectorMedian": "Sector median",
+        "noMedian": "No sector median",
+        "noSectorDataTitle": "Not enough data for this sector",
+        "peerCount": "median of {{count}} peers",
+        "exclusionDisclosure": "The P/E median excludes loss-making peers ({{count}} excluded)."
+      },
+      "metrics": {
+        "pe": "P/E",
+        "pb": "P/B",
+        "ev_ebitda": "EV/EBITDA",
+        "ev_fcf": "EV/FCF",
+        "fcf_yield": "FCF Yield"
+      }
+    },
+    "financials": {
+      "openKapReports": "Full KAP Reports ↗",
+      "period": "FY{{year}}",
+      "periodQuarter": "Q{{quarter}} {{year}}",
+      "periodEnding": "Period ending {{date}}",
+      "columns": {
+        "period": "Period",
+        "revenue": "Revenue",
+        "ebitda": "EBITDA",
+        "ebit": "EBIT",
+        "netIncome": "Net income",
+        "fcf": "Free cash flow"
+      },
+      "basis": {
+        "label": "Period type",
+        "annual": "Annual",
+        "quarterly": "Quarterly (cumulative)"
+      },
+      "spanLabel": "{{year}} {{months}}-month ({{range}})",
+      "tableCaption": "As of {{date}} · Amounts in TRY",
+      "emptyBasis": "No financial statements for this period type.",
+      "badges": {
+        "consolidated": "Consolidated",
+        "solo": "Standalone",
+        "tms29": "TMS 29 inflation-adjusted",
+        "kapSource": "KAP source"
+      },
+      "tables": {
+        "incomeStatement": "Income Statement",
+        "balanceSheet": "Statement of Financial Position",
+        "cashFlow": "Cash Flow Statement"
+      },
+      "groups": {
+        "currentAssets": "Current Assets",
+        "nonCurrentAssets": "Non-Current Assets",
+        "liabilities": "Liabilities",
+        "equity": "Equity",
+        "derived": "Derived Items"
+      },
+      "rows": {
+        "rev": "Revenue",
+        "revenueGrowthYoy": "Revenue Growth Y/Y (%)",
+        "cogs": "Cost of Sales",
+        "grossProfit": "Gross Profit",
+        "grossMargin": "Gross Margin (%)",
+        "rnd": "R&D",
+        "sga": "SG&A",
+        "opIncomeOther": "Other Operating Income",
+        "opExpenseOther": "Other Operating Expense",
+        "ebit": "Operating Profit (EBIT)",
+        "operatingMargin": "Operating Margin (%)",
+        "ebitda": "EBITDA",
+        "ebitdaMargin": "EBITDA Margin (%)",
+        "investIncome": "Investing Income",
+        "investExpense": "Investing Expense",
+        "finIncome": "Financing Income",
+        "finExpense": "Financing Expense",
+        "monetaryGl": "Net Monetary Position Gain/Loss (TMS 29)",
+        "pretaxIncome": "Pretax Income",
+        "taxExpense": "Tax Expense",
+        "effectiveTaxRate": "Effective Tax Rate (%)",
+        "netIncome": "Net Income (Total)",
+        "netIncomeParent": "Net Income (Parent)",
+        "netMarginParent": "Net Margin (Parent, %)",
+        "cash": "Cash & Equivalents",
+        "stInvestments": "Short-Term Financial Investments",
+        "tradeReceivables": "Trade Receivables (A/R)",
+        "inventory": "Inventories",
+        "otherCurrentAssets": "Other Current Assets",
+        "currentAssets": "Total Current Assets",
+        "ppeNet": "Net PP&E",
+        "rouAsset": "Right-of-Use Assets (TFRS 16)",
+        "goodwill": "Goodwill",
+        "intangibles": "Intangibles",
+        "otherNonCurrentAssets": "Other Non-Current Assets",
+        "totalAssets": "Total Assets",
+        "shortTermDebt": "Short-Term Borrowings",
+        "stLease": "Lease Liabilities (Current)",
+        "tradePayables": "Trade Payables (A/P)",
+        "deferredRevenue": "Deferred Revenue",
+        "otherCurrentLiabilities": "Other Current Liabilities",
+        "currentLiabilities": "Total Current Liabilities",
+        "longTermDebt": "Long-Term Borrowings",
+        "ltLease": "Lease Liabilities (Non-Current)",
+        "otherNonCurrentLiabilities": "Other Non-Current Liabilities",
+        "totalLiabilities": "Total Liabilities",
+        "paidInCapital": "Paid-In Capital",
+        "tms29Adjustment": "TMS 29 Capital Adjustment",
+        "retainedEarnings": "Retained Earnings",
+        "equityParent": "Equity (Parent)",
+        "minorityInterest": "Non-Controlling Interest",
+        "totalEquity": "Total Equity",
+        "netWorkingCapital": "Net Working Capital",
+        "grossDebt": "Gross Debt",
+        "netDebt": "Net Debt",
+        "tangibleBookValue": "Tangible Book Value",
+        "bvps": "Book Value per Share (BVPS)",
+        "tbvPerShare": "Tangible BV per Share",
+        "cfNetIncome": "Net Income",
+        "deprAmort": "D&A",
+        "impairment": "Impairments",
+        "provisions": "Provisions",
+        "monetaryAdj": "Monetary Gain/Loss Adjustment",
+        "wcChange": "Working Capital Changes",
+        "ocf": "Operating Cash Flow (CFO)",
+        "capex": "CapEx",
+        "fcf": "Free Cash Flow",
+        "fcfMargin": "FCF Margin (%)",
+        "fcfPerShare": "FCF per Share",
+        "assetSaleProceeds": "Asset Sale Proceeds",
+        "acquisitionCash": "Acquisition Cash (M&A)",
+        "equityIssueCash": "Rights Issue Cash",
+        "buyback": "Share Repurchases",
+        "dividendsPaid": "Dividends Paid",
+        "interestPaid": "Cash Interest Paid",
+        "debtIssued": "Debt Issued",
+        "debtRepaid": "Debt Repaid"
+      },
+      "ev": {
+        "title": "Market & Enterprise Value",
+        "sharePrice": "Share Price",
+        "splitAdjShares": "Split-Adj. Shares",
+        "marketCap": "Market Cap",
+        "grossDebt": "+ Gross Debt",
+        "cash": "− Cash & Equivalents",
+        "minorityInterest": "+ Non-Controlling Interest",
+        "enterpriseValue": "= Enterprise Value"
+      },
+      "layoutNotice": {
+        "title": "Bank/insurance layout",
+        "body": "This company reports under a bank or insurance accounting profile; the industrial statements layout does not apply. Bank-format statements are a later slice, so no half-filled table is shown here."
+      }
+    },
+    "statements": {
+      "subtabs": {
+        "label": "Statement view",
+        "all": "All statements",
+        "IS": "Income (IS)",
+        "BS": "Balance sheet (BS)",
+        "CF": "Cash flow (CF)"
+      }
+    },
+    "profitability": {
+      "metrics": {
+        "roic": "ROIC",
+        "roe": "ROE",
+        "gross_margin": "Gross margin",
+        "operating_margin": "Operating margin"
+      }
+    },
+    "growth": {
+      "families": {
+        "rev": "Revenue",
+        "eps": "EPS",
+        "fcf": "Free cash flow",
+        "div": "Dividends"
+      },
+      "window": "{{years}}Y",
+      "actualWindow": "actual {{years}}Y"
+    },
+    "balanceSheet": {
+      "period": "FY{{year}}",
+      "lines": {
+        "cash": "Cash",
+        "shortTermDebt": "Short-term debt",
+        "longTermDebt": "Long-term debt",
+        "totalEquity": "Total equity",
+        "currentAssets": "Current assets",
+        "currentLiabilities": "Current liabilities",
+        "sharesDiluted": "Diluted shares",
+        "sharesOutstanding": "Shares outstanding"
+      },
+      "bookValue": "Book value",
+      "bookValuePerShare": "Book value per share"
+    },
+    "dividends": {
+      "columns": {
+        "exDate": "Ex-date",
+        "payDate": "Pay date",
+        "amount": "Amount per share"
+      },
+      "ttm": "Trailing 12-month DPS",
+      "neverPaidTitle": "No dividends paid",
+      "neverPaidBody": "This company has not paid any dividends.",
+      "neverPaidCoverage": "This holds for the period our dividend data covers; payments before that period would not appear here.",
+      "unavailableTitle": "No dividend data",
+      "unavailableBody": "Dividend data for this company has not been ingested yet."
+    },
+    "keyMetrics": {
+      "title": "Key Value Metrics & Moat Indicators",
+      "tableCaption": "As of {{date}} · Values are shown exactly as served",
+      "columns": {
+        "metric": "Metric",
+        "current": "Current",
+        "companyMedian": "5Y Company Median",
+        "sectorMedian": "Sector Median"
+      },
+      "groups": {
+        "moat": "Profitability & Cash Conversion",
+        "valuation": "Valuation",
+        "health": "Financial Health",
+        "growth": "Growth (3Y & 5Y CAGR)"
+      },
+      "rows": {
+        "roic": "ROIC (%)",
+        "croic": "CROIC (%)",
+        "roe": "ROE (Group/Consolidated, %)",
+        "roa": "ROA (%)",
+        "fcf_ni": "FCF / Net Income (Annual)",
+        "fcf_ni_3y": "FCF / Net Income (3Y Average)",
+        "cfo_ebit": "CFO / EBIT",
+        "monetary_gain_pretax": "Monetary Gain / Pretax Income (%) (TMS 29)",
+        "ev_ebit": "EV/EBIT",
+        "ev_ebitda": "EV/EBITDA",
+        "pe": "P/E",
+        "p_fcf": "P/FCF",
+        "fcf_yield": "FCF Yield (%)",
+        "pb": "P/B",
+        "p_tbv": "P/Tangible Book Value",
+        "div_yield": "Dividend Yield (%)",
+        "net_debt_ebitda": "Net Debt / EBITDA",
+        "net_debt_fcf": "Net Debt / FCF",
+        "interest_coverage": "EBIT / Interest Expense",
+        "cfo_interest": "CFO / Cash Interest",
+        "current_ratio": "Current Ratio",
+        "rev_cagr_3y": "Revenue CAGR (3Y)",
+        "rev_cagr_5y": "Revenue CAGR (5Y)",
+        "ebit_cagr_3y": "EBIT CAGR (3Y)",
+        "ebit_cagr_5y": "EBIT CAGR (5Y)",
+        "eps_cagr_3y": "EPS CAGR (3Y, Group/Consolidated)",
+        "eps_cagr_5y": "EPS CAGR (5Y, Group/Consolidated)",
+        "fcf_ps_cagr_3y": "FCF/Share CAGR (3Y)",
+        "fcf_ps_cagr_5y": "FCF/Share CAGR (5Y)",
+        "bvps_cagr_3y": "BVPS CAGR (3Y)",
+        "bvps_cagr_5y": "BVPS CAGR (5Y)"
+      },
+      "medianDisclosure": "{{window}}Y · {{observations}} observations · depth {{depth}}Y · floor {{minimum}}",
+      "peerCount": "median of {{count}} peers",
+      "exclusionCount": "{{count}} peers excluded",
+      "regimeBreakMarker": "TMS 29 regime break",
+      "regimeBreakNotice": "† marks growth windows spanning the TMS 29 transition (2023-12-31); the nominal value stays displayed, never hidden.",
+      "tms29Alert": {
+        "title": "TMS 29 context",
+        "body": "The served monetary-gain share of pretax income is shown ({{value}}). Inflation adjustment can distort profitability ratios; read the ratio in its own context."
+      },
+      "profiles": {
+        "bank": "bank",
+        "insurance": "insurance"
+      },
+      "financialNotice": "This company reports under the {{profile}} accounting profile; only the metrics appropriate to that profile are shown."
+    },
+    "capitalTracker": {
+      "title": "Capital & Dilution Tracker",
+      "rows": {
+        "paidInCapital": "Paid-In Capital",
+        "sharesOutstanding": "Split-Adjusted Share Count [C]",
+        "shareCountChangeYoy": "Share Count Change (Y/Y %) [C]",
+        "bedelliBedelsizHistory": "Rights/Bonus Issue % History",
+        "payoutRatio": "Dividend Payout Ratio (%) [C]"
+      },
+      "actionKinds": {
+        "bedelli": "Rights issue",
+        "bedelsiz": "Bonus issue",
+        "split": "Split"
+      },
+      "priceDerivedBasis": "price-derived share count",
+      "noCountHistory": "not computable — no share-count history is stored",
+      "noActions": "No rights/bonus issue history is stored.",
+      "adjustedDisclaimer": "This action history and its ratios are corporate-action adjusted (splits, rights and bonus issues)."
+    },
+    "glossary": {
+      "triggerLabel": "Explanation for {{term}}",
+      "fcf_niTerm": "FCF / Net Income",
+      "pe": "Price-to-Earnings ratio; divides the share price by annual earnings per share. It shows how much the market pays for one unit of net income.",
+      "pb": "Price-to-Book ratio; compares market capitalization to total shareholders' equity. It indicates how the market prices the company relative to its accounting net assets.",
+      "ev_ebitda": "Enterprise Value to EBITDA; divides total enterprise value (including debt and cash) by earnings before interest, taxes, depreciation, and amortization. It compares operating valuation across different capital structures.",
+      "ev_fcf": "Enterprise Value to Free Cash Flow; divides enterprise value by the cash flow remaining after operating expenses and capital expenditures.",
+      "fcf_yield": "Free Cash Flow Yield; expresses annual free cash flow as a percentage of market capitalization. It measures cash generation relative to equity market value.",
+      "ev_ebit": "Enterprise Value to EBIT; divides enterprise value by operating profit (earnings before interest and taxes). Unlike EV/EBITDA, it accounts for depreciation and amortization.",
+      "p_fcf": "Price-to-Free Cash Flow ratio; divides market capitalization by free cash flow. It relates equity price directly to cash generated after capital expenditures.",
+      "p_tbv": "Price-to-Tangible Book Value; compares market capitalization to shareholders' equity after subtracting goodwill and intangible assets.",
+      "div_yield": "Dividend Yield; shows trailing 12-month dividends per share as a percentage of the current share price.",
+      "ebitda": "EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization); operating profit with non-cash depreciation and amortization added back. It approximates pre-tax operating cash earnings.",
+      "ebit": "EBIT (Earnings Before Interest and Taxes); profit generated by core business operations before financing items and income taxes.",
+      "fcf": "Free Cash Flow (FCF); cash flow from operations minus capital expenditures (CapEx). It represents cash available for debt reduction, dividends, or reinvestment.",
+      "roic": "Return on Invested Capital (ROIC); measures after-tax operating profit relative to total debt and equity invested in the business. It reflects capital allocation efficiency.",
+      "croic": "Cash Return on Invested Capital (CROIC); divides free cash flow by total invested capital. It measures cash-based capital efficiency rather than accrual earnings.",
+      "roe": "Return on Equity (ROE); net income divided by shareholders' equity. It indicates how much profit the company generates on shareholders' invested capital.",
+      "roa": "Return on Assets (ROA); net income divided by total assets. It measures how efficiently the company uses its entire asset base to generate profit.",
+      "gross_margin": "Gross Margin; gross profit divided by revenue. It shows the percentage of sales retained after direct cost of goods or services.",
+      "operating_margin": "Operating Margin; operating profit (EBIT) divided by revenue. It reflects core profitability after operating expenses such as SG&A and R&D.",
+      "fcf_ni": "Free Cash Flow to Net Income ratio; shows how much reported accounting net income converts into actual free cash flow. It is an indicator of earnings cash conversion.",
+      "cfo_ebit": "Operating Cash Flow to EBIT ratio; measures how effectively operating profit translates into operating cash flow after working capital changes.",
+      "monetary_gain_pretax": "Net Monetary Gain to Pretax Income; shows the share of pretax profit arising from TMS 29 inflation-accounting monetary position adjustments. High readings indicate non-cash inflation effects in reported earnings.",
+      "net_debt_ebitda": "Net Debt to EBITDA; divides total debt minus cash by annual EBITDA. It indicates how many years of operating earnings would cover net debt.",
+      "net_debt_fcf": "Net Debt to Free Cash Flow; divides net debt by annual free cash flow. It measures leverage against cash generated after capital expenditures.",
+      "interest_coverage": "Interest Coverage (EBIT / Interest Expense); shows how many times operating profit covers interest obligations.",
+      "cfo_interest": "Cash Interest Coverage (CFO / Cash Interest Paid); measures how many times operating cash flow covers actual cash interest payments.",
+      "current_ratio": "Current Ratio; current assets divided by current liabilities. It gauges short-term liquidity to meet obligations due within one year.",
+      "cagr": "CAGR (Compound Annual Growth Rate); the annualized geometric growth rate from a starting period to an ending period over a multi-year span.",
+      "tms29": "TMS 29 (Financial Reporting in Hyperinflationary Economies); the accounting standard requiring restatement for purchasing-power changes starting 2023-12-31. Ratios spanning the transition reflect a reporting-regime shift.",
+      "eps": "Earnings Per Share (EPS); net income divided by share count. It tracks profit attributable to each individual share over a period.",
+      "fcf_ps": "Free Cash Flow per Share; total free cash flow divided by share count. It measures per-share cash generation accounting for dilution or share repurchases.",
+      "bvps": "Book Value Per Share (BVPS); shareholders' equity divided by share count. It represents accounting net asset value attributable to each share.",
+      "bookValue": "Book Value; total shareholders' equity remaining after subtracting total liabilities from total assets.",
+      "bookValuePerShare": "Book Value Per Share; total book value divided by the share count, showing accounting equity per share.",
+      "sharesDiluted": "Diluted Shares; the share count including both basic shares and potential shares from convertible instruments or options.",
+      "paidInCapital": "Paid-In Capital; the nominal share capital contributed and paid in by shareholders on the balance sheet, distinct from market capitalization.",
+      "shareCountChangeYoy": "Share Count Change (Y/Y); year-over-year percentage change in shares outstanding, highlighting dilution from new share issuance or reduction from share repurchases.",
+      "payoutRatio": "Dividend Payout Ratio; dividends paid as a percentage of net income. It shows what share of earnings is distributed to shareholders versus retained.",
+      "bedelliBedelsiz": "Rights and Bonus Issues; history of capital increases through paid rights offerings (bedelli) or capitalization of reserves (bedelsiz) and stock splits.",
+      "exDate": "Ex-Dividend Date; the first trading day on which shares trade without the upcoming dividend entitlement. Shareholders must hold shares prior to this date to receive the payout.",
+      "ttm": "Trailing 12-Month (TTM) Dividend Per Share; total cash dividends per share distributed over the preceding 12 months.",
+      "enterpriseValue": "Enterprise Value (EV); market capitalization plus gross debt and non-controlling interest minus cash and equivalents, representing total business value.",
+      "marketCap": "Market Capitalization; total market value of the company's equity, calculated as share price multiplied by shares outstanding.",
+      "grossDebt": "Gross Debt; total short-term and long-term financial borrowings and lease liabilities before subtracting cash.",
+      "minorityInterest": "Non-Controlling Interest (Minority Interest); the portion of consolidated subsidiaries' equity owned by outside shareholders, added when reconciling equity value to enterprise value."
+    }
+  },
+  "stockList": {
+    "kicker": "Covered universe",
+    "backToOverview": "Overview",
+    "searchLabel": "Search by stock name or code",
+    "searchPlaceholder": "Code or company name",
+    "sectorLabel": "Sector",
+    "sectorAll": "All sectors",
+    "unclassified": "Unclassified",
+    "activeFiltersLabel": "Active filters",
+    "activeSector": "Sector: {{sector}}",
+    "activeSearch": "Search: {{query}}",
+    "clearFilters": "Clear filters",
+    "columns": {
+      "name": "Company",
+      "symbol": "Code",
+      "sector": "Sector"
+    },
+    "resultsCount": "{{count}} stocks",
+    "emptyTitle": "No matching stocks",
+    "emptyBody": "No stock matched the current search and sector filter. Try changing the search term or sector.",
+    "emptyUniverseTitle": "No stocks found",
+    "emptyUniverseBody": "There are no stocks to show in the covered universe.",
+    "errorTitle": "The stock list could not be loaded",
+    "errorBody": "Something went wrong while loading the list. Please try again."
+  },
+  "screener": {
+    "kicker": "Fundamental screener",
+    "families": {
+      "valuation": "Valuation",
+      "quality": "Quality",
+      "growth": "Growth",
+      "financial_health": "Financial Health",
+      "dividends": "Dividends"
+    },
+    "metricSelectLabel": "Metric to add",
+    "addCriterion": "Add criterion",
+    "boundLabel": "Bound type",
+    "bound": {
+      "min": "At least",
+      "max": "At most",
+      "range": "Between"
+    },
+    "minValue": "{{metric}} — minimum value",
+    "maxValue": "{{metric}} — maximum value",
+    "windowLabel": "{{metric}} — window",
+    "windowYears": "{{years}} years",
+    "removeCriterion": "Remove criterion",
+    "clearAll": "Clear all",
+    "run": "Run screen",
+    "running": "Running…",
+    "runValidationHint": "Enter valid numeric bounds for every criterion to run.",
+    "runErrorTitle": "The screen could not be run",
+    "runErrorBody": "Something went wrong while running the screen. Your criteria were preserved; please try again.",
+    "resultsInitialSummary": "Add criteria and run",
+    "initialTitle": "No results yet",
+    "initialBody": "Add criteria and run the screen to list matching stocks here.",
+    "resultsTitle": "Matching stocks",
+    "resultsCaption": "{{count}} stocks matched",
+    "matchCount": "{{count}} matches",
+    "excludedCount": "{{count}} stocks excluded for missing data",
+    "zeroTitle": "No matching stocks",
+    "zeroBody": "No stock matched these criteria. Try relaxing the criteria.",
+    "columns": {
+      "stock": "Company",
+      "symbol": "Code",
+      "sector": "Sector"
+    },
+    "saveNameLabel": "Screen name",
+    "saveButton": "Save screen",
+    "saving": "Saving…",
+    "savedConfirmation": "Saved “{{name}}”.",
+    "anonymousTitle": "Sign in to save",
+    "anonymousBody": "To save a screen you need to sign in or create an account. Your criteria will be preserved.",
+    "signIn": "Sign in",
+    "register": "Register",
+    "unverifiedTitle": "Verify your e-mail to save",
+    "unverifiedBody": "Saving screens requires a verified e-mail. Click the verification link we sent you; your criteria and name will be preserved.",
+    "unverifiedLink": "Go to account settings",
+    "duplicateName": "You already have a screen named “{{name}}”. Choose a different name.",
+    "saveErrorTitle": "The screen could not be saved",
+    "saveErrorBody": "Something went wrong. Your input was preserved; please try again.",
+    "activeScreenLabel": "Active screen: {{name}}",
+    "droppedCriteria": "The following criteria were dropped on re-run because they are no longer offered: {{criteria}}."
+  },
+  "savedScreens": {
+    "listLabel": "Saved screens",
+    "columns": {
+      "name": "Screen name",
+      "actions": "Actions"
+    },
+    "reRun": "Re-run",
+    "reRunning": "Running…",
+    "rename": "Rename",
+    "renameInputLabel": "New name for {{name}}",
+    "renameSave": "Save",
+    "renaming": "Saving…",
+    "renameCancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete saved screen?",
+    "deleteDescription": "“{{name}}” will be permanently deleted. It will no longer appear in My Saved Screens or the Screener.",
+    "deleteConfirm": "Delete",
+    "emptyTitle": "You have no saved screens yet",
+    "emptyBody": "Build your criteria in the Screener and save a screen; it will be listed here.",
+    "emptyAction": "Go to the Screener",
+    "anonymousTitle": "Sign in to see your saved screens",
+    "anonymousBody": "Sign in or create an account to see your saved screens. The rest of the research content is available without an account.",
+    "signIn": "Sign in",
+    "register": "Register",
+    "listErrorTitle": "The saved screens could not be loaded",
+    "listErrorBody": "Something went wrong while loading the list. Please try again.",
+    "reRunErrorTitle": "The screen could not be run",
+    "reRunErrorBody": "Something went wrong while running the screen. The list is unchanged; please try again.",
+    "renameDuplicate": "You already have a screen named “{{name}}”. The previous name was kept.",
+    "renameErrorBody": "The name could not be changed. The previous name was kept; please try again.",
+    "deleteErrorTitle": "The screen could not be deleted",
+    "deleteErrorBody": "Something went wrong while deleting the screen. Please try again."
+  },
+  "dcfScenarios": {
+    "listLabel": "DCF scenarios",
+    "columns": {
+      "name": "Scenario name",
+      "actions": "Actions"
+    },
+    "groupLabel": "Scenarios for {{symbol}}",
+    "open": "Open",
+    "openLabel": "Open the {{name}} scenario in the calculator",
+    "rename": "Rename",
+    "renameLabel": "Rename the {{name}} scenario",
+    "renameInputLabel": "New name for {{name}}",
+    "renameSave": "Save",
+    "renaming": "Saving…",
+    "renameCancel": "Cancel",
+    "renameDuplicate": "You already have a scenario named “{{name}}” for this stock. The previous name was kept.",
+    "renameErrorBody": "The name could not be changed. The previous name was kept; please try again.",
+    "delete": "Delete",
+    "deleteLabel": "Delete the {{name}} scenario",
+    "deleteTitle": "Delete scenario?",
+    "deleteDescription": "The “{{name}}” scenario will be permanently deleted. It will no longer appear in My DCF Scenarios or in the calculator's picker.",
+    "deleteConfirm": "Delete",
+    "deleteErrorTitle": "The scenario could not be deleted",
+    "deleteErrorBody": "Something went wrong while deleting the scenario. Please try again.",
+    "emptyTitle": "You have no saved scenarios yet",
+    "emptyBody": "When you enter your assumptions in the DCF calculator and save a scenario, it will be listed here.",
+    "emptyAction": "Choose a stock",
+    "anonymousTitle": "Sign in to see your DCF scenarios",
+    "anonymousBody": "Sign in or create an account to open, rename, and delete your saved DCF scenarios. The rest of the research content is available without an account.",
+    "signIn": "Sign in",
+    "register": "Register",
+    "listErrorTitle": "DCF scenarios could not be loaded",
+    "listErrorBody": "Something went wrong while loading the list. Please try again."
+  },
+  "accountSettings": {
+    "loading": "Loading your account settings…",
+    "loadError": "Your account could not be loaded. Please try again.",
+    "anonymousTitle": "Sign in for account settings",
+    "anonymousBody": "Sign in or create an account to manage your account settings. The rest of the research content is available without an account.",
+    "signIn": "Sign in",
+    "register": "Register",
+    "languageTitle": "Language preference",
+    "languageLabel": "Interface language",
+    "languageHint": "Your choice applies immediately and is saved to your account; it is applied on every device you sign in from.",
+    "languageSaveFailed": "The language preference could not be saved. The previous language remains in use.",
+    "passwordTitle": "Change password",
+    "currentLabel": "Current password",
+    "newPasswordLabel": "New password",
+    "passwordRules": "Use at least 10 characters.",
+    "currentRequired": "Enter your current password.",
+    "newRequired": "Enter your new password.",
+    "newTooShort": "Password must be at least {{min}} characters.",
+    "currentMismatch": "The current password is incorrect.",
+    "passwordSubmit": "Change password",
+    "passwordSubmitting": "Changing…",
+    "passwordSuccess": "Your password has been changed. Your session stays active.",
+    "passwordError": "The password could not be changed. Your input was preserved; please try again.",
+    "entryPointsTitle": "My saved work",
+    "entryScreens": "My Saved Screens",
+    "entryScenarios": "My DCF Scenarios",
+    "verificationTitle": "E-mail verification",
+    "verificationEmailLabel": "E-mail address",
+    "verifiedBadge": "Verified",
+    "verifiedBody": "Your e-mail address is verified. You can save screens and DCF scenarios.",
+    "unverifiedBadge": "Not verified",
+    "unverifiedBody": "Your e-mail address is not verified yet. Click the verification link we sent you to enable saving.",
+    "resend": "Resend verification e-mail",
+    "resending": "Sending…",
+    "resent": "A new verification e-mail has been sent.",
+    "resendFailed": "We could not send the e-mail. Please try again.",
+    "deletionTitle": "Delete account",
+    "deletionBody": "Permanently deletes your account and all of your personal data.",
+    "deleteButton": "Delete my account",
+    "deleteDialogTitle": "Delete account?",
+    "deleteDialogDescription": "This cannot be undone. Your account, your personal data, your saved screens and your DCF scenarios will be permanently deleted.",
+    "deleteConfirm": "Delete account",
+    "deleteError": "The account could not be deleted. Please try again."
+  },
+  "headerSearch": {
+    "viewAll": "View all matches",
+    "noMatches": "No matching stocks",
+    "resultsLabel": "Search results"
+  },
+  "honestData": {
+    "asOf": "Data as of {{date}}",
+    "asOfExplanation": "The as-of date is the point in time the data describes.",
+    "asOfRecencyExplanation": "It is the latest date the source has published for this data.",
+    "stale": "Stale",
+    "staleExplanation": "This is the last known-good value; a newer completed session or publication has not arrived yet. The value itself is not wrong.",
+    "restated": "Restated",
+    "restatedNotice": "Figures marked with * were restated by the company; the previously reported figures are superseded.",
+    "adjusted": "Adjusted",
+    "adjustedNotice": "Historical series are adjusted for corporate actions (splits, bonus issues and rights issues).",
+    "notMeaningful": "Not meaningful",
+    "notMeaningfulTitle": "This metric is not meaningful for this stock — for example, a price/earnings ratio with negative earnings.",
+    "noDataTitle": "No data yet",
+    "noDataBody": "There is no data to display for this item.",
+    "preparingTitle": "In preparation",
+    "unavailableTitle": "Unavailable",
+    "coverageBoundary": "Available from {{date}}"
+  },
+  "disclaimer": {
+    "label": "Disclaimer",
+    "text": "Değerli provides research information only. It is not investment advice and is not a recommendation to buy or sell any security."
+  },
+  "dataSources": {
+    "label": "Data sources",
+    "line": "{{class}} — {{source}}",
+    "classes": {
+      "prices": "Prices and company fundamentals",
+      "indexLevels": "Index levels (BIST 100 / BIST 30)",
+      "universe": "Universe and sector classification",
+      "statements": "Financial statements and disclosures",
+      "macro": "Macro series (TÜİK CPI, CBRT policy rate, USD/TRY, EUR/TRY, gold)"
+    },
+    "nature": {
+      "eod": "End-of-day (EOD) data"
+    },
+    "state": {
+      "live": "Available",
+      "unavailable": "Unavailable"
+    },
+    "freeSourceNote": "Data is taken from free, public source feeds.",
+    "fixtureCaveat": "Sample (fixture) data is used in the development environment only; it is never presented as real."
+  },
+  "marketOverview": {
+    "moverLinkLabel": "{{symbol}} {{change}} {{volume}} — change, volume",
+    "errorTitle": "This section could not be loaded",
+    "errorBody": "Something went wrong while loading this section. Please try again.",
+    "hero": {
+      "eyebrow": "BIST 100 · EOD",
+      "eyebrowIntraday": "BIST 100 · INTRADAY",
+      "primaryCta": "Screen BIST 100",
+      "secondaryCta": "Browse stock list",
+      "scrubHint": "Move cursor across the backdrop to scrub the 64-session BIST 100 EOD curve",
+      "plateCaption": "Salt Galata — Former Ottoman Bank HQ (1892), Bankalar Caddesi",
+      "swapPhoto": "Swap photo"
+    },
+    "macro": {
+      "title": "Macro indicators",
+      "inflationTitle": "Inflation",
+      "spread": "Spread: {{value}} pp",
+      "eodNote": "Macro data are end-of-day (EOD) values; they are not real-time.",
+      "cadence": {
+        "monthly": "Latest published value — this series is published monthly.",
+        "perRelease": "Latest published value — this series is published per policy decision.",
+        "daily": "The latest completed day's value."
+      },
+      "source": "Source: {{source}}",
+      "independentUnavailable": "The independent inflation measure is currently unavailable.",
+      "series": {
+        "TUIK_CPI": "TÜİK CPI (YoY)",
+        "INDEP_CPI": "Independent CPI (YoY)",
+        "CBRT_REPO": "CBRT Policy Rate",
+        "USD_TRY": "USD/TRY",
+        "EUR_TRY": "EUR/TRY",
+        "GOLD": "Gold (oz)"
+      }
+    },
+    "blocks": {
+      "indices": {
+        "title": "Indices",
+        "xu100": "BIST 100",
+        "xu30": "BIST 30"
+      },
+      "sectors": {
+        "kicker": "Sectors",
+        "title": "Sector performance",
+        "subtitle": "Select a timeframe or choose any sector bar to filter the stock list.",
+        "periodLabel": "Period",
+        "period": {
+          "daily": "1D",
+          "1w": "1W",
+          "1m": "1M",
+          "ytd": "YTD"
+        }
+      },
+      "breadth": {
+        "title": "Market breadth",
+        "advancing": "Advancing",
+        "declining": "Declining",
+        "unchanged": "Unchanged"
+      },
+      "movers": {
+        "kicker": "Volume-qualified movers",
+        "title": "Top movers",
+        "gainers": "Gainers",
+        "losers": "Losers",
+        "symbolCol": "Stock",
+        "changeCol": "1D %",
+        "volumeCol": "Volume",
+        "empty": "There are no movers to show."
+      },
+      "volume": {
+        "title": "Market volume",
+        "label": "Total traded volume"
+      },
+      "valuation": {
+        "title": "Market valuation",
+        "marketPe": "Market P/E",
+        "marketDivYield": "Market dividend yield",
+        "exclusion": "{{count}} loss-making companies are excluded from the market P/E aggregate."
+      }
+    }
+  },
+  "dcf": {
+    "param": {
+      "base_fcf": "Starting free cash flow",
+      "growth_rate": "Growth rate",
+      "horizon_years": "Projection horizon",
+      "terminal_growth": "Terminal growth rate",
+      "discount_rate": "Discount rate",
+      "debt": "Debt",
+      "cash": "Cash & equivalents",
+      "share_count": "Share count (diluted)"
+    },
+    "unit": {
+      "currency": "TRY",
+      "percent": "%",
+      "years": "years",
+      "shares": "shares"
+    },
+    "canonicalSource": "Canonical fact · as of {{date}}",
+    "baselineDefault": "Baseline default",
+    "baselineVersion": "Baseline version {{version}}",
+    "backToStock": "Back to {{symbol}}",
+    "error": {
+      "notNumber": "Enter a valid number.",
+      "notInteger": "Enter a whole number.",
+      "outOfRange": "This value is outside the valid range.",
+      "notComputable": "The model is not computable with these values (the discount rate must exceed the terminal growth)."
+    },
+    "fairValue": "Fair value (per share)",
+    "price": "Current price",
+    "framing": "Based on your assumptions",
+    "verdict": {
+      "above": "Based on your assumptions, the price sits {{percent}} above your fair value.",
+      "below": "Based on your assumptions, the price sits {{percent}} below your fair value.",
+      "equal": "Based on your assumptions, the price is very close to your fair value."
+    },
+    "unsaved": "Unsaved changes",
+    "resetToBaseline": "Reset to baseline",
+    "scenario": {
+      "heading": "Scenarios",
+      "nameLabel": "Scenario name",
+      "saveButton": "Save scenario",
+      "saving": "Saving…",
+      "savedConfirmation": "“{{name}}” saved.",
+      "anonymousTitle": "Sign in to save",
+      "anonymousBody": "Saving a scenario needs an account; your assumptions and name are preserved.",
+      "signIn": "Sign in",
+      "register": "Register",
+      "unverifiedTitle": "Verify your e-mail to save",
+      "unverifiedBody": "Saving scenarios requires a verified e-mail address; your assumptions and name are preserved.",
+      "unverifiedLink": "Go to account settings",
+      "duplicateName": "You already have a scenario named “{{name}}” for this stock. Choose a different name.",
+      "saveErrorTitle": "Scenario could not be saved",
+      "saveErrorBody": "Something went wrong. Your input is preserved; please try again.",
+      "pickerLabel": "This stock's scenarios",
+      "pickerAnonymous": "Sign in to see and load your saved scenarios for this stock.",
+      "pickerEmpty": "You have no saved scenarios for this stock.",
+      "pickerError": "Your saved scenarios could not be loaded.",
+      "load": "Load",
+      "loadConfirmTitle": "Discard the draft?",
+      "loadConfirmDescription": "Loading “{{name}}” will discard your unsaved changes.",
+      "loadConfirm": "Load and discard changes"
+    },
+    "missingInputs": {
+      "title": "Missing inputs",
+      "body": "Some inputs needed to value this stock are missing from the data sources: {{fields}}. No computation runs until you supply the missing values; the model works with the values you enter."
+    },
+    "sectorNotApplicable": {
+      "title": "DCF is not applicable to the financial sector",
+      "body": "Free cash flow does not map cleanly to banks, insurers, and financial institutions, so an FCF-based DCF baseline is not published. You can review P/B, ROE, and sector medians for {{symbol}} on the stock page.",
+      "browseStocks": "Browse all stocks"
+    },
+    "range": {
+      "title": "EOD price vs. sensitivity range",
+      "bear": "Low",
+      "bull": "High",
+      "eod": "EOD",
+      "implied": "Implied"
+    },
+    "sensitivity": {
+      "title": "Sensitivity table",
+      "axisLabel": "Discount rate \\ terminal growth",
+      "notComputable": "Not computable",
+      "currentCell": "Current result"
+    }
+  },
+  "register": {
+    "formAriaLabel": "Registration form",
+    "emailLabel": "E-mail address",
+    "passwordLabel": "Password",
+    "passwordRules": "Use at least 10 characters.",
+    "emailInvalid": "Enter a valid e-mail address.",
+    "passwordInvalid": "Password must be at least {{min}} characters.",
+    "consentLabel": "I accept the privacy notice.",
+    "consentInvalid": "You must accept the privacy notice to register.",
+    "privacyNoticeTitle": "Privacy notice",
+    "privacyNoticeTr": "Kişisel verileriniz, KVKK kapsamında hesap oluşturma ve araştırma çalışmanızı saklama amacıyla işlenir.",
+    "privacyNoticeEn": "Your personal data is processed under the KVKK to create your account and store your research work.",
+    "privacyNoticeReadFull": "Read the full KVKK Privacy Notice",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "emailTaken": "An account with this e-mail already exists.",
+    "signInInstead": "Sign in instead",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "signInPrompt": "Already have an account?",
+    "signInLink": "Sign in",
+    "successTitle": "You are signed in",
+    "verificationSentTitle": "Verification e-mail sent",
+    "verificationSentBody": "We sent a verification e-mail to {{email}}. Saving screens and DCF scenarios requires a verified e-mail.",
+    "returnToWork": "Return to your work",
+    "noReturnUrl": "Go to the market overview"
+  },
+  "privacy": {
+    "title": "KVKK Privacy Notice",
+    "subtitle": "Information on the processing of personal data under Article 10 of Turkish Personal Data Protection Law No. 6698 (KVKK).",
+    "versionLabel": "Notice Version",
+    "effectiveDateLabel": "Effective Date",
+    "controllerHeading": "1. Data Controller & Contact",
+    "controllerBody": "Değerli (degerli.tech) acts as the data controller for personal data processed on the platform. You may direct any KVKK inquiries or data-subject requests to privacy@degerli.tech.",
+    "dataHeading": "2. Personal Data Collected, Purposes & Cookies",
+    "dataIntro": "The platform follows data minimization and collects only what is strictly necessary to operate optional accounts:",
+    "dataAnonymous": "Anonymous research: Browsing market overviews, stock pages, screens, and DCF models without an account collects no personal data.",
+    "dataAccount": "Optional account data: Registered accounts store only your e-mail address, salted PBKDF2 password hash, language preference (tr/en), user-saved screens and DCF scenarios, and an anonymized consent hash (user_ref_hash) with notice version and timestamp.",
+    "dataCookies": "Cookies: Only strictly necessary first-party session and CSRF cookies (degerli.auth, degerli.csrf) are used. No third-party advertising or analytics tracking cookies are placed.",
+    "legalBasisHeading": "3. Collection Method & Legal Basis",
+    "legalBasisBody": "Personal data is collected electronically through registration, sign-in, and account settings forms. Processing relies on KVKK Article 5/2-c (performance of the account service) and Articles 5/2-ç and 5/2-f (compliance with legal obligations and platform security, including rate limiting).",
+    "processorsHeading": "4. Infrastructure, Processors & Cross-Border Transfer",
+    "processorsBody": "To operate the service, Değerli uses cloud VPS hosting (Oracle Cloud Infrastructure), Brevo SMTP strictly for verification and password-reset e-mails, and Backblaze B2 for AES-256 encrypted backups with 30-day rolling retention. Personal data is never traded or disclosed for marketing. Because infrastructure providers may operate outside Turkey, cross-border data transfers are disclosed transparently in accordance with KVKK Article 9.",
+    "retentionHeading": "5. Retention & Account Deletion",
+    "retentionBody": "Account data is retained while your account remains active. You may trigger immediate self-service hard deletion at any time via Account Settings. Encrypted backup snapshots expire automatically on a 30-day rolling schedule. Anonymized user_ref_hash consent records are retained without e-mail or PII solely to document KVKK compliance.",
+    "retentionSettingsLink": "Account Settings (/settings)",
+    "rightsHeading": "6. KVKK Article 11 Rights & Requests",
+    "rightsIntro": "Under Article 11 of KVKK, you may apply to Değerli to exercise the following rights regarding your personal data:",
+    "rightLearn": "Learn whether your personal data is being processed,",
+    "rightInfo": "Request information if your personal data has been processed,",
+    "rightPurpose": "Learn the purpose of processing your personal data and whether it is used in accordance with that purpose,",
+    "rightTransfer": "Know the third parties to whom your personal data is transferred domestically or abroad,",
+    "rightRectify": "Request rectification if your personal data is incomplete or inaccurately processed,",
+    "rightDelete": "Request erasure or destruction of your personal data under KVKK Article 7 and notification of those actions to third parties to whom the data was transferred,",
+    "rightObject": "Object to any outcome against you resulting from analysis exclusively by automated systems and request compensation for damages arising from unlawful processing.",
+    "rightsContact": "You can submit Article 11 requests through Account Settings (/settings) or by writing to privacy@degerli.tech.",
+    "backToRegister": "Back to registration",
+    "backToHome": "Back to market overview"
+  },
+  "signIn": {
+    "formAriaLabel": "Sign-in form",
+    "emailLabel": "E-mail address",
+    "emailInvalid": "Enter a valid e-mail address.",
+    "passwordLabel": "Password",
+    "passwordRequired": "Enter your password.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "invalidCredentials": "The e-mail or password is incorrect.",
+    "lockedOut": "Too many failed attempts. Please try again later.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "forgotPassword": "Forgot your password?",
+    "registerPrompt": "Don't have an account?",
+    "registerLink": "Register"
+  },
+  "verifyEmail": {
+    "title": "E-mail verification",
+    "checking": "Verifying your e-mail…",
+    "verifiedTitle": "Your e-mail is verified",
+    "verifiedBody": "Your e-mail address has been verified. You can now save screens and DCF scenarios.",
+    "continueToApp": "Continue to the app",
+    "failedTitle": "This verification link is expired or invalid",
+    "failedBody": "This verification link is expired or invalid. Request a new verification e-mail to continue.",
+    "unauthenticatedTitle": "Sign in to verify your e-mail",
+    "unauthenticatedBody": "Open this verification link in the browser where you are signed in, or sign in to continue verifying your e-mail address.",
+    "signIn": "Sign in",
+    "rateLimitedTitle": "Too many requests",
+    "rateLimitedBody": "Too many requests were sent in a short time. Please wait a moment and try again.",
+    "retry": "Try again",
+    "resend": "Resend verification e-mail",
+    "resending": "Sending…",
+    "resent": "A new verification e-mail has been sent.",
+    "resendFailed": "We could not send the e-mail. Please try again.",
+    "backToRegister": "Back to registration"
+  },
+  "passwordReset": {
+    "requestDescription": "Enter your e-mail address; if it is registered, we will send a link to reset your password.",
+    "requestFormAriaLabel": "Password reset request form",
+    "emailLabel": "E-mail address",
+    "emailInvalid": "Enter a valid e-mail address.",
+    "requestSubmit": "Send reset link",
+    "requestSubmitting": "Sending…",
+    "requestGenericError": "Something went wrong. Please try again.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "neutralTitle": "Your request has been received",
+    "neutralBody": "If this address is registered, we have sent a link to reset your password. Check your inbox.",
+    "backToSignIn": "Back to sign in",
+    "setDescription": "Enter a new password for your account.",
+    "setFormAriaLabel": "Password update form",
+    "passwordLabel": "New password",
+    "passwordRules": "Use at least 10 characters.",
+    "passwordInvalid": "Password must be at least {{min}} characters.",
+    "setSubmit": "Update password",
+    "setSubmitting": "Updating…",
+    "setGenericError": "Something went wrong. Please try again.",
+    "expiredTitle": "This reset link is expired or invalid",
+    "expiredBody": "This link has expired or is invalid. Request a new reset link to continue.",
+    "requestNewLink": "Request a new reset link",
+    "successTitle": "Your password has been updated",
+    "successBody": "You are signed in with your new password. You can continue your work.",
+    "continueToApp": "Continue to the app"
+  },
+  "admin": {
+    "sectionsNavLabel": "Admin sections",
+    "accessDenied": {
+      "title": "You do not have access to this area",
+      "body": "The admin dashboard is only available to the builder role. Use the link below to return to platform content.",
+      "back": "Back to the market overview"
+    },
+    "sections": {
+      "summary": "Ops summary",
+      "quarantine": "Quarantine queue",
+      "coverage": "Coverage report",
+      "ledger": "Run ledger",
+      "stats": "Usage statistics",
+      "descriptions": "Descriptions",
+      "dcfBaselines": "DCF baselines",
+      "metrics": "Metric visibility"
+    },
+    "runStatus": {
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "partial": "Partial",
+      "running": "Running",
+      "queued": "Queued"
+    },
+    "summary": {
+      "jobsHeading": "Latest run per job",
+      "job": "Job",
+      "status": "Status",
+      "finishedAt": "Finished at",
+      "neverRun": "Never run",
+      "freshnessHeading": "Data freshness",
+      "dataType": "Data type",
+      "lastSuccess": "Last success",
+      "noLastSuccess": "No record",
+      "contentHeading": "Content coverage",
+      "descriptionsPublished": "Published descriptions",
+      "descriptionsDraft": "Draft descriptions",
+      "universe": "Universe",
+      "quarantineHeading": "Quarantine",
+      "openQuarantineLink": "Open the quarantine queue",
+      "refresh": "Refresh",
+      "errorTitle": "The ops summary could not be loaded",
+      "errorBody": "Something went wrong while loading the summary. Please try again."
+    },
+    "quarantine": {
+      "filterLabel": "Status",
+      "statusOpen": "Open",
+      "statusDismissed": "Dismissed",
+      "columns": {
+        "job": "Job",
+        "reason": "Reason",
+        "source": "Source",
+        "quarantinedAt": "Quarantined at",
+        "actions": "Actions"
+      },
+      "inspect": "Inspect payload",
+      "hide": "Hide payload",
+      "viewLedger": "Run ledger for this job",
+      "dismiss": "Dismiss",
+      "noteLabel": "Resolution note",
+      "noteRequired": "Enter a resolution note to dismiss.",
+      "dismissError": "The fact could not be dismissed. Please try again.",
+      "resolutionNote": "Resolution note",
+      "emptyOpenTitle": "No open quarantined facts",
+      "emptyOpenBody": "There are no open quarantined facts right now — the pipeline looks healthy.",
+      "emptyDismissedTitle": "No dismissed records",
+      "emptyDismissedBody": "There are no dismissed quarantined facts for this status.",
+      "errorTitle": "The quarantine queue could not be loaded",
+      "errorBody": "Something went wrong while loading the queue. Please try again."
+    },
+    "reason": {
+      "MISSING_PROVENANCE": "Missing provenance",
+      "NEGATIVE_PRICE": "Invalid price (negative)",
+      "UNPARSEABLE_PAYLOAD": "Unparseable payload",
+      "SCHEMA_MISMATCH": "Schema mismatch",
+      "CONFLICTING_VALUE": "Conflicting value",
+      "MISSING_CLASSIFICATION": "Missing classification"
+    },
+    "coverage": {
+      "scopeLabel": "Scope",
+      "scopeInstrument": "Instrument",
+      "scopeFund": "Fund",
+      "instrument": "Instrument",
+      "fund": "Fund",
+      "listingDate": "Listing date",
+      "dataTypes": "Data types",
+      "present": "Present",
+      "gap": "Missing",
+      "emptyTitle": "No coverage records",
+      "emptyBody": "There are no records to show for the selected scope.",
+      "errorTitle": "The coverage report could not be loaded",
+      "errorBody": "Something went wrong while loading the report. Please try again."
+    },
+    "dataTypes": {
+      "prices": "Prices",
+      "statements": "Statements",
+      "dividends": "Dividends",
+      "corporate_actions": "Corporate actions",
+      "disclosures": "KAP disclosures",
+      "nav": "NAV",
+      "performance": "Performance",
+      "holdings": "Holdings"
+    },
+    "ledger": {
+      "filterJob": "Job",
+      "filterStatus": "Status",
+      "allJobs": "All jobs",
+      "allStatuses": "All statuses",
+      "columns": {
+        "job": "Job",
+        "status": "Status",
+        "startedAt": "Started at",
+        "finishedAt": "Finished at"
+      },
+      "autoRefreshNotice": "This view refreshes periodically while a run is in progress.",
+      "refresh": "Refresh",
+      "triggerHeading": "Run a job",
+      "triggerJobLabel": "Job to run",
+      "backfillLabel": "Run a historical backfill",
+      "backfillFromLabel": "Start date",
+      "backfillFromRequired": "Enter a start date for the backfill.",
+      "trigger": "Run",
+      "triggerTitle": "Run job",
+      "triggerConfirm": "Confirm and run",
+      "triggerDescription": "The {{job}} job will run now.",
+      "triggerBackfillDescription": "The {{job}} job will run as a backfill from {{date}}.",
+      "cancel": "Cancel",
+      "emptyTitle": "No runs for this filter",
+      "emptyBody": "No runs match the selected job and status filter.",
+      "errorTitle": "The run ledger could not be loaded",
+      "errorBody": "Something went wrong while loading the ledger. Please try again.",
+      "triggerError": "The run could not be started. Please try again."
+    },
+    "stats": {
+      "registered": "Registered accounts",
+      "verified": "Verified accounts",
+      "savedScreens": "Saved screens",
+      "dcfScenarios": "DCF scenarios",
+      "aggregateNote": "Only aggregate counts are shown; no per-user data is ever displayed.",
+      "errorTitle": "The statistics could not be loaded",
+      "errorBody": "Something went wrong while loading the statistics. Please try again."
+    },
+    "descriptions": {
+      "filterLabel": "Status",
+      "statusDraft": "Draft",
+      "statusReviewed": "Reviewed",
+      "statusPublished": "Published",
+      "emptyTitle": "No descriptions",
+      "emptyBody": "There are no business descriptions in the selected status.",
+      "errorTitle": "Descriptions could not be loaded",
+      "errorBody": "Something went wrong while loading the description queue. Please try again.",
+      "columns": {
+        "stock": "Stock",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "editorLabel": "{{symbol}} description editor",
+      "editorHeading": "Edit the {{symbol}} description",
+      "textTrLabel": "Turkish text",
+      "textEnLabel": "English text",
+      "sourceRefsHeading": "KAP sources",
+      "sourceRefStub": "KAP source #{{id}} (unresolved)",
+      "save": "Save",
+      "saved": "Saved",
+      "saveError": "The description could not be saved. Your texts were preserved; please try again.",
+      "publish": "Publish",
+      "publishDisabledReason": "Both language versions are required to publish.",
+      "publishTitle": "Publish description",
+      "publishConfirm": "This description will be publicly visible on the {{symbol}} stock page.",
+      "publishConfirmAction": "Publish",
+      "publishError": "The description could not be published. Your texts were preserved; please try again.",
+      "publishedNotice": "Description published"
+    },
+    "dcfBaselines": {
+      "heading": "DCF baselines",
+      "explanation": "Baselines are derived from canonical facts and never hand-edited. Regeneration creates a new version for every stock.",
+      "regenerate": "Regenerate baselines",
+      "confirmTitle": "Regenerate DCF baselines",
+      "confirmDescription": "Baselines will be rebuilt from canonical facts and versioned. There is one active version per stock; previous versions are retained.",
+      "confirm": "Confirm and regenerate",
+      "cancel": "Cancel",
+      "successTitle": "Regeneration complete.",
+      "successBody": "The regeneration run was added to the run ledger.",
+      "errorBody": "The regeneration could not be started. Please try again."
+    },
+    "metrics": {
+      "columnMetric": "Metric",
+      "columnFamily": "Family",
+      "columnState": "State",
+      "columnActions": "Actions",
+      "screenable": "Visible",
+      "hidden": "Hidden",
+      "hide": "Hide",
+      "show": "Show",
+      "confirmTitle": "Change visibility of {{metric}}",
+      "confirmDescription": "Hiding this metric removes it from the criteria builder; saved screens that reference it report the dropped criterion when re-run.",
+      "confirmHide": "Hide",
+      "confirmShow": "Show",
+      "toggleError": "The visibility could not be updated. Please try again.",
+      "errorTitle": "Metric visibility could not be loaded",
+      "errorBody": "Something went wrong while loading the metrics. Please try again.",
+      "emptyTitle": "No metrics found",
+      "emptyBody": "There are no screenable metrics to display."
+    }
+  },
+  "priceState": {
+    "label": "Price status",
+    "valueLabel": "Price",
+    "changeVsPrevClose": "vs previous session close",
+    "intraday": {
+      "label": "Last update {{time}} — not final"
+    },
+    "close": {
+      "label": "Session close — {{date}}"
+    }
+  }
+}

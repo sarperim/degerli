@@ -1,6 +1,9 @@
 # Regenerable plan views and review transcripts (source of record = ticket files)
 .pipeline/plan/board.md
 .pipeline/plan/reviews/
+.pipeline/slices/reviews/
+.pipeline/plan/run-report.md
+.pipeline/plan/plan-audit.md
 
 # secrets
 .env
@@ -10,3 +13,10 @@ node_modules/
 dist/
 bin/
 obj/
+
+# Playwright (L4 e2e) artifacts
+test-results/
+playwright-report/
+
+# runtime logs (Serilog rolling files)
+logs/

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The single backend L2 integration-test project (test strategy §5.2). It is the
+       home of the full backend test harness (TKT-foundation-006): the Testcontainers
+       Postgres fixture (fresh migrated+seeded container per test class), the in-process
+       API host (WebApplicationFactory), the WireMock.Net source double, the fake
+       TimeProvider wiring, the recording mail dispatcher double, the Serilog test sink
+       and the fixture builder. TKT-foundation-004's mechanism tests and
+       TKT-foundation-005's schema/migrations/seed conformance tests were consolidated
+       into this one project (a second csproj sharing this folder existed only because
+       the tickets landed in parallel). -->
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.15.0" />
+    <PackageReference Include="WireMock.Net" Version="2.19.0" />
+    <!-- Pin patched WebUtilities (GHSA-6527-9fp8-r4x6) over WireMock.Net's transitive 2.3.0. -->
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Api/Degerli.Api.csproj" />
+    <!-- The checked-in fixture-universe module (TKT-foundation-007) shared by L2 and L4. -->
+    <ProjectReference Include="../../fixtures/Degerli.Fixtures/Degerli.Fixtures.csproj" />
+  </ItemGroup>
+
+</Project>

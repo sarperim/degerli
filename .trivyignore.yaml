@@ -1,0 +1,103 @@
+# Container-scan baseline (architecture 01-system-architecture.md §6.3;
+# ticket TKT-foundation-066). Consumed explicitly by the `Containers (Trivy image
+# scan)` job: `trivy image --ignorefile .trivyignore.yaml ...`.
+#
+# Empty by default, and that is the goal: every finding in a shipped image is a
+# finding this file does NOT hide. An entry exists only when the fix CANNOT be made in
+# this repository, and each one is per-finding (an exact CVE id, scoped to the exact
+# binary path), dated, owned, and self-expiring.
+#
+# Two properties make this a gate rather than a mute button:
+#   1. `expired_at` is enforced by Trivy — on the day it passes, the entry stops
+#      applying and the CVE fails the build again. Silence is temporary, by design.
+#   2. Scope is narrow: `paths` pins the finding to the exact target inside the image,
+#      so the same CVE appearing in a different layer (or a new package) is still red.
+#
+# Rules: never a bare id (always `paths`), never a wildcard path, never an id without a
+# `statement` and an `expired_at`, never an entry for something this repo could fix —
+# and no entry at all for a CRITICAL whose fix is available from Alpine, since that is
+# a one-line Dockerfile change, not a baseline.
+
+version: 1
+
+vulnerabilities:
+  # --- owner: builder (sarperim); review by 2027-03-31 ---
+  # All eight are inside the Caddy server binary itself (`/usr/bin/caddy`), which the
+  # upstream `caddy:2` image ships prebuilt with Go 1.27.3. They are not fixable from
+  # this repository: they need an upstream Caddy rebuild (newer caddy release on Go >=
+  # 1.27.5 / x/net >= 0.64.0 / klauspost/compress >= 1.20.2), while the Alpine
+  # 3.24.4 OS layer in `degerli-web:scan` (and all of `degerli-api:scan`) has 0 CVEs
+  # thanks to `RUN apk upgrade --no-cache` in deploy/caddy/Dockerfile.
+  # Re-check: pull the newest `caddy:2`, rebuild, and delete whatever no longer reports.
+  - id: CVE-2026-116587
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      github.com/go-jose/go-jose/v3 v3.0.5 (affected, no v3 fix) vendored inside the
+      upstream Caddy binary. Not reachable from this app's own code — Caddy uses ACME,
+      not JWK. Owner: builder. Re-check when Caddy drops or replaces go-jose v3.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-116591
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      github.com/klauspost/compress v1.20.1 (fixed 1.20.2) zstd compressed input DoS,
+      vendored inside the upstream Caddy binary. Not fixable from this repo; needs an
+      upstream Caddy rebuild with klauspost/compress >= 1.20.2. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78661
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      golang.org/x/net v0.60.0 (fixed 0.62.0) x/net/html DoS, vendored inside the
+      upstream Caddy binary. Not fixable from this repo; needs an upstream Caddy rebuild
+      with golang.org/x/net >= 0.62.0. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97044
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      golang.org/x/net v0.60.0 (fixed 0.64.0) and Go stdlib v1.27.3 (fixed 1.26.12,
+      1.27.5) net/http DoS via unrestricted DNS label length, inside the upstream Caddy
+      binary. Not fixable from this repo; needs an upstream Caddy rebuild on Go >=
+      1.27.5 and x/net >= 0.64.0. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97048
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      Go stdlib v1.27.3 (fixed 1.26.12, 1.27.5) crafted Content-Type/Content-Disposition
+      header DoS, inside the upstream Caddy binary. Not fixable from this repo; needs an
+      upstream Caddy rebuild on Go >= 1.27.5. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97049
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      Go stdlib v1.27.3 (fixed 1.26.12, 1.27.5) Content-Disposition header DoS, inside
+      the upstream Caddy binary. Not fixable from this repo; needs an upstream Caddy
+      rebuild on Go >= 1.27.5. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97050
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      Go stdlib v1.27.3 (fixed 1.27.5) ReportErrorsWithLegacySemantics issue, inside
+      the upstream Caddy binary. Not fixable from this repo; needs an upstream Caddy
+      rebuild on Go >= 1.27.5. Owner: builder.
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97053
+    paths:
+      - "usr/bin/caddy"
+    statement: >-
+      Go stdlib v1.27.3 (fixed 1.26.12, 1.27.5) HTTPS proxy content exposure, inside
+      the upstream Caddy binary. Not fixable from this repo; needs an upstream Caddy
+      rebuild on Go >= 1.27.5. Owner: builder.
+    expired_at: 2027-03-31
